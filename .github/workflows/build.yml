@@ -36,5 +36,8 @@ jobs:
       - name: Validate interaction accessibility
         run: npm run validate:interactions
 
+      - name: Validate question import contracts
+        run: npm run validate:import
+
       - name: Production build
         run: npm run build

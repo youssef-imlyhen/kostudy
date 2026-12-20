@@ -34,10 +34,20 @@ function getQuestionValidationErrors(q: any, index: number): string[] {
         errors.push(`${prefix} 'options' must be an array with at least 2 items.`);
       } else {
         if (q.options.some((opt: any) => typeof opt !== 'string')) errors.push(`${prefix} All 'options' must be strings.`);
-        if (typeof q.correctAnswer !== 'string') {
-          errors.push(`${prefix} 'correctAnswer' is missing for multiple-choice.`);
-        } else if (!q.options.includes(q.correctAnswer)) {
-          errors.push(`${prefix} 'correctAnswer' must match one of the 'options'.`);
+        if (typeof q.correctAnswer === 'string') {
+          if (!q.options.includes(q.correctAnswer)) {
+            errors.push(`${prefix} 'correctAnswer' must match one of the 'options'.`);
+          }
+        } else if (Array.isArray(q.correctAnswer)) {
+          if (q.correctAnswer.length === 0) {
+            errors.push(`${prefix} 'correctAnswer' array cannot be empty for multiple-choice.`);
+          } else if (q.correctAnswer.some((ans: unknown) => typeof ans !== 'string')) {
+            errors.push(`${prefix} All items in 'correctAnswer' must be strings.`);
+          } else if (q.correctAnswer.some((ans: string) => !q.options.includes(ans))) {
+            errors.push(`${prefix} All items in 'correctAnswer' must match one of the 'options'.`);
+          }
+        } else {
+          errors.push(`${prefix} 'correctAnswer' must be a string or an array of strings for multiple-choice.`);
         }
       }
       break;
@@ -79,12 +89,31 @@ export function parseAndValidate(data: string, format: 'json' | 'csv'): Validati
       parsedData = result.data.map((row: any) => {
         const processedRow = { ...row };
         if (processedRow.type === 'multiple-choice' && typeof processedRow.options === 'string') {
-           try {
+          try {
             // Support for options formatted as a JSON array string
             processedRow.options = JSON.parse(processedRow.options);
-          } catch (e) {
+          } catch {
             // Fallback to semicolon-separated values
-            processedRow.options = processedRow.options.split(';').map((s:string) => s.trim());
+            processedRow.options = processedRow.options.split(';').map((s: string) => s.trim());
+          }
+        }
+        if (processedRow.type === 'multiple-choice' && typeof processedRow.correctAnswer === 'string') {
+          const trimmedAnswer = processedRow.correctAnswer.trim();
+          if (trimmedAnswer.startsWith('[')) {
+            try {
+              const parsedAnswer = JSON.parse(trimmedAnswer);
+              if (Array.isArray(parsedAnswer)) {
+                processedRow.correctAnswer = parsedAnswer;
+              }
+            } catch {
+              // Keep as string so validation reports a clear error if invalid
+            }
+          } else if (
+            trimmedAnswer.includes(';') &&
+            Array.isArray(processedRow.options) &&
+            !processedRow.options.includes(processedRow.correctAnswer)
+          ) {
+            processedRow.correctAnswer = trimmedAnswer.split(';').map((s: string) => s.trim());
           }
         }
         return processedRow;
