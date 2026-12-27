@@ -92,9 +92,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'uncertainty-information-networks',
     title: 'Uncertainty, information, and networks',
-    description: 'Move from probability and surprise to the entropy limit, noisy evidence, network paths, agreement between unreliable servers, and belief updating.',
-    lessonIds: ['information-is-reduction-in-uncertainty', 'information-theory-and-shannon-entropy', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'distributed-systems-and-consensus-intuition', 'evidence-changes-belief', 'probability-and-bayesian-intuition'],
-    outcome: 'Separate source uncertainty, compression limits, evidence overlap, network opportunity, group agreement, and posterior belief as different layers of an information process.',
+    description: 'Move from probability and surprise to the entropy limit, noisy evidence, network paths, systematic route search, agreement between unreliable servers, and belief updating.',
+    lessonIds: ['information-is-reduction-in-uncertainty', 'information-theory-and-shannon-entropy', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'graph-search-bfs-dfs-and-shortest-paths', 'distributed-systems-and-consensus-intuition', 'evidence-changes-belief', 'probability-and-bayesian-intuition'],
+    outcome: 'Separate source uncertainty, compression limits, evidence overlap, network opportunity, route search, group agreement, and posterior belief as different layers of an information process.',
   },
   {
     id: 'structure-invariants-and-release',

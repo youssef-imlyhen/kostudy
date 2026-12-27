@@ -19,6 +19,7 @@ import { cryptographyLessons } from './cryptographyLessons';
 import { distributedSystemsLessons } from './distributedSystemsLessons';
 import { presentValueLessons } from './presentValueLessons';
 import { calculusLessons } from './calculusLessons';
+import { graphSearchLessons } from './graphSearchLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -42,4 +43,5 @@ export const crossDomainLessons = [
   ...distributedSystemsLessons,
   ...presentValueLessons,
   ...calculusLessons,
+  ...graphSearchLessons,
 ];

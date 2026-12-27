@@ -42,6 +42,7 @@ const PublicKeyLab = lazy(() => import('./PublicKeyLab'));
 const ConsensusLab = lazy(() => import('./ConsensusLab'));
 const PresentValueLab = lazy(() => import('./PresentValueLab'));
 const LocalLinearizationLab = lazy(() => import('./LocalLinearizationLab'));
+const GraphSearchLab = lazy(() => import('./GraphSearchLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -83,6 +84,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'consensus-votes': ConsensusLab,
   'present-value': PresentValueLab,
   'local-linearization': LocalLinearizationLab,
+  'graph-search': GraphSearchLab,
 };
 
 interface LabNote {

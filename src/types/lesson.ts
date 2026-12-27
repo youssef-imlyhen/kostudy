@@ -45,7 +45,8 @@ export type LessonVisualId =
   | 'public-key-ring'
   | 'consensus-votes'
   | 'present-value'
-  | 'local-linearization';
+  | 'local-linearization'
+  | 'graph-search';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

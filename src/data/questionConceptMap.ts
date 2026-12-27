@@ -159,6 +159,10 @@ export const questionConceptMap: Record<string, string[]> = {
   math_derivative_2: ['linear-approximation'],
   math_derivative_3: ['linearization-error'],
   math_derivative_4: ['differentiability', 'derivative-local-slope'],
+  cs_graph_1: ['depth-first-backtracking'],
+  cs_graph_2: ['breadth-first-layers', 'graph-model'],
+  cs_graph_3: ['search-frontier'],
+  cs_graph_4: ['weighted-shortest-path'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

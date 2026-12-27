@@ -1260,5 +1260,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "It does not exist, because the rate is different on each side",
     "explanation": "The cost has slope 0 just below 5 GB and slope 4 just above it. The corner stays a corner at any zoom, so no single line matches both sides. Each rate is right on its own side only.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_graph_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "You explore a maze with depth-first search and reach a dead end. Where do you go next?",
+    "options": [
+      "Back to the entrance to start again",
+      "Back to the most recent junction with an untried path",
+      "Back to the first junction you passed, even if newer ones have untried paths",
+      "To the untried path closest to the exit"
+    ],
+    "correctAnswer": "Back to the most recent junction with an untried path",
+    "explanation": "Depth-first search always takes the newest untried option, so it backs up only as far as it must. Taking the oldest option first would be breadth-first search. Neither method knows which path is closer to the exit.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_graph_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A network has these two-way links: P–Q, P–R, Q–S, R–S, S–T. Breadth-first search starts at P. How many links are on the route it finds to T?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Q and R are one link from P, S is two, and T is three. The route goes through Q or R, but not both, for example P–Q–S–T. The number 5 counts every link in the network.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_graph_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Pages X, Y, and Z link in a circle: X to Y, Y to Z, and Z back to X. A program follows every link it finds but keeps no record of the pages it has visited. What happens?",
+    "options": [
+      "It stops after three pages, because there are only three",
+      "It stops at Z, because Z has no new links",
+      "It keeps circling through the same pages forever",
+      "It visits X and Y but never finds Z"
+    ],
+    "correctAnswer": "It keeps circling through the same pages forever",
+    "explanation": "Z puts X back on the waiting list, and the circle begins again. Without a record, the program cannot tell that X is old. Skipping pages it has already seen would leave the list empty after three pages.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_graph_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Two-way roads take these times: A–B 4 minutes, A–C 1 minute, C–B 2 minutes. Dijkstra’s search starts at A. What time does it settle on for B, and why?",
+    "options": [
+      "4 minutes, because B was first found at that time",
+      "2 minutes, because that is the shortest road into B",
+      "3 minutes, because C is taken first and gives B a smaller total",
+      "7 minutes, because every road must be checked"
+    ],
+    "correctAnswer": "3 minutes, because C is taken first and gives B a smaller total",
+    "explanation": "After A, the waiting totals are C at 1 and B at 4. The search takes C, which lowers B to 1 + 2 = 3. A total can fall while a place is waiting. The answer 2 counts only the last road, not the whole trip from A.",
+    "difficulty": "hard"
   }
 ];
