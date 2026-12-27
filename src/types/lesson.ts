@@ -47,7 +47,8 @@ export type LessonVisualId =
   | 'present-value'
   | 'local-linearization'
   | 'graph-search'
-  | 'confounding-split';
+  | 'confounding-split'
+  | 'harmonic-builder';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

@@ -21,6 +21,7 @@ import { presentValueLessons } from './presentValueLessons';
 import { calculusLessons } from './calculusLessons';
 import { graphSearchLessons } from './graphSearchLessons';
 import { causalInferenceLessons } from './causalInferenceLessons';
+import { fourierLessons } from './fourierLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -46,4 +47,5 @@ export const crossDomainLessons = [
   ...calculusLessons,
   ...graphSearchLessons,
   ...causalInferenceLessons,
+  ...fourierLessons,
 ];

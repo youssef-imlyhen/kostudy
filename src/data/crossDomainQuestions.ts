@@ -1380,5 +1380,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Leaf count is how the fertilizer works, so holding it equal hid the effect",
     "explanation": "Fertilizer changes the leaves, and the leaves change the tomatoes. Leaf count is a step in between, not a confounder: it did not affect which plants got fertilizer. To see the full effect, she should compare all the treated plants with all the untreated ones.",
     "difficulty": "hard"
+  },
+  {
+    "id": "math_fourier_1",
+    "type": "multiple-choice",
+    "category": "Signal Processing",
+    "question": "A steady hum reaches your ear. Headphones play a second wave that is always the exact opposite: when the hum is at 0.5, the second wave is at −0.5. What reaches your ear?",
+    "options": [
+      "A hum twice as loud",
+      "The same hum, because the louder wave wins",
+      "Close to silence, because the heights add to 0",
+      "A hum at twice the frequency"
+    ],
+    "correctAnswer": "Close to silence, because the heights add to 0",
+    "explanation": "Waves combine by adding their heights at each moment, and 0.5 + (−0.5) = 0. This is the idea behind noise-cancelling headphones. Real ones cannot match the hum perfectly, so a little sound remains.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math_fourier_2",
+    "type": "multiple-choice",
+    "category": "Signal Processing",
+    "question": "A signal’s spectrum has a tall bar at 50 Hz and a short bar at 1,000 Hz. A filter removes the 1,000 Hz bar and leaves the other unchanged. How does the wave change?",
+    "options": [
+      "The small, fast ripples disappear and the large, slow wave stays",
+      "The last part of the wave is cut off",
+      "The large, slow wave disappears and the small ripples stay",
+      "The whole wave slows from 1,000 Hz to 50 Hz"
+    ],
+    "correctAnswer": "The small, fast ripples disappear and the large, slow wave stays",
+    "explanation": "Each bar is one sine wave in the mix. The short bar at 1,000 Hz is a small, fast wave riding on the large, slow one, so removing it leaves a smooth 50 Hz wave. The horizontal axis of a spectrum is frequency, not time, so nothing is cut off at the end.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_fourier_3",
+    "type": "multiple-choice",
+    "category": "Signal Processing",
+    "question": "You are copying a sawtooth wave whose best strengths are 0.64, 0.32, and 0.21 for harmonics 1, 2, and 3. Harmonics 2 and 3 are already right, but harmonic 1 is still at 0. You now raise harmonic 1 to 0.64. What should you do with harmonics 2 and 3?",
+    "options": [
+      "Lower both, to make room for harmonic 1",
+      "Raise both, to keep up with harmonic 1",
+      "Set them to 0 and tune them again in order",
+      "Leave them alone"
+    ],
+    "correctAnswer": "Leave them alone",
+    "explanation": "Each harmonic has its own best strength for the shape, whatever the others are doing. Over a full cycle, different harmonics agree exactly as much as they disagree, so one cannot replace or disturb another.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_fourier_4",
+    "type": "multiple-choice",
+    "category": "Signal Processing",
+    "question": "Two repeating waves use only odd harmonics. Ignoring signs, wave A has strengths 1, 1/9, and 1/25 for harmonics 1, 3, and 5. Wave B has strengths 1, 1/3, and 1/5. Both patterns continue. One of the waves has sudden jumps. Which one?",
+    "options": [
+      "A, because its strengths change more from one harmonic to the next",
+      "B, because its fast harmonics stay strong enough to make a jump",
+      "A, because weak harmonics leave gaps in the wave",
+      "Neither, because sine waves are smooth and cannot add up to a jump"
+    ],
+    "correctAnswer": "B, because its fast harmonics stay strong enough to make a jump",
+    "explanation": "A sudden jump needs strong, fast harmonics. B fades slowly, as 1/n, like a square wave. A fades as 1/n², like a triangle wave, which has corners but no jumps. Any finite sum of sines is smooth, but the full endless pattern can have a jump.",
+    "difficulty": "hard"
   }
 ];

@@ -167,6 +167,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_causal_2: ['stratified-comparison', 'confounding-variable'],
   stats_causal_3: ['random-assignment', 'counterfactual-comparison'],
   stats_causal_4: ['mediating-variable'],
+  math_fourier_1: ['wave-superposition'],
+  math_fourier_2: ['frequency-spectrum', 'wave-superposition'],
+  math_fourier_3: ['harmonic-recipe'],
+  math_fourier_4: ['partial-sum-convergence', 'harmonic-recipe'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

@@ -20,6 +20,7 @@ export const categoryEmojis: Record<string, string> = {
   'Monetization & Business': '💰',
   'Mathematics': '📈',
   'Calculus': '🔎',
+  'Signal Processing': '🌊',
   'Finance': '💰',
   'Astronomy': '🪐',
   'Ecology': '🐇',

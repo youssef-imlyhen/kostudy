@@ -113,12 +113,13 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'sound-societies-and-human-wellness',
     title: 'Sound, societies, and human wellness',
-    description: 'Connect harmonic physics and polyrhythms to how social norms lock in and how energy and recovery shape durable habits.',
+    description: 'Connect harmonic physics, building waves from sines, and polyrhythms to how social norms lock in and how energy and recovery shape durable habits.',
     lessonIds: [
       'sound-harmonics-to-modern-song',
+      'fourier-intuition-building-waves-from-sine-harmonics',
       'how-societies-lock-in-rules',
       'energy-recovery-and-human-wellness',
     ],
-    outcome: 'Trace how waveforms become songs, how repeated incentives lock in institutions, and how energy budgets and spacing sustain human wellness.',
+    outcome: 'Trace how sine waves build waveforms and waveforms become songs, how repeated incentives lock in institutions, and how energy budgets and spacing sustain human wellness.',
   },
 ];
