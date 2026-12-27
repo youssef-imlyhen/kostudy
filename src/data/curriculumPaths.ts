@@ -75,6 +75,7 @@ export const curriculumPaths: CurriculumPath[] = [
       'sorting-makes-procedure-visible',
       'efficiency-is-how-work-scales',
       'algorithms-and-big-o-visualized',
+      'cryptography-and-public-key-math',
     ],
     outcome: 'Identify qualitative boundaries, construct decisive counterexamples, and compare how systems change as parameters or input size grow.',
   },

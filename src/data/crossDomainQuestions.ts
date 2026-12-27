@@ -1020,5 +1020,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "FRAGILE and the red sticker",
     "explanation": "Only a FRAGILE box without a blue sticker can break the claim. FRAGILE might have the wrong sticker, and the red sticker might be on a FRAGILE box. The blue sticker is tempting, but it can only agree: the claim does not say that other boxes cannot be blue.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_crypto_1",
+    "type": "multiple-choice",
+    "category": "Cryptography",
+    "question": "A public key has ring size 22 and locking power 3. What does the number 4 become when you lock it?",
+    "options": [
+      "2",
+      "12",
+      "20",
+      "64"
+    ],
+    "correctAnswer": "20",
+    "explanation": "4 × 4 × 4 = 64. Two full turns of 22 take away 44 and leave 20. The number of turns, 2, is not the answer.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_crypto_2",
+    "type": "multiple-choice",
+    "category": "Cryptography",
+    "question": "A software company publishes its public key. You download an update that comes with a signature, and the signature matches the update when you check it with that key. What does this tell you?",
+    "options": [
+      "The update was hidden from everyone else during the download",
+      "The signature was made with the company’s private key",
+      "The update has no bugs or harmful code",
+      "You now have the company’s private key"
+    ],
+    "correctAnswer": "The signature was made with the company’s private key",
+    "explanation": "Only the matching private key can make a signature that passes this check. The check does not hide the update, and it does not show that the code is good. It also assumes that you have the company’s real public key and that nobody has stolen the private one.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_crypto_3",
+    "type": "multiple-choice",
+    "category": "Cryptography",
+    "question": "You build a small key from the primes 3 and 17, so the public number is 51. The locking power is 3. Which unlocking power brings every number back?",
+    "options": [
+      "17",
+      "11",
+      "29",
+      "21"
+    ],
+    "correctAnswer": "11",
+    "explanation": "Subtract 1 from each prime and multiply: 2 × 16 = 32. You need 3 times the unlocking power to be one more than a multiple of 32, and 3 × 11 = 33. The others miss: 3 × 17 = 51 is only the public number, 3 + 29 = 32 adds instead of multiplying, and 3 × 21 = 63 is one less than 64.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_crypto_4",
+    "type": "multiple-choice",
+    "category": "Cryptography",
+    "question": "A public key has public number 77 and locking power 7. An attacker sees only these two numbers. What can the attacker do?",
+    "options": [
+      "Nothing, because a private key cannot be computed from a public key",
+      "Use 7 again, because the same power locks and unlocks",
+      "Divide 77 by 7 and use 11 as the unlocking power",
+      "Split 77 into 7 × 11, get 6 × 10 = 60, and find the power that matches 7"
+    ],
+    "correctAnswer": "Split 77 into 7 × 11, get 6 × 10 = 60, and find the power that matches 7",
+    "explanation": "The matching power is 43, because 7 × 43 = 301 = 5 × 60 + 1. A public key always contains enough information to find the private key. Real keys are safe only because their public numbers take far too long to split.",
+    "difficulty": "hard"
   }
 ];

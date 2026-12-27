@@ -41,7 +41,8 @@ export type LessonVisualId =
   | 'question-plan'
   | 'eigen-directions'
   | 'market-traders'
-  | 'decision-traps';
+  | 'decision-traps'
+  | 'public-key-ring';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

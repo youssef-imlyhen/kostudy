@@ -38,6 +38,7 @@ const QuestionPlanLab = lazy(() => import('./QuestionPlanLab'));
 const EigenvectorLab = lazy(() => import('./EigenvectorLab'));
 const MarketTradersLab = lazy(() => import('./MarketTradersLab'));
 const DecisionTrapsLab = lazy(() => import('./DecisionTrapsLab'));
+const PublicKeyLab = lazy(() => import('./PublicKeyLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -75,6 +76,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'eigen-directions': EigenvectorLab,
   'market-traders': MarketTradersLab,
   'decision-traps': DecisionTrapsLab,
+  'public-key-ring': PublicKeyLab,
 };
 
 interface LabNote {

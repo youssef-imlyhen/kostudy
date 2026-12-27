@@ -1,0 +1,106 @@
+import { Lesson } from '../types/lesson';
+
+export const cryptographyLessons: Lesson[] = [
+  {
+    id: 'cryptography-and-public-key-math',
+    title: 'Cryptography & Public-Key Math',
+    subtitle: 'Remainders, key pairs, and a product that is hard to undo',
+    description: 'Lock a number with a key that everyone can see, search for the key that unlocks it, and find out what keeps the private key private.',
+    coreQuestion: 'How can you tell everyone how to lock a message and still be the only one who can unlock it?',
+    firstPrinciple: 'A public key and a private key are two halves of one round trip. Anyone can do the first half. Finding the second half requires a secret that is easy to create but very hard to recover.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🔐',
+    field: 'Computer Science',
+    relatedCategory: 'Cryptography',
+    prerequisiteConceptIds: ['work-growth'],
+    recommendedLessonIds: ['algorithms-and-big-o-visualized', 'efficiency-is-how-work-scales', 'information-theory-and-shannon-entropy'],
+    learningObjectives: [
+      'Multiply numbers on a ring by keeping only the remainder.',
+      'Choose the right key for sending a secret and for checking a signature.',
+      'Work out a private key from two small primes.',
+      'Explain why large primes protect a key and small ones do not.',
+    ],
+    concepts: [
+      { id: 'modular-remainder', label: 'Wrapping remainders', description: 'Divide by a fixed number and keep only what is left over. This is called modular arithmetic.' },
+      { id: 'public-private-pair', label: 'Key pair', description: 'Two matching keys. The public key is shared with everyone, and the private key stays with its owner.' },
+      { id: 'key-inverse', label: 'Matching powers', description: 'The locking and unlocking powers multiply to one more than a multiple of (p − 1) × (q − 1), so using both brings every number back.' },
+      { id: 'factoring-asymmetry', label: 'Easy to multiply, hard to split', description: 'Multiplying two large primes is quick. Recovering them from the product is very slow with known methods on ordinary computers.' },
+      { id: 'digital-signature', label: 'Digital signature', description: 'A value made with a private key that anyone can check with the matching public key.' },
+    ],
+    tutorBrief: 'This lesson teaches RSA with tiny numbers: public number 33 = 3 × 11, locking power 3, unlocking power 7. Use the words “public number”, “locking power” and “unlocking power” first, then give modulus and exponent if the learner wants them. The most common error is to think that the private key cannot be computed from the public key. It can: the protection is that splitting the public number takes too long. A second error is to mix up the keys: to send Sara a secret, use Sara’s public key. In the lab, 7 is the only power from 2 to 9 that returns all 33 numbers. If a learner tries larger powers, 17 also works, because every number on this ring already returns after a multiple of 10 steps; (p − 1) × (q − 1) = 20 is a safe choice, not always the smallest. Some messages, such as 10, do not change when locked, which is an effect of the tiny ring. It has not been proven that splitting large numbers must be hard. A large enough quantum computer could do it, which is why new public-key methods are being introduced. Never suggest that the learner build their own encryption for real use.',
+    blocks: [
+      {
+        id: 'open-padlocks', type: 'explain', eyebrow: 'First principle', title: 'Hand out padlocks, keep the key',
+        body: 'You want to send Sara a secret, but you have never met and someone may be reading your messages. If you send her a password first, the reader sees that too. So Sara does something different. She gives everyone an open padlock and keeps the only key at home. You put your message in a box, snap her padlock shut, and send it. Now even you cannot open it.',
+        bullets: ['The padlock is Sara’s public key. Anyone can have a copy.', 'The key at home is her private key. She never sends it to anyone.', 'Locking and unlocking are different actions, so knowing how to lock does not show you how to unlock.'],
+      },
+      {
+        id: 'which-key-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Pick the key',
+        prompt: 'Omar wants to send Lina a secret that only Lina can read. Both have a key pair. Which key should Omar lock it with?',
+        options: ['Omar’s public key', 'Omar’s private key', 'Lina’s public key', 'Lina’s private key'],
+        correctAnswer: 'Lina’s public key',
+        explanation: 'Only Lina’s private key undoes Lina’s public key. If Omar used his own public key, only Omar could read the message. He should never have Lina’s private key at all.',
+        conceptIds: ['public-private-pair'],
+      },
+      {
+        id: 'numbers-that-wrap', type: 'explain', eyebrow: 'Build the padlock', title: 'Numbers that wrap around',
+        body: 'We can build this padlock from numbers. Put 0 to 32 on a ring, like the hours on a clock. After 32 you are back at 0. To lock the number 5, multiply three fives: 5 × 5 × 5 = 125. Then go around the ring: 125 is three full turns of 33, which is 99, and 26 more. So 5 becomes 26.',
+        bullets: ['Only the remainder counts. 26, 59, 92 and 125 all land on the same spot.', 'Sara’s public key is two numbers: the ring size 33 and the locking power 3.', 'Someone who sees 26 does not see how many turns you made.'],
+      },
+      {
+        id: 'wrap-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Lock the number 4',
+        prompt: 'Use the same public key: ring size 33 and locking power 3. What does 4 become?',
+        options: ['31', '1', '12', '64'],
+        correctAnswer: '31',
+        explanation: '4 × 4 × 4 = 64. One full turn takes away 33 and leaves 31. The number of turns, 1, is not the answer, and power 3 does not mean 4 × 3.',
+        conceptIds: ['modular-remainder'],
+      },
+      {
+        id: 'public-key-lab', type: 'interactive', eyebrow: 'Predict → test → break', title: 'Find the private key, then break one',
+        body: 'You know how to lock. Unlocking works in the same way with a different power. Try each unlocking power and watch how many of the 33 numbers come back. Then open “Break the lock” and act as the attacker.',
+        visual: 'public-key-ring',
+        challenge: 'Send the number 10 and unlock it with power 3. It comes back, so why is 3 not the private key? Find the one power here that returns all 33 numbers. Then break the four keys in order. Before each one, predict how many tests it will take.',
+      },
+      {
+        id: 'why-seven', type: 'explain', eyebrow: 'Why it works', title: 'A round trip of 21 steps',
+        body: 'The ring size 33 is 3 × 11, and both of those are prime. Subtract 1 from each and multiply: 2 × 10 = 20. A theorem from number theory says that on this ring, raising any number to the power 21, one more than 20, brings it back to where it started. Sara splits that trip into two parts. You do power 3 and she does power 7, and 3 × 7 = 21.',
+        bullets: ['Choose two different primes and multiply them. The result is the public number.', 'Subtract 1 from each prime and multiply. Keep this number secret.', 'Find two powers whose product is one more than a multiple of it. Publish one and keep the other.'],
+      },
+      {
+        id: 'secret-or-signature', type: 'compare', eyebrow: 'Do not mix these up', title: 'The same keys, in the other order',
+        prompt: 'The powers 3 and 7 undo each other in either order. That gives the key pair a second use.',
+        left: { label: 'Keep a secret', body: 'You lock 5 with Sara’s public power 3 and send 26. Only Sara has power 7, so only she can turn 26 back into 5.' },
+        right: { label: 'Prove who sent it', body: 'Sara applies her private power 7 to 5 and gets 14. She sends both 5 and 14. Anyone can apply power 3 to 14 and get 5. This does not hide the message. It shows that someone with Sara’s private key made it.' },
+      },
+      {
+        id: 'weak-key-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Find the weak point',
+        prompt: 'A small company makes a real key pair with public number 57 and publishes it. What is the main problem?',
+        options: ['Publishing the number gives away the private key, whatever its size', '57 is quick to split into 3 × 19, which leads to the private key', '57 is not prime, so messages cannot be unlocked', 'Customers need the private key to send messages'],
+        correctAnswer: '57 is quick to split into 3 × 19, which leads to the private key',
+        explanation: 'A public number is meant to be published, and it is always a product of primes. It only protects you if nobody can split it in a useful amount of time. With 57, that takes seconds.',
+        conceptIds: ['factoring-asymmetry', 'public-private-pair'],
+      },
+      {
+        id: 'real-world-limits', type: 'explain', eyebrow: 'Test the limits', title: 'What real systems add',
+        body: 'This method is called RSA. With the search you used in the lab, each extra digit in the primes means about ten times more tests on average. A typical real RSA key uses two primes of about 300 digits each. Computers still multiply them in an instant, but nobody has published a way to split the product in a useful time on ordinary computers.',
+        bullets: ['Real systems mix in random data first. Without it, the same message always locks to the same number, and an attacker could test guesses.', 'Public-key math is slow, so it usually protects or agrees on a short shared key. A faster method then handles the rest.', 'The hardness is not proven. A large enough quantum computer could split these numbers, so replacements are already being introduced.'],
+      },
+      {
+        id: 'crypto-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a key pair in your day',
+        prompt: 'Think of something you did online today, such as opening a website, sending a message, or installing an update. Did you need secrecy, proof of who sent it, or both? Whose public key would be used?',
+        placeholder: 'I… It needed… The public key would belong to…',
+      },
+      {
+        id: 'crypto-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'To send a secret, lock it with the receiver’s public key.',
+          'On a ring, only the remainder counts.',
+          'The two powers match when their product is one more than a multiple of (p − 1) × (q − 1).',
+          'The private key can be computed from the public one. Large primes make that take too long.',
+          'A private key can also sign. Anyone can check the result with the public key.',
+        ],
+      },
+    ],
+  },
+];

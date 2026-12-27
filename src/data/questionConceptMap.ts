@@ -143,6 +143,10 @@ export const questionConceptMap: Record<string, string[]> = {
   psych_bias_2: ['sunk-cost'],
   psych_bias_3: ['framing-effect', 'irrelevant-cue-test'],
   psych_bias_4: ['confirmation-testing'],
+  cs_crypto_1: ['modular-remainder'],
+  cs_crypto_2: ['digital-signature', 'public-private-pair'],
+  cs_crypto_3: ['key-inverse'],
+  cs_crypto_4: ['factoring-asymmetry', 'key-inverse'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

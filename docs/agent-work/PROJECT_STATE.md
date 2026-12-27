@@ -19,3 +19,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `linear-algebra-eigenvalues-lesson.md` — new lesson, `eigen-directions` lab, and four practice questions (`verification`)
 - `supply-demand-market-equilibria-lesson.md` — new lesson, `market-traders` lab, and four practice questions (`verification`)
 - `cognitive-biases-decision-traps-lesson.md` — new lesson, `decision-traps` lab, and four practice questions (`verification`)
+- `cryptography-public-key-math-lesson.md` — new lesson, `public-key-ring` lab, and four practice questions (`verification`)

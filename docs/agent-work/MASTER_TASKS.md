@@ -10,6 +10,7 @@
 - `linear-algebra-eigenvalues-lesson.md` — eigenvalue lesson, eigenvector lab, and practice questions
 - `supply-demand-market-equilibria-lesson.md` — market equilibrium lesson, market traders lab, and practice questions
 - `cognitive-biases-decision-traps-lesson.md` — cognitive bias lesson, decision traps lab, and practice questions
+- `cryptography-public-key-math-lesson.md` — public-key cryptography lesson, key ring lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.
