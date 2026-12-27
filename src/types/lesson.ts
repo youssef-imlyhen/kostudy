@@ -60,7 +60,8 @@ export type LessonVisualId =
   | 'congestion-window'
   | 'floating-point'
   | 'option-payoff'
-  | 'auction-rules';
+  | 'auction-rules'
+  | 'epidemic-sir';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

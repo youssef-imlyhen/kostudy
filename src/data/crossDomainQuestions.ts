@@ -2125,5 +2125,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Take secret bids. The highest bid wins and pays the second-highest bid",
     "explanation": "Under this rule, each trader’s best choice is to bid their true value, so the highest bid shows who values the stall most. If the stall is free, everyone has a reason to exaggerate. If everyone pays the average bid, your own bid changes what you pay even when you lose, so honesty is not safe. Asking first shows speed, not value.",
     "difficulty": "hard"
+  },
+  {
+    "id": "bio_sir_1",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "In a new outbreak, each case infects 0.4 people per day and stays infectious for 5 days. A medicine cuts the infectious time to 2 days. It does not change how many people a case infects per day. What does the SIR model predict if every case gets the medicine from the start?",
+    "options": [
+      "The outbreak grows as before, because the daily spread is the same",
+      "The outbreak grows, but only half as fast",
+      "The outbreak fades, because each case infects 0.8 people on average",
+      "Nobody else is infected, because the medicine makes people immune"
+    ],
+    "correctAnswer": "The outbreak fades, because each case infects 0.8 people on average",
+    "explanation": "R₀ is the daily spread multiplied by the infectious time. It falls from 0.4 × 5 = 2 to 0.4 × 2 = 0.8. People move from infectious to recovered faster, so each case has less time to infect others. A few more people may still be infected, but each group of cases is smaller than the one before.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "bio_sir_2",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "A disease has an R₀ of 4. In a town where everyone mixes evenly, 60% of people are already immune. One infectious visitor arrives. What does the SIR model predict?",
+    "options": [
+      "Cases grow at first, because each case infects 1.6 people on average",
+      "Cases fade, because more than half of the town is immune",
+      "Cases grow at first, because each case infects 2.4 people on average",
+      "Cases grow as fast as with no immunity, because R₀ is still 4"
+    ],
+    "correctAnswer": "Cases grow at first, because each case infects 1.6 people on average",
+    "explanation": "Only 40% of the people that a case meets can be infected, so each case infects 4 × 0.4 = 1.6 others. That is above 1, so cases grow, but more slowly than with no immunity. The number 2.4 comes from multiplying by the immune share instead of the susceptible share. For this disease, half is not enough: the threshold is 75%.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_sir_3",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "A disease has an R₀ of 5. A vaccine makes 90 of every 100 vaccinated people fully immune and does nothing for the other 10. Nobody is immune yet, and everyone mixes evenly. About what share of people must be vaccinated to reach the herd immunity threshold?",
+    "options": [
+      "72%",
+      "80%",
+      "89%",
+      "It cannot be reached with this vaccine"
+    ],
+    "correctAnswer": "89%",
+    "explanation": "The threshold is 1 − 1/5 = 80% immune. Only 90% of vaccinated people become immune, so the vaccinated share must be 80% ÷ 90%, or about 89%. Vaccinating 80% would make only 72% immune, which is too few.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_sir_4",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "A disease with an R₀ of 2 reaches a town of 1,000 people. Nobody is immune, and nobody changes their behavior. Cases start to fall when about 500 people have been infected. A reporter writes: “The threshold is reached, so the total will stay near 500.” What does the SIR model say?",
+    "options": [
+      "The reporter is right, because nobody can be infected after the threshold",
+      "The total will be about 500, but only if the infectious people recover quickly",
+      "Everyone will be infected, because there is no vaccine",
+      "The total will be about 800, because the many current cases still infect others"
+    ],
+    "correctAnswer": "The total will be about 800, because the many current cases still infect others",
+    "explanation": "At the threshold, each case infects about one other person, and about 150 people are infectious at that moment. New infections continue while the wave shrinks, and they add about 300 people. Not everyone is infected, because each case meets fewer and fewer susceptible people.",
+    "difficulty": "hard"
   }
 ];

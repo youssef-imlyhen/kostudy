@@ -219,6 +219,10 @@ export const questionConceptMap: Record<string, string[]> = {
   game_auction_2: ['bid-shading'],
   game_auction_3: ['reserve-price', 'revenue-equivalence'],
   game_auction_4: ['mechanism-rules', 'truthful-bidding'],
+  bio_sir_1: ['sir-compartments', 'basic-reproduction-number'],
+  bio_sir_2: ['effective-reproduction-number'],
+  bio_sir_3: ['herd-immunity-threshold'],
+  bio_sir_4: ['epidemic-overshoot', 'effective-reproduction-number'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

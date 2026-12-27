@@ -37,9 +37,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'growth-feedback-limits',
     title: 'Growth, feedback, and limits',
-    description: 'Move from pure exponential structure to money over time, coupled ecology, and planetary constraints.',
-    lessonIds: ['exponential-growth-is-repeated-multiplication', 'compound-interest-is-time-multiplying', 'predators-and-prey-create-cycles', 'climate-starts-with-an-energy-budget'],
-    outcome: 'Recognize multiplicative growth, delayed feedback, purchasing-power changes, and limits that stop simple curves continuing forever.',
+    description: 'Move from pure exponential structure to money over time, coupled ecology, epidemics that run out of people to infect, and planetary constraints.',
+    lessonIds: ['exponential-growth-is-repeated-multiplication', 'compound-interest-is-time-multiplying', 'predators-and-prey-create-cycles', 'epidemic-dynamics-sir-models-and-herd-immunity', 'climate-starts-with-an-energy-budget'],
+    outcome: 'Recognize multiplicative growth, delayed feedback, purchasing-power changes, immunity thresholds, and limits that stop simple curves continuing forever.',
   },
   {
     id: 'rules-motion-evidence',

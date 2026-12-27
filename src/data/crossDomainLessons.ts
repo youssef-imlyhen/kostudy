@@ -34,6 +34,7 @@ import { congestionControlLessons } from './congestionControlLessons';
 import { floatingPointLessons } from './floatingPointLessons';
 import { optionPayoffLessons } from './optionPayoffLessons';
 import { auctionLessons } from './auctionLessons';
+import { epidemicLessons } from './epidemicLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -72,4 +73,5 @@ export const crossDomainLessons = [
   ...floatingPointLessons,
   ...optionPayoffLessons,
   ...auctionLessons,
+  ...epidemicLessons,
 ];
