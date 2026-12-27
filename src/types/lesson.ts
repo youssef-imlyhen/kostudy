@@ -33,7 +33,8 @@ export type LessonVisualId =
   | 'network-diffusion'
   | 'stick-slip'
   | 'geometry-transform'
-  | 'electric-circuit';
+  | 'electric-circuit'
+  | 'bayes-sequence';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

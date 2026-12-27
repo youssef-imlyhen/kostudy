@@ -11,3 +11,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 ## Active workstreams
 
 - `lesson-checkpoint-retry.md` — checkpoint retry and progress-gating improvement (`verification`)
+- `probability-bayesian-intuition-lesson.md` — new lesson, `bayes-sequence` lab, and four practice questions (`verification`)

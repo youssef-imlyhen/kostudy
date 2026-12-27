@@ -1,0 +1,90 @@
+import { Lesson } from '../types/lesson';
+
+export const probabilityLessons: Lesson[] = [
+  {
+    id: 'probability-and-bayesian-intuition',
+    title: 'Probability & Bayesian Intuition',
+    subtitle: 'Possibilities, clue strength, and step-by-step updating',
+    description: 'See probability as area, measure how strongly a clue separates two explanations, and chain several clues into one belief.',
+    coreQuestion: 'How far should each new clue move your belief?',
+    firstPrinciple: 'A clue removes the possibilities that do not fit it. Your new belief is the share of the remaining possibilities in which the claim is true.',
+    durationMinutes: 16,
+    difficulty: 'intermediate',
+    emoji: '🔎',
+    field: 'Statistics',
+    relatedCategory: 'Statistics',
+    prerequisiteConceptIds: ['prior-probability', 'posterior-probability'],
+    recommendedLessonIds: ['evidence-changes-belief', 'probability-is-not-a-decision', 'signals-hide-inside-noise'],
+    learningObjectives: [
+      'Find a conditional probability by restricting attention to the cases that fit the evidence.',
+      'Judge the strength of a clue by comparing how often it appears under each explanation.',
+      'Update a belief through several clues by reusing each result as the next starting point.',
+      'Recognize when repeated clues are copies rather than new evidence.',
+    ],
+    concepts: [
+      { id: 'conditional-probability', label: 'Conditional probability', description: 'The share of cases with one feature among only the cases that satisfy a stated condition.' },
+      { id: 'likelihood-ratio', label: 'Likelihood ratio', description: 'How many times as likely a clue is when a claim is true as when it is false.' },
+      { id: 'sequential-updating', label: 'Sequential updating', description: 'Using the belief produced by one clue as the starting belief for the next.' },
+      { id: 'evidence-independence', label: 'Independent evidence', description: 'Clues that each add new information once you know whether the claim is true, rather than repeating a shared source.' },
+    ],
+    tutorBrief: 'Use counts and areas before odds, and odds before formulas. Ask for a prediction before each update. Keep P(clue given claim) separate from P(claim given clue). Independence here means conditional on whether the claim is true. Use everyday examples and do not interpret real medical or legal evidence.',
+    blocks: [
+      {
+        id: 'possibility-space', type: 'explain', eyebrow: 'First principle', title: 'A clue shrinks the world of possibilities',
+        body: 'Picture 100 mornings. It rained on 10 of them. The street was wet on 8 of the rainy mornings and on 18 of the 90 dry ones, thanks to street cleaning. You look outside and see a wet street. Only 26 mornings still fit, and 8 of those had rain. The chance of rain is now 8 out of 26, or about 31%.',
+        bullets: ['Before the clue: 10 rainy mornings out of 100.', 'After the clue: 8 rainy mornings out of 26.', 'The clue changed which mornings you count.'],
+      },
+      {
+        id: 'direction-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Which way does the condition point?',
+        prompt: 'In the same 100 mornings, the street was wet on 8 of the 10 rainy ones. What does that 80% describe?',
+        options: ['The chance of rain when the street is wet', 'The chance of a wet street when it rains', 'The chance of rain on any morning', 'The chance of a wet street on any morning'],
+        correctAnswer: 'The chance of a wet street when it rains',
+        explanation: 'The 80% counts only rainy mornings. The chance of rain given a wet street counts only wet mornings: 8 out of 26, or about 31%. Swapping the condition changes the group you divide by.',
+        conceptIds: ['conditional-probability'],
+      },
+      {
+        id: 'sequence-lab', type: 'interactive', eyebrow: 'Predict → manipulate', title: 'Update one clue at a time',
+        body: 'The lab opens with the wet-street numbers: a 10% starting belief, and a clue that appears 80% of the time if the claim is true and 20% if it is false. The filled area shows every case that fits the clue. Add clues and watch each result become the next starting belief.',
+        visual: 'bayes-sequence',
+        challenge: 'Before pressing anything, predict how many “Clue seen” results it takes to pass 50%. Then clear the clues, set both clue sliders to the same value, and explain why the belief stops moving.',
+      },
+      {
+        id: 'strength-compare', type: 'compare', eyebrow: 'Clue strength', title: 'Common clue or telling clue?',
+        prompt: 'A strong clue is much more likely under one explanation than under the other. How often it appears overall is not enough.',
+        left: { label: 'Common but weak', body: 'Appears 90% of the time if the claim is true and 85% if it is false. The ratio is about 1.06, so seeing it barely moves the odds.' },
+        right: { label: 'Rarer but strong', body: 'Appears 40% of the time if the claim is true and 5% if it is false. The ratio is 8, so seeing it multiplies the odds by 8.' },
+      },
+      {
+        id: 'strength-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'A clue that changes nothing',
+        prompt: 'A clue appears 70% of the time when a claim is true and 70% of the time when it is false. You see the clue. What should happen to your belief?',
+        options: ['It rises to 70%', 'It rises slightly', 'It stays the same', 'It falls to 30%'],
+        correctAnswer: 'It stays the same',
+        explanation: 'The likelihood ratio is 70% ÷ 70% = 1. The clue keeps the same fraction of true and false cases, so their balance does not change.',
+        conceptIds: ['likelihood-ratio'],
+      },
+      {
+        id: 'sequence-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Seen once, absent once',
+        prompt: 'Your belief is 30%. A clue appears 80% of the time if the claim is true and 20% if it is false. In two independent checks, you see it once and then find it absent once. Where does your belief end up?',
+        options: ['Below 30%', 'Exactly 30%', 'Exactly 50%', 'Above 50%'],
+        correctAnswer: 'Exactly 30%',
+        explanation: 'Seeing the clue multiplies the odds by 80 ÷ 20 = 4. Its absence multiplies them by 20 ÷ 80 = 1/4. The two updates cancel, so you return to 30%. With other percentages, they may not cancel.',
+        conceptIds: ['sequential-updating', 'likelihood-ratio'],
+      },
+      {
+        id: 'source-reflection', type: 'reflection', eyebrow: 'Apply carefully', title: 'Count sources, not echoes',
+        prompt: 'Think of something you believed because you heard it several times. Were those separate observations, or did they trace back to one source? How would that change your confidence?',
+        placeholder: 'I heard it from… but the original source was…',
+      },
+      {
+        id: 'bayes-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Keep only the cases that fit the clue, then ask what share of them make the claim true.',
+          'The chance of a clue given a claim is different from the chance of the claim given the clue.',
+          'Clue strength comes from comparing both explanations.',
+          'Each updated belief is the starting point for the next independent clue.',
+          'Repeating one source does not create new evidence.',
+        ],
+      },
+    ],
+  },
+];

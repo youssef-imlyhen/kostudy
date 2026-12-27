@@ -7,6 +7,7 @@ import { advancedLessons } from './advancedLessons';
 import { humanSystemsLessons } from './humanSystemsLessons';
 import { frontierFoundationsLessons } from './frontierFoundationsLessons';
 import { societiesAndWellnessLessons } from './societiesAndWellnessLessons';
+import { probabilityLessons } from './probabilityLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -18,4 +19,5 @@ export const crossDomainLessons = [
   ...humanSystemsLessons,
   ...frontierFoundationsLessons,
   ...societiesAndWellnessLessons,
+  ...probabilityLessons,
 ];

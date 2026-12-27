@@ -55,6 +55,7 @@ export const curriculumPaths: CurriculumPath[] = [
       'compound-interest-is-time-multiplying',
       'time-changes-who-did-the-work',
       'evidence-changes-belief',
+      'probability-and-bayesian-intuition',
       'probability-is-not-a-decision',
     ],
     outcome: 'Reason backward through multiplicative scale, distinguish a projection path from its endpoint, and separate probability estimates from action thresholds.',
@@ -88,7 +89,7 @@ export const curriculumPaths: CurriculumPath[] = [
     id: 'uncertainty-information-networks',
     title: 'Uncertainty, information, and networks',
     description: 'Move from probability and surprise to noisy evidence, network paths, and belief updating.',
-    lessonIds: ['information-is-reduction-in-uncertainty', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'evidence-changes-belief'],
+    lessonIds: ['information-is-reduction-in-uncertainty', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'evidence-changes-belief', 'probability-and-bayesian-intuition'],
     outcome: 'Separate source uncertainty, evidence overlap, network opportunity, and posterior belief as different layers of an information process.',
   },
   {

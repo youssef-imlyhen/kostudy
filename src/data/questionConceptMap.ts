@@ -111,6 +111,10 @@ export const questionConceptMap: Record<string, string[]> = {
   wellness_energy_2: ["recovery-debt"],
   wellness_energy_3: ["spaced-retrieval"],
   wellness_energy_4: ["habit-consolidation"],
+  stats_intuition_1: ['conditional-probability'],
+  stats_intuition_2: ['likelihood-ratio'],
+  stats_intuition_3: ['sequential-updating', 'likelihood-ratio'],
+  stats_intuition_4: ['evidence-independence', 'sequential-updating'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

@@ -540,5 +540,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Ana stretches right after pouring her morning coffee",
     "explanation": "Habits form when a behavior is repeated in response to a consistent cue, until the cue itself triggers the action. Ana pairs the same cue with the same action each time. The other plans rely on shifting moods, changing contexts, or fresh deliberation, so repetition does not build one strong cue-action link.",
     "difficulty": "medium"
+  },
+  {
+    "id": "stats_intuition_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A gardener logs 100 days. It rained on 20 of them, and the lawn was wet on all 20. The lawn was also wet on 20 of the 80 dry days because of sprinklers. On a randomly chosen logged day, the lawn is wet. What is the probability that it rained?",
+    "options": [
+      "20%",
+      "25%",
+      "50%",
+      "100%"
+    ],
+    "correctAnswer": "50%",
+    "explanation": "Keep only the wet-lawn days: 20 with rain and 20 without, or 40 in total. Rain accounts for 20 of those 40, which is 50%. The 100% figure answers a different question: how often the lawn is wet when it rains.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_intuition_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "You want to know whether a package was delivered today. Which clue, if you observed it, would raise your belief the most?",
+    "options": [
+      "One seen on 95% of delivery days and 90% of other days",
+      "One seen on 60% of delivery days and 20% of other days",
+      "One seen on 30% of delivery days and 3% of other days",
+      "One seen on 80% of delivery days and 40% of other days"
+    ],
+    "correctAnswer": "One seen on 30% of delivery days and 3% of other days",
+    "explanation": "Compare how likely each clue is under the two explanations. The ratios are about 1.06, 3, 10, and 2. The clue with a ratio of 10 multiplies the odds of delivery the most, even though it is often absent on delivery days.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_intuition_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "You think there is a 20% chance that a train is delayed. You then see two clues. Each is 4 times as likely if the train is delayed, and they are independent once you know whether it is delayed. What should your belief be now?",
+    "options": [
+      "32%",
+      "50%",
+      "80%",
+      "94%"
+    ],
+    "correctAnswer": "80%",
+    "explanation": "A 20% chance is odds of 1 to 4. The first clue multiplies the odds by 4, giving 4 to 4, or 50%. The second gives 16 to 4, which is 16 out of 20, or 80%. The belief after the first clue is the starting point for the second.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_intuition_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "You think there is a 10% chance that a cafe is closing. Three friends tell you it is. You learn that all three are simply repeating the same online post, and that such a post is 9 times as likely to appear if the cafe is closing. What should your belief be now?",
+    "options": [
+      "10%",
+      "50%",
+      "90%",
+      "99%"
+    ],
+    "correctAnswer": "50%",
+    "explanation": "A 10% chance is odds of 1 to 9. The friends add nothing beyond the post, so there is one clue to count: 9 to 9, or 50%. Treating the three reports as independent would multiply the odds by 9 three times and wrongly give about 99%.",
+    "difficulty": "hard"
   }
 ];

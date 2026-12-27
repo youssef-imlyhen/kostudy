@@ -30,6 +30,7 @@ const NetworkDiffusionLab = lazy(() => import('./NetworkDiffusionLab'));
 const StickSlipLab = lazy(() => import('./StickSlipLab'));
 const GeometryTransformLab = lazy(() => import('./GeometryTransformLab'));
 const CircuitLab = lazy(() => import('./CircuitLab'));
+const BayesSequenceLab = lazy(() => import('./BayesSequenceLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -59,6 +60,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'stick-slip': StickSlipLab,
   'geometry-transform': GeometryTransformLab,
   'electric-circuit': CircuitLab,
+  'bayes-sequence': BayesSequenceLab,
 };
 
 interface LabNote {
