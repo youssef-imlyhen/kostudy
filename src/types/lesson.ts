@@ -38,7 +38,8 @@ export type LessonVisualId =
   | 'big-o-growth'
   | 'backprop-network'
   | 'payoff-matrix'
-  | 'question-plan';
+  | 'question-plan'
+  | 'eigen-directions';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

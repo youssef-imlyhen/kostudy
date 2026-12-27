@@ -16,3 +16,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `neural-networks-backpropagation-lesson.md` — new lesson, `backprop-network` lab, and four practice questions (`verification`)
 - `game-theory-nash-equilibrium-lesson.md` — new lesson, `payoff-matrix` lab, and four practice questions (`verification`)
 - `information-theory-shannon-entropy-lesson.md` — new lesson, `question-plan` lab, and four practice questions (`verification`)
+- `linear-algebra-eigenvalues-lesson.md` — new lesson, `eigen-directions` lab, and four practice questions (`verification`)

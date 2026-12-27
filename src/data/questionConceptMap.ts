@@ -131,6 +131,10 @@ export const questionConceptMap: Record<string, string[]> = {
   info_shannon_2: ['surprise-in-bits'],
   info_shannon_3: ['entropy-as-average', 'surprise-in-bits'],
   info_shannon_4: ['entropy-limit', 'entropy-as-average'],
+  math_eigen_1: ['eigenvector-direction'],
+  math_eigen_2: ['eigenvalue-scale'],
+  math_eigen_3: ['characteristic-equation'],
+  math_eigen_4: ['eigenvalue-fingerprint', 'eigenvalue-scale'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

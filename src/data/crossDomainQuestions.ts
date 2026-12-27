@@ -840,5 +840,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Below 1 bit per reading by coding groups, but not below about 0.47",
     "explanation": "A reading coded alone needs at least one whole bit. A code for groups of readings can give a short codeword to a long run of “normal”, so the average per reading drops toward 0.47. Entropy is the limit. Leaving out the faults would lose information.",
     "difficulty": "hard"
+  },
+  {
+    "id": "math_eigen_1",
+    "type": "multiple-choice",
+    "category": "Linear Algebra",
+    "question": "A matrix sends (1, 0) to (1, 2), (0, 1) to (1, 2), (1, 1) to (2, 4), and (1, 2) to (3, 6). Which of these four arrows is an eigenvector?",
+    "options": [
+      "(1, 0)",
+      "(0, 1)",
+      "(1, 1)",
+      "(1, 2)"
+    ],
+    "correctAnswer": "(1, 2)",
+    "explanation": "(3, 6) is 3 times (1, 2), so that arrow stays on its own line with eigenvalue 3. The other three arrows all land on the line through (1, 2), which is not the line they started on.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math_eigen_2",
+    "type": "multiple-choice",
+    "category": "Linear Algebra",
+    "question": "An eigenvector v is 4 units long, and its eigenvalue is −0.5. What does the matrix do to v?",
+    "options": [
+      "It becomes 2 units long and points the opposite way",
+      "It becomes 2 units long and points the same way",
+      "It becomes 3.5 units long and points the same way",
+      "It turns by 90° and becomes 2 units long"
+    ],
+    "correctAnswer": "It becomes 2 units long and points the opposite way",
+    "explanation": "Av = −0.5v. The size 0.5 halves the length from 4 to 2, and the minus sign flips the arrow. It stays on the same line, so it cannot turn by 90°.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_eigen_3",
+    "type": "multiple-choice",
+    "category": "Linear Algebra",
+    "question": "A matrix has rows (4, 1) and (2, 3). What are its eigenvalues?",
+    "options": [
+      "4 and 3",
+      "5 and 2",
+      "7 and 10",
+      "−5 and −2"
+    ],
+    "correctAnswer": "5 and 2",
+    "explanation": "The trace is 4 + 3 = 7, and the determinant is 4 × 3 − 1 × 2 = 10. The equation λ² − 7λ + 10 = 0 gives 5 and 2. You can only read the eigenvalues from the diagonal when at least one of the other two entries is 0.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_eigen_4",
+    "type": "multiple-choice",
+    "category": "Linear Algebra",
+    "question": "A 2×2 matrix has eigenvalues 3 and −2. You apply it to a logo with an area of 5 cm². What do you get?",
+    "options": [
+      "An area of 5 cm², mirrored",
+      "An area of 25 cm², not mirrored",
+      "An area of 30 cm², mirrored",
+      "An area of 30 cm², not mirrored"
+    ],
+    "correctAnswer": "An area of 30 cm², mirrored",
+    "explanation": "The determinant is the product of the eigenvalues: 3 × (−2) = −6. Its size multiplies the area, so 5 becomes 30 cm². Its negative sign means that the logo is mirrored.",
+    "difficulty": "hard"
   }
 ];
