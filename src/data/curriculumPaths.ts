@@ -65,7 +65,7 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'boundaries-counterexamples-stability',
     title: 'Boundaries, counterexamples, and stability',
-    description: 'Study what changes at a boundary: bound versus escape, damped versus amplified feedback, valid versus invalid inference, and manageable versus rapidly growing work.',
+    description: 'Study what changes at a boundary: bound versus escape, damped versus amplified feedback, valid versus invalid inference, manageable versus rapidly growing work, and when an index helps or hurts.',
     lessonIds: [
       'orbits-are-falling-sideways',
       'escape-is-a-boundary-not-no-gravity',
@@ -76,6 +76,7 @@ export const curriculumPaths: CurriculumPath[] = [
       'sorting-makes-procedure-visible',
       'efficiency-is-how-work-scales',
       'algorithms-and-big-o-visualized',
+      'database-indexing-and-b-tree-search',
       'cryptography-and-public-key-math',
     ],
     outcome: 'Identify qualitative boundaries, construct decisive counterexamples, and compare how systems change as parameters or input size grow.',

@@ -171,6 +171,10 @@ export const questionConceptMap: Record<string, string[]> = {
   math_fourier_2: ['frequency-spectrum', 'wave-superposition'],
   math_fourier_3: ['harmonic-recipe'],
   math_fourier_4: ['partial-sum-convergence', 'harmonic-recipe'],
+  cs_index_1: ['sorted-index'],
+  cs_index_2: ['btree-fan-out', 'page-read-cost'],
+  cs_index_3: ['index-range-scan', 'sorted-index'],
+  cs_index_4: ['index-write-cost', 'page-read-cost'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

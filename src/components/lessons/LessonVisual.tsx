@@ -45,6 +45,7 @@ const LocalLinearizationLab = lazy(() => import('./LocalLinearizationLab'));
 const GraphSearchLab = lazy(() => import('./GraphSearchLab'));
 const ConfoundingLab = lazy(() => import('./ConfoundingLab'));
 const HarmonicBuilderLab = lazy(() => import('./HarmonicBuilderLab'));
+const IndexTreeLab = lazy(() => import('./IndexTreeLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -89,6 +90,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'graph-search': GraphSearchLab,
   'confounding-split': ConfoundingLab,
   'harmonic-builder': HarmonicBuilderLab,
+  'index-tree': IndexTreeLab,
 };
 
 interface LabNote {

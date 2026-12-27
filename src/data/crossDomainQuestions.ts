@@ -1440,5 +1440,60 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "B, because its fast harmonics stay strong enough to make a jump",
     "explanation": "A sudden jump needs strong, fast harmonics. B fades slowly, as 1/n, like a square wave. A fades as 1/n², like a triangle wave, which has corners but no jumps. Any finite sum of sines is smooth, but the full endless pattern can have a jump.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_index_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A library’s book table has one index, on the author’s last name. Which search can use it to skip most of the table?",
+    "options": [
+      "Books with more than 300 pages",
+      "Books by authors named Morrison",
+      "Books with “river” in the title",
+      "Books published in 1987"
+    ],
+    "correctAnswer": "Books by authors named Morrison",
+    "explanation": "The index is sorted by last name, so all the Morrisons sit together and can be reached in a few page reads. It says nothing about page counts, titles, or years, so those searches need another index or a scan.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_index_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Each page of a B-tree index holds 50 links. The table has 125,000 rows, and the index pages are full. How many pages are read to fetch one row, counting the index pages and the table page?",
+    "options": ["3", "4", "17", "2,500"],
+    "correctAnswer": "4",
+    "explanation": "50 × 50 × 50 = 125,000, so the index has 3 levels. That is 3 index pages, plus 1 table page for the row itself. Halving the rows one check at a time would take about 17 checks, but each page here splits them 50 ways.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_index_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A bookings table has a B-tree index on date. You ask for all bookings from March 1 to March 7. How does the database use the index to find them?",
+    "options": [
+      "It starts at the root again for each booking it finds",
+      "It reads every leaf and keeps the dates that match",
+      "It goes down once to March 1, then reads along the leaves until it passes March 7",
+      "It cannot use the index, because an index finds only exact values"
+    ],
+    "correctAnswer": "It goes down once to March 1, then reads along the leaves until it passes March 7",
+    "explanation": "The leaves are in date order and linked to their neighbors. Once the search reaches March 1, the other matches come right after it. The first date after March 7 tells the database to stop.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_index_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A weather table receives thousands of new readings every second and has six indexes. Its only query is a nightly report that reads nearly every row. Inserts are falling behind. What is the best first step?",
+    "options": [
+      "Add a seventh index to speed up the inserts",
+      "Keep the indexes, because they cost nothing until a query uses them",
+      "Remove indexes that neither the report nor a data rule needs",
+      "Run the report more often, so the indexes are used more"
+    ],
+    "correctAnswer": "Remove indexes that neither the report nor a data rule needs",
+    "explanation": "Each insert must update all six indexes, and some updates split pages. The report reads nearly every row, so a full scan suits it and the indexes save little. Check first for indexes that enforce a rule, such as no duplicate readings.",
+    "difficulty": "hard"
   }
 ];

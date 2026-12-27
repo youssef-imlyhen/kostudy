@@ -4,6 +4,15 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 const config = defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep lesson and question content out of the app chunk. The service worker
+        // cannot precache a file over 2 MiB, and this content grows with each lesson.
+        manualChunks: (id) => id.includes('/src/data/') ? 'curriculum' : undefined,
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
