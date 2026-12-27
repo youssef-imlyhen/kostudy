@@ -1600,5 +1600,55 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Fish with one copy of each allele leave the most offspring",
     "explanation": "When fish with both alleles do best, selection raises M when it is rare and lowers it when it is common, so every population moves to the same balance. Drift is random and would not bring ten populations together. If MM did best, M would keep rising toward 100%.",
     "difficulty": "hard"
+  },
+  {
+    "id": "stats_montecarlo_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A garden is a rectangle of 4 m by 5 m with an oddly shaped pond inside. A computer picks 1,000 random points in the garden, and 300 of them land in the pond. What is the best estimate of the pond's area?",
+    "options": ["3 m²", "6 m²", "14 m²", "It cannot be estimated without a formula for the shape"],
+    "correctAnswer": "6 m²",
+    "explanation": "The points land evenly over the garden, so the share in the pond estimates the pond's share of the area. That is 300 ÷ 1,000 = 30% of 20 m², or 6 m². No formula for the shape is needed. 14 m² is the area outside the pond.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_montecarlo_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "Ana and Ben simulate the same board game with the same correct rules. Ana uses 100 runs and estimates a 62% chance that the first player wins. Ben uses 10,000 runs and estimates 55%. What should they conclude?",
+    "options": [
+      "One of them made a mistake, because the same rules must give the same estimate",
+      "The best estimate is 58.5%, halfway between the two",
+      "Ana's estimate is better, because fewer runs leave less room for error",
+      "Ben's estimate is more reliable, and a 7-point gap is normal with only 100 runs"
+    ],
+    "correctAnswer": "Ben's estimate is more reliable, and a 7-point gap is normal with only 100 runs",
+    "explanation": "The error is usually less than 1 ÷ √runs. That is 10 points for Ana and 1 point for Ben, so the two results fit together. A simple average would give Ana's 100 runs as much weight as Ben's 10,000.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_montecarlo_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A toy robot moves 10 cm left or right with equal chance at every step. After 100 steps, it is typically about 1 m from its start. After how many steps in total is it typically about 3 m away?",
+    "options": ["300", "900", "3,000", "Never, because left and right cancel"],
+    "correctAnswer": "900",
+    "explanation": "Typical distance grows with the square root of the steps, so 3 times the distance needs 3 × 3 = 9 times the steps. Check: √900 = 30 steps of 10 cm, which is 3 m. Left and right cancel in the average over many robots, but a single robot still wanders away.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_montecarlo_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "In a game, you gain 1 point in 52% of rounds and lose 1 point in the rest. A simulation with independent rounds and one million runs gives a 2% chance of being below zero after 2,500 rounds. You then learn that wins and losses come in streaks, although 52% of rounds are still wins overall. What does this mean for the 2%?",
+    "options": [
+      "It is probably too low, because streaks widen the spread but leave the average gain the same",
+      "It is still right, because the overall win rate has not changed",
+      "It is probably too high, because winning streaks add to the average gain",
+      "It is uncertain only because one million runs are too few"
+    ],
+    "correctAnswer": "It is probably too low, because streaks widen the spread but leave the average gain the same",
+    "explanation": "The average gain is 2,500 × (0.52 − 0.48) = 100 points either way. With independent rounds, the typical spread is about 50 points, so zero is two spreads below the average. Streaks make steps cancel less, so the spread grows and more games end below zero. The independence rule was wrong, and more runs would not fix it.",
+    "difficulty": "hard"
   }
 ];

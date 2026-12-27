@@ -183,6 +183,10 @@ export const questionConceptMap: Record<string, string[]> = {
   bio_evo_2: ['relative-fitness'],
   bio_evo_3: ['recessive-masking', 'allele-frequency'],
   bio_evo_4: ['balancing-selection', 'genetic-drift'],
+  stats_montecarlo_1: ['monte-carlo-estimate'],
+  stats_montecarlo_2: ['sampling-error', 'monte-carlo-estimate'],
+  stats_montecarlo_3: ['random-walk-spread'],
+  stats_montecarlo_4: ['simulation-assumptions', 'walk-drift'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

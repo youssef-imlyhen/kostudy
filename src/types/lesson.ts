@@ -51,7 +51,8 @@ export type LessonVisualId =
   | 'harmonic-builder'
   | 'index-tree'
   | 'heat-engine'
-  | 'allele-dynamics';
+  | 'allele-dynamics'
+  | 'random-walk';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

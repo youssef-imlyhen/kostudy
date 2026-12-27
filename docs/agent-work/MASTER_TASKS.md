@@ -20,6 +20,7 @@
 - `database-indexing-b-tree-lesson.md` — database indexing and B-tree lesson, index tree lab, and practice questions
 - `thermodynamics-heat-work-efficiency-lesson.md` — thermodynamics lesson, heat engine lab, and practice questions
 - `evolutionary-dynamics-natural-selection-lesson.md` — evolutionary dynamics lesson, allele dynamics lab, and practice questions
+- `monte-carlo-random-walks-lesson.md` — Monte Carlo and random walks lesson, random walk lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.
