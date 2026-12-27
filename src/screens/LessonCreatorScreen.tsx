@@ -13,7 +13,7 @@ const allowedVisualIds: LessonVisualId[] = [
   'exponential-growth', 'compound-growth', 'orbit-motion', 'predator-prey', 'truth-table',
   'population-pyramid', 'signal-detection', 'morphology-builder', 'color-context', 'repeated-game',
   'entropy-compression', 'network-diffusion', 'stick-slip', 'geometry-transform', 'electric-circuit',
-  'bayes-sequence', 'big-o-growth', 'backprop-network', 'payoff-matrix', 'question-plan', 'eigen-directions', 'market-traders', 'decision-traps', 'public-key-ring', 'consensus-votes', 'present-value', 'local-linearization', 'graph-search', 'confounding-split', 'harmonic-builder', 'index-tree', 'heat-engine', 'allele-dynamics', 'random-walk', 'sampling-distribution', 'gradient-descent', 'huffman-tree', 'memo-table', 'congestion-window', 'floating-point',
+  'bayes-sequence', 'big-o-growth', 'backprop-network', 'payoff-matrix', 'question-plan', 'eigen-directions', 'market-traders', 'decision-traps', 'public-key-ring', 'consensus-votes', 'present-value', 'local-linearization', 'graph-search', 'confounding-split', 'harmonic-builder', 'index-tree', 'heat-engine', 'allele-dynamics', 'random-walk', 'sampling-distribution', 'gradient-descent', 'huffman-tree', 'memo-table', 'congestion-window', 'floating-point', 'option-payoff',
 ];
 const allowedVisuals = new Set<LessonVisualId>(allowedVisualIds);
 const allowedBlockTypes = new Set(['explain', 'interactive', 'checkpoint', 'reflection', 'takeaways', 'compare', 'resources']);

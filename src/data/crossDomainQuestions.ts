@@ -2005,5 +2005,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "A gives 10¹⁶, and B gives 10¹⁶ + 10",
     "explanation": "In order A, each sum 10¹⁶ + 1 is halfway between two stored numbers and is rounded back to 10¹⁶. All ten 1s are lost. In order B, the 1s first make 10. This is a multiple of the gap, so 10¹⁶ + 10 is stored exactly. Adding small numbers first protects them.",
     "difficulty": "hard"
+  },
+  {
+    "id": "finance_option_1",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You own a put option with a strike of $60. On its last day, the share costs $75. What should you do, and what is the put worth?",
+    "options": [
+      "Use it, because it is worth $15",
+      "You must use it, so it costs you $15",
+      "Let it expire, because it is worth $0",
+      "Let it expire, and pay the seller $15"
+    ],
+    "correctAnswer": "Let it expire, because it is worth $0",
+    "explanation": "A put is a right to sell for $60, and you would not sell for $60 what the market buys for $75. You never have to use an option, so its payoff is $0, not −$15. A call with the same strike would be worth $15.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "finance_option_2",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You do not own the share. You pay $4 for a put option with a strike of $50. At which share price on the last day do you break even?",
+    "options": [
+      "$46",
+      "$50",
+      "$54",
+      "$4"
+    ],
+    "correctAnswer": "$46",
+    "explanation": "A put gains when the share falls below the strike. At $46 it pays $50 − $46 = $4, which exactly covers the premium. At $50 it pays nothing, so you have lost the $4. The answer $54 is the break-even price of a call with the same strike and premium.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_option_3",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "Someone sells a put option with a strike of $80 and receives a premium of $5. The share ends at $60. What is the seller’s result?",
+    "options": [
+      "A gain of $5",
+      "A loss of $5",
+      "A gain of $15",
+      "A loss of $15"
+    ],
+    "correctAnswer": "A loss of $15",
+    "explanation": "The buyer uses the put, so the seller must pay $80 for a share worth $60. That costs $20, and the $5 premium reduces the loss to $15. The seller would keep the full $5 only if the share ended at $80 or more. The buyer’s result is the opposite: a gain of $15.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_option_4",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A farmer will sell wheat at the market price after the harvest. To protect against a low price, she buys put options with a strike of $5.00 a bushel for $0.30 a bushel. They cover her whole harvest. What will she receive per bushel, after the premium?",
+    "options": [
+      "At least $5.00, and $7.00 if the market price is $7.00",
+      "Exactly $4.70, whatever the market price is",
+      "At least $4.70, and $6.70 if the market price is $7.00",
+      "At least $5.30, and $7.30 if the market price is $7.00"
+    ],
+    "correctAnswer": "At least $4.70, and $6.70 if the market price is $7.00",
+    "explanation": "Below $5.00 she uses the puts and sells for $5.00, so she never gets less than $5.00 − $0.30 = $4.70. At $7.00 she ignores the puts, sells at the market price, and is down only the premium. Receiving the same amount at every price would need an agreement to sell at a fixed price, which also removes the gain.",
+    "difficulty": "hard"
   }
 ];

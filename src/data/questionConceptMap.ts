@@ -211,6 +211,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_float_2: ['float-spacing'],
   cs_float_3: ['tolerance-comparison', 'rounding-accumulation'],
   cs_float_4: ['absorption-cancellation', 'float-spacing'],
+  finance_option_1: ['option-right', 'expiry-payoff'],
+  finance_option_2: ['premium-break-even'],
+  finance_option_3: ['option-seller-duty', 'expiry-payoff'],
+  finance_option_4: ['hedge-floor', 'premium-break-even'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
