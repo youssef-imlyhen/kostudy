@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const decisionBiasLessons: Lesson[] = [
+  {
+    id: 'cognitive-biases-and-decision-traps',
+    title: 'Cognitive Biases & Decision Traps',
+    subtitle: 'Anchors, sunk costs, wording, and one-sided tests',
+    description: 'Change details that should not matter, watch a quick answer drift away from a careful one, and learn a simple check for each trap.',
+    coreQuestion: 'How can you tell when something irrelevant is steering your decision?',
+    firstPrinciple: 'A careful answer changes only when a relevant fact changes. If an irrelevant detail moves your answer, a shortcut is doing some of the work.',
+    durationMinutes: 16,
+    difficulty: 'intermediate',
+    emoji: '🪤',
+    field: 'Psychology',
+    relatedCategory: 'Psychology',
+    prerequisiteConceptIds: ['posterior-probability'],
+    recommendedLessonIds: ['probability-is-not-a-decision', 'signals-hide-inside-noise', 'counterexamples-break-invalid-forms'],
+    learningObjectives: [
+      'Test a decision by changing one detail that should not matter.',
+      'Recognize when a starting number, past spending, or wording is pulling an answer.',
+      'Compare options using only the costs and benefits that your choice can still change.',
+      'Choose a test that could prove your favorite idea wrong.',
+    ],
+    concepts: [
+      { id: 'irrelevant-cue-test', label: 'Irrelevant-detail test', description: 'Change a detail that carries no information. If your answer moves, the detail was steering it.' },
+      { id: 'anchoring', label: 'Anchoring', description: 'A number you see first pulls your estimate toward it, even when it tells you nothing useful.' },
+      { id: 'sunk-cost', label: 'Sunk cost', description: 'Money, time, or effort that you cannot get back whatever you choose now.' },
+      { id: 'framing-effect', label: 'Framing effect', description: 'Two descriptions of the same facts lead to different choices.' },
+      { id: 'confirmation-testing', label: 'One-sided testing', description: 'Looking only for evidence that agrees with your idea. It is part of what people call confirmation bias.' },
+    ],
+    tutorBrief: 'Keep returning to one question: which detail could change without changing the right answer? Ask the learner to name it before naming the bias. The most common error is to use bias names as labels for other people’s mistakes; ask for the irrelevant detail and the direction of the pull instead. A bias is a consistent pull, so one wrong answer does not show that someone is biased. Shortcuts are often useful, and a cue is only irrelevant if it carries no information: an expert’s opening price may tell you something, and past spending can matter through a refund, a contract, or what it taught you. In the lab, the size of each pull is made up. In the hidden-rule puzzle, a test that fits the favorite idea can still remove a rival, as 3, 5, 7 does, but it cannot remove the favorite when the answer is yes. Do not claim that learning about biases removes them, and do not give medical or financial advice.',
+    blocks: [
+      {
+        id: 'change-the-irrelevant', type: 'explain', eyebrow: 'First principle', title: 'Change what should not matter',
+        body: 'Bikes like the one you want have been selling for about $300. One seller opens at $440. Another opens at $160 for an identical bike. The bike is worth the same in both cases, but many people would guess a higher value after hearing $440. The first number has become a starting point, and they do not move far enough away from it.',
+        bullets: ['A shortcut gives a quick answer from whatever is easy to notice. It is often good enough.', 'A bias is a pull in a consistent direction, not just a random mistake.', 'To find the pull, change a detail that carries no information and see whether your answer moves.'],
+      },
+      {
+        id: 'relevance-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Which change is empty?',
+        prompt: 'You are choosing between two laptops at the same price. Which piece of news about the first laptop should not change your choice?',
+        options: ['Its battery lasts 5 hours, not 10', 'Its warranty covers 1 year, not 3', '“95% never need repair” becomes “5% need repair”', 'It cannot run a program that you need'],
+        correctAnswer: '“95% never need repair” becomes “5% need repair”',
+        explanation: 'If 95% never need repair, then 5% do. The new sentence gives you no new fact. The other three change what you would actually get.',
+        conceptIds: ['irrelevant-cue-test', 'framing-effect'],
+      },
+      {
+        id: 'traps-lab', type: 'interactive', eyebrow: 'Predict → test → explain', title: 'Find the control that should not matter',
+        body: 'The first three situations compare a careful answer with a shortcut answer. Move one control at a time and find the one that should never move the careful answer. The fourth situation is a puzzle about testing your own ideas.',
+        visual: 'decision-traps',
+        challenge: 'In “Money already spent”, set the amount already spent to $0. Predict how high it must go before the shortcut says to repair the car, then check. Next, open “Hidden rule” and try to leave only one rule standing with just two tests.',
+      },
+      {
+        id: 'pulls-explained', type: 'explain', eyebrow: 'Why it works', title: 'Three details, three pulls',
+        body: 'Look at the car. The repair costs $500 and gives you something worth $400, so it loses $100. The $600 you spent earlier is gone if you repair the car and gone if you stop. It appears on both sides, so it cannot favor either one. The shortcut counts it anyway, because stopping feels like wasting it. That is enough to turn “stop” into “repair”.',
+        bullets: ['Anchoring: the first number becomes the starting point for your estimate.', 'Sunk cost: past spending feels like a reason to continue.', 'Framing: “10 do not recover” feels worse than “90 recover”, although both describe the same 100 patients.'],
+      },
+      {
+        id: 'ticket-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'The ticket you already bought',
+        prompt: 'You paid $80 for a concert ticket that you cannot return or resell. Tonight you feel tired. If the ticket had been free, you would stay home. What should the $80 change about tonight’s choice?',
+        options: ['Nothing, because it is gone either way', 'You should go, or you lose $80', 'You should go if $80 was a lot for you', 'You should go for at least half of the show'],
+        correctAnswer: 'Nothing, because it is gone either way',
+        explanation: 'Going does not bring the $80 back. The choice is between an evening out and an evening at home, and you already know which one you prefer.',
+        conceptIds: ['sunk-cost'],
+      },
+      {
+        id: 'test-compare', type: 'compare', eyebrow: 'Separate two tests', title: 'Could this test prove you wrong?',
+        prompt: 'In the hidden-rule puzzle, your first idea is “goes up by 2 each time”.',
+        left: { label: 'It can only agree', body: 'You test 8, 10, 12. Your idea says yes, and so does every other rule on the list. The answer is yes, and all five rules are still possible. You feel more certain but have learned nothing.' },
+        right: { label: 'It can disagree', body: 'You test 1, 2, 9. Your idea says no, but two of its rivals say yes. The answer is yes, so your idea is out, along with two others. One surprising result taught you more than many comfortable ones.' },
+      },
+      {
+        id: 'coffee-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Test the coffee idea',
+        prompt: 'You suspect that late coffee ruins your sleep. You have written down five bad nights that followed late coffee. What should you look at next?',
+        options: ['More bad nights after late coffee', 'Your sleep on days without late coffee', 'How strong the coffee was on those five days', 'Stories from friends who agree with you'],
+        correctAnswer: 'Your sleep on days without late coffee',
+        explanation: 'If you sleep just as badly without late coffee, your idea is in trouble. The other options cannot show you that. Good nights after late coffee would also be worth recording.',
+        conceptIds: ['confirmation-testing'],
+      },
+      {
+        id: 'habits-and-limits', type: 'explain', eyebrow: 'Test the limits', title: 'Change the process, not just your attitude',
+        body: 'Knowing the name of a bias is often not enough to stop it, because the pull happens before you notice it. A small step in your routine is more reliable. Be careful in the other direction too. A detail that looks irrelevant can carry information: a price from an honest expert is evidence, and past spending matters if part of it can be refunded.',
+        bullets: ['Anchoring: write down your own estimate before you see anyone else’s number.', 'Sunk cost: ask, “If I were starting today, would I choose this?”', 'Framing: say the same fact the other way around.', 'One-sided testing: write down what result would change your mind, then look for it.'],
+      },
+      {
+        id: 'bias-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Check one decision of your own',
+        prompt: 'Think of a decision you are making now or made recently. Which detail might be steering you although it should not matter? What would you choose if that detail were different?',
+        placeholder: 'I am deciding… The detail that may be steering me is… If it were different, I would…',
+      },
+      {
+        id: 'bias-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Change a detail that should not matter. If your answer moves, look again.',
+          'Make your own estimate before you see someone else’s number.',
+          'Compare only what your choice can still change. Past costs are the same either way.',
+          'Say the fact both ways: who recovers and who does not.',
+          'Look for the result that would prove you wrong, not one more that agrees.',
+        ],
+      },
+    ],
+  },
+];

@@ -40,7 +40,8 @@ export type LessonVisualId =
   | 'payoff-matrix'
   | 'question-plan'
   | 'eigen-directions'
-  | 'market-traders';
+  | 'market-traders'
+  | 'decision-traps';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

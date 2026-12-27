@@ -139,6 +139,10 @@ export const questionConceptMap: Record<string, string[]> = {
   econ_market_2: ['price-adjustment'],
   econ_market_3: ['shift-versus-movement'],
   econ_market_4: ['price-ceiling', 'gains-from-trade'],
+  psych_bias_1: ['anchoring', 'irrelevant-cue-test'],
+  psych_bias_2: ['sunk-cost'],
+  psych_bias_3: ['framing-effect', 'irrelevant-cue-test'],
+  psych_bias_4: ['confirmation-testing'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

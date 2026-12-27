@@ -14,6 +14,7 @@ import { gameTheoryLessons } from './gameTheoryLessons';
 import { informationTheoryLessons } from './informationTheoryLessons';
 import { linearAlgebraLessons } from './linearAlgebraLessons';
 import { marketLessons } from './marketLessons';
+import { decisionBiasLessons } from './decisionBiasLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -32,4 +33,5 @@ export const crossDomainLessons = [
   ...informationTheoryLessons,
   ...linearAlgebraLessons,
   ...marketLessons,
+  ...decisionBiasLessons,
 ];

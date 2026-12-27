@@ -9,6 +9,7 @@
 - `information-theory-shannon-entropy-lesson.md` — Shannon entropy lesson, question plan lab, and practice questions
 - `linear-algebra-eigenvalues-lesson.md` — eigenvalue lesson, eigenvector lab, and practice questions
 - `supply-demand-market-equilibria-lesson.md` — market equilibrium lesson, market traders lab, and practice questions
+- `cognitive-biases-decision-traps-lesson.md` — cognitive bias lesson, decision traps lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

@@ -960,5 +960,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Repairs fall from 3 to 2, and at least $10 of total gain is lost",
     "explanation": "At $45, three cyclists and three shops trade. The gains are $50, $30, and $10, which add up to $90. At $30, all four cyclists say yes but only two shops do. The best possible total is then $50 + $30 = $80, and it is lower if the repairs go to cyclists with lower limits.",
     "difficulty": "hard"
+  },
+  {
+    "id": "psych_bias_1",
+    "type": "multiple-choice",
+    "category": "Psychology",
+    "question": "Two groups estimate the length of a river. The first group is asked, “Is it longer than 500 km?” The second is asked, “Is it longer than 5,000 km?” Everyone knows that the numbers were picked at random. The second group’s estimates are much higher. What is the best explanation?",
+    "options": [
+      "The second group knew more about rivers",
+      "The number they saw first pulled their estimates toward it",
+      "The second question told them that the river is long",
+      "The second group wanted the river to be longer"
+    ],
+    "correctAnswer": "The number they saw first pulled their estimates toward it",
+    "explanation": "This is anchoring. A random number says nothing about the river, so it should not change the estimates. It still gave each group a different starting point.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "psych_bias_2",
+    "type": "multiple-choice",
+    "category": "Psychology",
+    "question": "A team has spent $9,000 on an app. Finishing it costs another $4,000 and would bring in $3,000. Stopping now costs nothing more and brings in nothing. Judging by money alone, what should they do?",
+    "options": [
+      "Finish, because stopping would waste $9,000",
+      "Finish, because most of the cost is already paid",
+      "Stop, because the app would lose $10,000 in total",
+      "Stop, because finishing would lose another $1,000"
+    ],
+    "correctAnswer": "Stop, because finishing would lose another $1,000",
+    "explanation": "From today, finishing costs $4,000 and brings in $3,000, so it loses $1,000. The $9,000 is gone either way. The $10,000 total is correct but is not the reason: it includes the $9,000 that the team cannot get back.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "psych_bias_3",
+    "type": "multiple-choice",
+    "category": "Psychology",
+    "question": "Two clinics treat similar patients. Clinic A says, “97 of 100 patients have no complications.” Clinic B says, “2 of 100 patients have complications.” Which clinic has the lower complication rate?",
+    "options": [
+      "Clinic B, with 2 in 100 against 3 in 100",
+      "Clinic A, because 97 is far more than 2",
+      "Neither, because both rates are the same",
+      "You cannot tell, because they count different things"
+    ],
+    "correctAnswer": "Clinic B, with 2 in 100 against 3 in 100",
+    "explanation": "Put both facts in the same words. If 97 of 100 have no complications, then 3 of 100 do. Clinic A sounds better only because it describes the good outcomes.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "psych_bias_4",
+    "type": "multiple-choice",
+    "category": "Psychology",
+    "question": "Each box has a label on the front and a colored sticker on the back. You want to test this claim: “Every box labeled FRAGILE has a blue sticker.” You see four boxes from one side only: FRAGILE, BOOKS, a blue sticker, and a red sticker. Which boxes must you turn around?",
+    "options": [
+      "FRAGILE and the blue sticker",
+      "Only FRAGILE",
+      "FRAGILE and the red sticker",
+      "All four"
+    ],
+    "correctAnswer": "FRAGILE and the red sticker",
+    "explanation": "Only a FRAGILE box without a blue sticker can break the claim. FRAGILE might have the wrong sticker, and the red sticker might be on a FRAGILE box. The blue sticker is tempting, but it can only agree: the claim does not say that other boxes cannot be blue.",
+    "difficulty": "hard"
   }
 ];
