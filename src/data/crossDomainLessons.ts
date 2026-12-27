@@ -9,6 +9,7 @@ import { frontierFoundationsLessons } from './frontierFoundationsLessons';
 import { societiesAndWellnessLessons } from './societiesAndWellnessLessons';
 import { probabilityLessons } from './probabilityLessons';
 import { algorithmLessons } from './algorithmLessons';
+import { neuralNetworkLessons } from './neuralNetworkLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -22,4 +23,5 @@ export const crossDomainLessons = [
   ...societiesAndWellnessLessons,
   ...probabilityLessons,
   ...algorithmLessons,
+  ...neuralNetworkLessons,
 ];

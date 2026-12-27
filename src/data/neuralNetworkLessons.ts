@@ -1,0 +1,95 @@
+import { Lesson } from '../types/lesson';
+
+export const neuralNetworkLessons: Lesson[] = [
+  {
+    id: 'neural-networks-and-backpropagation-intuition',
+    title: 'Neural Networks & Backpropagation Intuition',
+    subtitle: 'Predict forward, trace the error back, adjust',
+    description: 'Step through a tiny neural network, trace its error back to each weight, and see how small corrections become learning.',
+    coreQuestion: 'When a network is wrong, how does it know which weights to change?',
+    firstPrinciple: 'A weight affects the error through the path that connects them. Multiply the effects along that path to find which way, and how strongly, the weight moves the loss.',
+    durationMinutes: 18,
+    difficulty: 'intermediate',
+    emoji: '🤖',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['algorithm-state', 'feedback-strength'],
+    recommendedLessonIds: ['feedback-strength-changes-stability', 'sorting-makes-procedure-visible', 'algorithms-and-big-o-visualized'],
+    learningObjectives: [
+      'Calculate the prediction of a small network from its input and weights.',
+      'Interpret the sign and size of a gradient as the effect of a small weight change.',
+      'Trace an output error back to an earlier weight by multiplying effects along the path.',
+      'Explain why a learning rate that is too large can make the loss rise.',
+    ],
+    concepts: [
+      { id: 'forward-pass', label: 'Forward pass', description: 'Using the input and current weights to calculate each neuron and then the prediction.' },
+      { id: 'loss-gradient', label: 'Loss gradient', description: 'How fast the loss changes as one weight increases slightly while the others stay fixed.' },
+      { id: 'error-backpropagation', label: 'Backpropagation', description: 'Working backward from the loss and multiplying local effects to find the gradient of every weight.' },
+      { id: 'learning-rate', label: 'Learning rate', description: 'The number that scales each gradient to set how far a weight moves in one update.' },
+    ],
+    tutorBrief: 'Start with the forward calculation, then the nudge question, then the chain of effects. Ask for the sign of a gradient before its size. The lab uses ReLU hidden neurons, no bias terms, one training example, and a loss of half the squared error, so the slope of the loss with respect to the prediction is prediction minus target. Backpropagation computes gradients; gradient descent uses them to update weights. Do not imply that artificial neurons work like brain cells or that low training loss means good results on new data.',
+    blocks: [
+      {
+        id: 'forward-chain', type: 'explain', eyebrow: 'First principle', title: 'A prediction is built in small steps',
+        body: 'Our network has one input, two hidden neurons called A and B, and one output. Each hidden neuron multiplies the input by a weight and turns any negative result into 0. The output multiplies A and B by their own weights and adds the results. With an input of 2, A becomes 2 and B becomes 1. Their outgoing weights are 1 and −1, so the prediction is 2 × 1 + 1 × (−1) = 1. The target is 3, so the prediction is 2 too low.',
+        bullets: ['Forward: calculate the prediction and its loss.', 'Backward: find how each weight affects the loss.', 'Update: move each weight a little in the direction that lowers it.'],
+      },
+      {
+        id: 'forward-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Follow one path forward',
+        prompt: 'An input of 3 reaches a hidden neuron through a weight of −2. The neuron turns negative results into 0. Its outgoing weight is 5. How much does it add to the prediction?',
+        options: ['−30', '−6', '0', '5'],
+        correctAnswer: '0',
+        explanation: 'The neuron first gets 3 × (−2) = −6 and turns it into 0. Then 0 × 5 = 0, so this path adds nothing to the prediction.',
+        conceptIds: ['forward-pass'],
+      },
+      {
+        id: 'backprop-lab', type: 'interactive', eyebrow: 'Predict → step → adjust', title: 'Trace the error back',
+        body: 'The lab opens with the same network and a target of 3. Step forward to see the loss, then backward to see each gradient. Select any weight to compare its gradient with the result of a real nudge. Then update the weights and run forward again.',
+        visual: 'backprop-network',
+        challenge: 'Before tracing the input weights, predict which one should rise and which should fall. Then finish the update and see whether the loss drops. Next, reset, set the learning rate to 0.20, and predict the loss after one full round.',
+      },
+      {
+        id: 'effect-chain', type: 'explain', eyebrow: 'Why it works', title: 'Multiply the effects along the path',
+        body: 'The prediction is 1 and the target is 3, so the error is −2. To reach the weight from the input to A, multiply by A’s outgoing weight (1), by 1 because A is on, and by the input (2). The gradient is −4, so raising that weight lowers the loss. B has the same input, but its outgoing weight is −1. Its gradient is +4, so that weight should fall.',
+        bullets: ['A negative gradient means the weight should rise.', 'A positive gradient means the weight should fall.', 'A neuron that is off passes back 0, so its weights do not change for this example.'],
+      },
+      {
+        id: 'nudge-compare', type: 'compare', eyebrow: 'Why go backward?', title: 'Test every weight or reuse the work?',
+        prompt: 'Both methods can estimate how each weight affects the loss. Their costs are very different.',
+        left: { label: 'Nudge each weight', body: 'Change one weight slightly, rerun the network, and measure the loss. A network with 1 million weights needs about 1 million extra runs for one update.' },
+        right: { label: 'Backpropagation', body: 'Run forward once and keep the values along the way. Then go backward once, reusing shared results. That gives the gradient of every weight.' },
+      },
+      {
+        id: 'update-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Take one step',
+        prompt: 'A weight is 0.8, its gradient is −3, and the learning rate is 0.1. What is the weight after one update?',
+        options: ['0.5', '0.77', '1.1', '3.8'],
+        correctAnswer: '1.1',
+        explanation: 'Multiply the gradient by the learning rate, then subtract: 0.8 − 0.1 × (−3) = 1.1. The gradient is negative, so the weight moves up.',
+        conceptIds: ['loss-gradient', 'learning-rate'],
+      },
+      {
+        id: 'path-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Choose the direction',
+        prompt: 'A prediction is 4 too low. One hidden neuron is on, receives an input of 2, and has an outgoing weight of −0.5. Which small change to its incoming weight would lower the loss?',
+        options: ['Increase it', 'Decrease it', 'No small change would help', 'It is impossible to tell'],
+        correctAnswer: 'Decrease it',
+        explanation: 'The gradient is −4 × (−0.5) × 1 × 2 = +4, so the weight should fall. A lower incoming weight makes the neuron’s value smaller. Because its outgoing weight is negative, that raises the prediction.',
+        conceptIds: ['error-backpropagation', 'loss-gradient'],
+      },
+      {
+        id: 'process-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Trace a result back to its causes',
+        prompt: 'Think of a result that came from several steps, such as a late arrival or a dish that was too salty. Which step had the strongest effect on the result? What small change would you test next time?',
+        placeholder: 'The result was off by… The step that affected it most was…',
+      },
+      {
+        id: 'backprop-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'The forward pass turns an input into a prediction. The loss measures how wrong it is.',
+          'A gradient tells you how the loss responds to a small increase in one weight.',
+          'Backpropagation multiplies effects along each path and reuses shared results.',
+          'Each weight moves against its gradient. The learning rate sets how far.',
+          'A step that is too large can jump past the low point and make the loss worse.',
+        ],
+      },
+    ],
+  },
+];

@@ -4,6 +4,7 @@
 - `lesson-checkpoint-retry.md` — active-learning checkpoint retry and progress-gating workstream
 - `probability-bayesian-intuition-lesson.md` — Bayesian intuition lesson, lab, and practice questions
 - `algorithms-big-o-visualized-lesson.md` — Big-O lesson, step lab, and practice questions
+- `neural-networks-backpropagation-lesson.md` — neural network lesson, backpropagation lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

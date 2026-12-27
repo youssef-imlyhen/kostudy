@@ -119,6 +119,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_bigo_2: ['halving-search', 'doubling-test'],
   cs_bigo_3: ['doubling-test'],
   cs_bigo_4: ['dominant-term'],
+  cs_neural_1: ['forward-pass'],
+  cs_neural_2: ['loss-gradient'],
+  cs_neural_3: ['error-backpropagation'],
+  cs_neural_4: ['learning-rate', 'loss-gradient'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

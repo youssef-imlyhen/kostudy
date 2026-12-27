@@ -35,7 +35,8 @@ export type LessonVisualId =
   | 'geometry-transform'
   | 'electric-circuit'
   | 'bayes-sequence'
-  | 'big-o-growth';
+  | 'big-o-growth'
+  | 'backprop-network';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

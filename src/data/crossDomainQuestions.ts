@@ -660,5 +660,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "B is faster below 100 items, and A is faster above 100",
     "explanation": "The programs tie when 100n = n², at n = 100. With 10 items, A takes 1,000 steps and B takes 100. With 1,000 items, A takes 100,000 and B takes 1,000,000. Big-O drops the factor of 100, so it tells you who wins for large inputs, not for every input.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_neural_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "In a small network, two hidden neurons have values 2 and 4. Their outgoing weights are 3 and −1. The output adds the two weighted values. What is the prediction?",
+    "options": [
+      "2",
+      "6",
+      "10",
+      "12"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Multiply each hidden value by its outgoing weight, then add: 2 × 3 + 4 × (−1) = 6 − 4 = 2. An answer of 10 ignores the minus sign.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_neural_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A weight has a gradient of +6. You increase the weight by 0.01 and leave the other weights alone. What happens to the loss?",
+    "options": [
+      "It falls by about 0.06",
+      "It rises by about 0.06",
+      "It rises by about 6",
+      "It becomes exactly 6"
+    ],
+    "correctAnswer": "It rises by about 0.06",
+    "explanation": "For a small nudge, the change in loss is about the gradient times the nudge: 6 × 0.01 = 0.06. The gradient is positive, so increasing the weight raises the loss. To lower the loss, move the weight down.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_neural_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A prediction is 2 too high. One hidden neuron got a negative total, so it output 0. For this example, what are the gradients of its incoming and outgoing weights?",
+    "options": [
+      "Both are 2",
+      "Only the incoming gradient is 0",
+      "Only the outgoing gradient is 0",
+      "Both are 0"
+    ],
+    "correctAnswer": "Both are 0",
+    "explanation": "The outgoing gradient is the error times the neuron’s value: 2 × 0 = 0. The incoming gradient passes through a neuron that is off, where a small change in the weight still gives 0. Another example could turn the neuron on and give nonzero gradients.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_neural_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A model has one weight, w. Its loss is w² and its gradient is 2w. Training starts at w = 4 with a learning rate of 1.1. What happens over the next few updates?",
+    "options": [
+      "w reaches 0 in one step",
+      "w moves steadily toward 0",
+      "w jumps past 0 and lands farther away each time",
+      "w stays at 4"
+    ],
+    "correctAnswer": "w jumps past 0 and lands farther away each time",
+    "explanation": "The first update gives 4 − 1.1 × 8 = −4.8, and the next gives −4.8 − 1.1 × (−9.6) = 5.76. The direction is right, but each step is too large, so the loss rises from 16 to about 23 and then 33. A learning rate of 0.1 would move w steadily toward 0.",
+    "difficulty": "hard"
   }
 ];
