@@ -49,17 +49,18 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'scale-time-thresholds',
     title: 'Scale, time, and decision thresholds',
-    description: 'Advance from repeated multiplication to logarithmic scale, time-sensitive compounding, Bayesian updating, and consequence-aware decisions.',
+    description: 'Advance from repeated multiplication to logarithmic scale, time-sensitive compounding, present value, Bayesian updating, and consequence-aware decisions.',
     lessonIds: [
       'exponential-growth-is-repeated-multiplication',
       'logarithms-run-growth-backward',
       'compound-interest-is-time-multiplying',
       'time-changes-who-did-the-work',
+      'compound-interest-discounting-and-present-value',
       'evidence-changes-belief',
       'probability-and-bayesian-intuition',
       'probability-is-not-a-decision',
     ],
-    outcome: 'Reason backward through multiplicative scale, distinguish a projection path from its endpoint, and separate probability estimates from action thresholds.',
+    outcome: 'Reason backward through multiplicative scale, distinguish a projection path from its endpoint, compare money across dates, and separate probability estimates from action thresholds.',
   },
   {
     id: 'boundaries-counterexamples-stability',

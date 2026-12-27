@@ -1140,5 +1140,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "S5 gets 2 votes and loses, but S3 could still win with 3",
     "explanation": "S5 votes for itself and S4 agrees, but S3 refuses because S5 is missing an entry that S3 has. A leader needs 3 of all 5 servers, not a majority of the running ones. S3 has the entry, so all three running servers can vote for it.",
     "difficulty": "hard"
+  },
+  {
+    "id": "finance_pv_1",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You put $500 into an account that pays 4% compound interest a year. How much is there after three years?",
+    "options": [
+      "$512.00",
+      "$520.00",
+      "$560.00",
+      "$562.43"
+    ],
+    "correctAnswer": "$562.43",
+    "explanation": "$500 × 1.04 × 1.04 × 1.04 = $562.43. Adding $20 three times gives $560.00, which leaves out the interest earned on earlier interest.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "finance_pv_2",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You can choose $1,000 today or $1,200 in three years. Both are certain, and you could earn 6% a year elsewhere. Which is worth more?",
+    "options": [
+      "$1,000 today, because money now is always worth more",
+      "$1,000 today, because $1,200 minus 18% is only $984",
+      "$1,200 in three years, because it is worth about $1,008 today",
+      "They are equal, because the 6% rate cancels the wait"
+    ],
+    "correctAnswer": "$1,200 in three years, because it is worth about $1,008 today",
+    "explanation": "$1,200 ÷ 1.06³ is about $1,007.54, slightly more than $1,000. Going forward gives the same answer: $1,000 would grow to only $1,191.02. Subtracting 3 × 6% is not discounting; you must divide by 1.06 once for each year.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_pv_3",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You will receive $1,000 in one year and another $1,000 in 20 years. Your discount rate rises from 5% to 8%. What happens to the two present values?",
+    "options": [
+      "Both fall by 3%, because the rate rose by 3 points",
+      "The near one falls by about 3%, and the distant one by about 43%",
+      "The near one falls by about 43%, and the distant one by about 3%",
+      "Both rise, because a higher rate means more growth"
+    ],
+    "correctAnswer": "The near one falls by about 3%, and the distant one by about 43%",
+    "explanation": "The near payment goes from about $952 to $926. The distant one goes from about $377 to $215, because the higher rate is applied 20 times instead of once.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_pv_4",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A project costs $2,000 today. It pays $1,100 in one year and $1,210 in two years. Your discount rate is 10%. What is the best conclusion?",
+    "options": [
+      "Its net present value is $310, so it clearly beats earning 10%",
+      "Its net present value is $0, so it earns nothing",
+      "Its net present value is $0, so it does as well as earning 10% elsewhere",
+      "Its net present value is negative, because the payments come later"
+    ],
+    "correctAnswer": "Its net present value is $0, so it does as well as earning 10% elsewhere",
+    "explanation": "$1,100 ÷ 1.1 = $1,000 and $1,210 ÷ 1.1² = $1,000. Together they are worth $2,000 today, exactly the cost. You still earn a return of 10% a year. The $310 compares dollars from different dates.",
+    "difficulty": "hard"
   }
 ];

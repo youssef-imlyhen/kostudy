@@ -151,6 +151,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_consensus_2: ['silence-ambiguity'],
   cs_consensus_3: ['safety-before-progress', 'majority-quorum'],
   cs_consensus_4: ['quorum-overlap', 'replicated-log'],
+  finance_pv_1: ['compound-factor'],
+  finance_pv_2: ['present-value', 'discounting'],
+  finance_pv_3: ['discount-rate', 'discounting'],
+  finance_pv_4: ['net-present-value', 'discount-rate'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

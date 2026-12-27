@@ -17,6 +17,7 @@ import { marketLessons } from './marketLessons';
 import { decisionBiasLessons } from './decisionBiasLessons';
 import { cryptographyLessons } from './cryptographyLessons';
 import { distributedSystemsLessons } from './distributedSystemsLessons';
+import { presentValueLessons } from './presentValueLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -38,4 +39,5 @@ export const crossDomainLessons = [
   ...decisionBiasLessons,
   ...cryptographyLessons,
   ...distributedSystemsLessons,
+  ...presentValueLessons,
 ];

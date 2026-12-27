@@ -12,6 +12,7 @@
 - `cognitive-biases-decision-traps-lesson.md` — cognitive bias lesson, decision traps lab, and practice questions
 - `cryptography-public-key-math-lesson.md` — public-key cryptography lesson, key ring lab, and practice questions
 - `distributed-systems-consensus-lesson.md` — distributed consensus lesson, voting lab, and practice questions
+- `compound-interest-present-value-lesson.md` — discounting and present value lesson, money-over-time lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

@@ -43,7 +43,8 @@ export type LessonVisualId =
   | 'market-traders'
   | 'decision-traps'
   | 'public-key-ring'
-  | 'consensus-votes';
+  | 'consensus-votes'
+  | 'present-value';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
