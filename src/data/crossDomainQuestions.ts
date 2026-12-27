@@ -1650,5 +1650,60 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "It is probably too low, because streaks widen the spread but leave the average gain the same",
     "explanation": "The average gain is 2,500 × (0.52 − 0.48) = 100 points either way. With independent rounds, the typical spread is about 50 points, so zero is two spreads below the average. Streaks make steps cancel less, so the spread grows and more games end below zero. The independence rule was wrong, and more runs would not fix it.",
     "difficulty": "hard"
+  },
+  {
+    "id": "stats_clt_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A bakery weighs 25 random rolls every day and writes down only their average weight. After 300 days, it makes a chart of the 300 averages. What does the chart show?",
+    "options": [
+      "How much single rolls differ in weight",
+      "How much the average of 25 rolls varies from sample to sample",
+      "How much the average of 300 rolls varies from sample to sample",
+      "The exact true average weight of all rolls"
+    ],
+    "correctAnswer": "How much the average of 25 rolls varies from sample to sample",
+    "explanation": "Each point on the chart is the average of one sample of 25 rolls, so the chart approximates the sampling distribution for samples of 25. Single rolls vary more than these averages. The number 300 is how many samples there are, not the size of each one.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_clt_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "The averages of 36 random delivery times typically land about 2 minutes from the true average. A company wants this distance to be about 1 minute. How many deliveries should each sample contain?",
+    "options": ["18", "72", "144", "1,296"],
+    "correctAnswer": "144",
+    "explanation": "The standard error shrinks with the square root of the sample size, so half the distance needs 4 times the deliveries: 4 × 36 = 144. Doubling to 72 would only reduce the distance to about 1.4 minutes.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_clt_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "Most repairs at a phone shop take about 20 minutes, but some take several hours. Which chart should look most like a bell curve?",
+    "options": [
+      "The times of 100,000 single repairs",
+      "The times of the 200 repairs in one random sample",
+      "The longest repair in each of 5,000 random samples of 200",
+      "The average repair time in each of 5,000 random samples of 200"
+    ],
+    "correctAnswer": "The average repair time in each of 5,000 random samples of 200",
+    "explanation": "The central limit theorem is about averages of large samples. Charts of single repairs keep the long tail, however many repairs you record. The longest repair is one extreme value, not an average, so high and low values do not balance out.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_clt_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A cycling website asks its visitors how long they travel to work. The 10,000 answers have an average of 24 minutes and a standard deviation of 10 minutes. The website reports: “The average for all workers in the city is very likely between 23.8 and 24.2 minutes.” What is the main problem?",
+    "options": [
+      "The range should be 4 to 44 minutes, because the standard deviation is 10 minutes",
+      "The range covers only chance error, and the visitors may differ from other workers",
+      "The range is too narrow, because 10,000 answers are too few for a large city",
+      "The range is not valid, because travel times do not follow a bell curve"
+    ],
+    "correctAnswer": "The range covers only chance error, and the visitors may differ from other workers",
+    "explanation": "The calculation is correct: 10 ÷ √10,000 = 0.1, and two standard errors are 0.2 minutes. But it describes people who visit a cycling website and choose to answer. The range 4 to 44 is about single travel times, not the average. With 10,000 answers, averages are close to a bell curve even if single times are not.",
+    "difficulty": "hard"
   }
 ];

@@ -26,6 +26,7 @@ import { databaseIndexLessons } from './databaseIndexLessons';
 import { thermodynamicsLessons } from './thermodynamicsLessons';
 import { evolutionLessons } from './evolutionLessons';
 import { monteCarloLessons } from './monteCarloLessons';
+import { samplingDistributionLessons } from './samplingDistributionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -56,4 +57,5 @@ export const crossDomainLessons = [
   ...thermodynamicsLessons,
   ...evolutionLessons,
   ...monteCarloLessons,
+  ...samplingDistributionLessons,
 ];

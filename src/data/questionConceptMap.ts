@@ -187,6 +187,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_montecarlo_2: ['sampling-error', 'monte-carlo-estimate'],
   stats_montecarlo_3: ['random-walk-spread'],
   stats_montecarlo_4: ['simulation-assumptions', 'walk-drift'],
+  stats_clt_1: ['sampling-distribution'],
+  stats_clt_2: ['standard-error'],
+  stats_clt_3: ['central-limit-theorem', 'sampling-distribution'],
+  stats_clt_4: ['sampling-conditions', 'two-standard-error-range'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

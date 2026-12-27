@@ -30,3 +30,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `thermodynamics-heat-work-efficiency-lesson.md` — new lesson, `heat-engine` lab, and four practice questions (`verification`)
 - `evolutionary-dynamics-natural-selection-lesson.md` — new lesson, `allele-dynamics` lab, and four practice questions (`verification`)
 - `monte-carlo-random-walks-lesson.md` — new lesson, `random-walk` lab, and four practice questions (`verification`)
+- `central-limit-theorem-sampling-distributions-lesson.md` — new lesson, `sampling-distribution` lab, and four practice questions (`verification`)

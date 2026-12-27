@@ -52,7 +52,8 @@ export type LessonVisualId =
   | 'index-tree'
   | 'heat-engine'
   | 'allele-dynamics'
-  | 'random-walk';
+  | 'random-walk'
+  | 'sampling-distribution';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
