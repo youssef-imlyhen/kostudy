@@ -720,5 +720,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "w jumps past 0 and lands farther away each time",
     "explanation": "The first update gives 4 − 1.1 × 8 = −4.8, and the next gives −4.8 − 1.1 × (−9.6) = 5.76. The direction is right, but each step is too large, so the loss rises from 16 to about 23 and then 33. A learning rate of 0.1 would move w steadily toward 0.",
     "difficulty": "hard"
+  },
+  {
+    "id": "game_nash_1",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "You and a roommate share one shower. If your roommate picks 7:00, you get 1 from 7:00 and 4 from 8:00. If your roommate picks 8:00, you get 5 from 7:00 and 0 from 8:00. You planned on 8:00, but your roommate has just switched to 8:00. What is your best response now?",
+    "options": [
+      "Stay at 8:00, because it was your plan",
+      "Switch to 7:00, because 5 is more than 0",
+      "Stay at 8:00, because 4 is more than 1",
+      "Either time, because the total is the same"
+    ],
+    "correctAnswer": "Switch to 7:00, because 5 is more than 0",
+    "explanation": "Your roommate is now at 8:00, so compare only 5 and 0. The 4 was for 8:00 when your roommate showered at 7:00. When the other person’s choice changes, your best response can change too.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "game_nash_2",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "You run a café and choose full price or a discount. If the café next door charges full price, you earn 8 from full price and 10 from a discount. If it discounts, you earn 6 from full price and 3 from a discount. Do you have a dominant choice?",
+    "options": [
+      "Yes, a discount, because 10 is the highest payoff",
+      "Yes, full price, because 8 + 6 is more than 10 + 3",
+      "No, your best choice depends on the other café",
+      "No, because both cafés sell coffee"
+    ],
+    "correctAnswer": "No, your best choice depends on the other café",
+    "explanation": "A discount is better if the other café charges full price (10 beats 8). Full price is better if it discounts (6 beats 3). A dominant choice must win both comparisons. Adding the payoffs does not test that.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_nash_3",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "Two drivers meet at a one-lane bridge. Each can go or wait. If one goes and one waits, the one who goes gets 3 and the other gets 1. If both wait, each gets 0. If both go, each gets −5. Which outcomes are Nash equilibria in fixed choices?",
+    "options": [
+      "Only both waiting",
+      "Both waiting and both going",
+      "Only both going",
+      "Either driver goes while the other waits"
+    ],
+    "correctAnswer": "Either driver goes while the other waits",
+    "explanation": "When one goes and one waits, the first driver would fall from 3 to 0 by waiting, and the second would fall from 1 to −5 by going. Neither wants to switch. If both wait, either driver gains by going. If both go, either gains by waiting.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_nash_4",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "Two coworkers answer messages every night. If both answer, each gets 2. If both stay offline, each gets 5. If only one answers, that person gets 4 and the other gets 1. Which change fits this problem best?",
+    "options": [
+      "Agree on the same offline hours",
+      "Have one person go offline alone",
+      "Leave it, because a stable outcome is the best one",
+      "Add a penalty, because answering is always the better choice"
+    ],
+    "correctAnswer": "Agree on the same offline hours",
+    "explanation": "Both answering is stable because going offline alone drops you from 2 to 1. Both offline is also stable because answering alone drops you from 5 to 4. An agreement can move them together, and neither gains by breaking it. Answering is not dominant, so a penalty is not required.",
+    "difficulty": "hard"
   }
 ];

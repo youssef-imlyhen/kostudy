@@ -36,7 +36,8 @@ export type LessonVisualId =
   | 'electric-circuit'
   | 'bayes-sequence'
   | 'big-o-growth'
-  | 'backprop-network';
+  | 'backprop-network'
+  | 'payoff-matrix';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

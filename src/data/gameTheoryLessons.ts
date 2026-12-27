@@ -1,0 +1,95 @@
+import { Lesson } from '../types/lesson';
+
+export const gameTheoryLessons: Lesson[] = [
+  {
+    id: 'game-theory-and-nash-equilibrium-in-daily-decisions',
+    title: 'Game Theory & Nash Equilibrium in Daily Decisions',
+    subtitle: 'Best replies, stable outcomes, and shared traps',
+    description: 'Test everyday choices in a payoff grid, find where nobody wants to switch, and see why a stable outcome can still be bad for everyone.',
+    coreQuestion: 'Why do sensible people get stuck in outcomes that nobody likes?',
+    firstPrinciple: 'Your best choice depends on what others do. An outcome is stable when no person can do better by changing only their own choice.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '♟️',
+    field: 'Game Theory',
+    relatedCategory: 'Game Theory',
+    prerequisiteConceptIds: ['posterior-vs-action'],
+    recommendedLessonIds: ['cooperation-depends-on-the-game-being-repeated', 'how-societies-lock-in-rules', 'price-is-a-coordination-signal'],
+    learningObjectives: [
+      'Find a best response by comparing your payoffs while the other person’s choice stays fixed.',
+      'Test whether an outcome is a Nash equilibrium by checking one switch at a time.',
+      'Recognize a dominant choice and explain why many games do not have one.',
+      'Separate a stable outcome from a good one and suggest a change that could help.',
+    ],
+    concepts: [
+      { id: 'best-response', label: 'Best response', description: 'The choice that gives you the highest payoff for one specific choice by the other player.' },
+      { id: 'dominant-strategy', label: 'Dominant strategy', description: 'A choice that pays you more than your alternatives whatever the other player does.' },
+      { id: 'nash-equilibrium', label: 'Nash equilibrium', description: 'An outcome where every player is already making a best response, so nobody gains by switching alone.' },
+      { id: 'equilibrium-efficiency', label: 'Stable versus good', description: 'An equilibrium can leave everyone worse off than another outcome that they cannot reach by acting alone.' },
+    ],
+    tutorBrief: 'Begin with one person’s comparison while the other choice stays fixed. Only then combine both comparisons to find an equilibrium. The most common error is to pick the cell with the largest total; ask who would switch from it. The lab uses two players, two choices, one round, and simultaneous moves. A tie still counts as a best response, so ties can create extra equilibria. Hide and seek has no equilibrium in fixed choices, but it has one when each player picks each place half the time. Payoffs represent everything a person values, including fairness and care for others, so do not say that game theory assumes people are selfish. An equilibrium is a prediction under assumptions, not advice or a moral judgment.',
+    blocks: [
+      {
+        id: 'best-reply', type: 'explain', eyebrow: 'First principle', title: 'Hold their choice still, then compare yours',
+        body: 'You and a flatmate share a kitchen. If you both clean, you each get 4. If you both skip, you each get 2. If only one of you cleans, the cleaner gets 0 and the other gets 6. Suppose your flatmate cleans: skipping gives you 6 instead of 4. Now suppose your flatmate skips: skipping gives you 2 instead of 0. Skipping pays you more either way, and your flatmate faces the same numbers.',
+        bullets: ['A best response is your best choice against one choice by the other person.', 'A dominant choice is best against every choice they could make.', 'A Nash equilibrium is an outcome where everyone is making a best response.'],
+      },
+      {
+        id: 'response-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Find the best response',
+        prompt: 'You and a coworker each choose early or late lunch. If your coworker goes early, you get 3 from early and 1 from late. If your coworker goes late, you get 2 from early and 5 from late. Your coworker is going early. What is your best response?',
+        options: ['Late, because 5 is the highest number', 'Early, because 3 is more than 1', 'Late, because its payoffs add up to more', 'Either one, because lunch is shared'],
+        correctAnswer: 'Early, because 3 is more than 1',
+        explanation: 'Your coworker is going early, so only 3 and 1 are possible. The 5 needs your coworker to go late.',
+        conceptIds: ['best-response'],
+      },
+      {
+        id: 'payoff-lab', type: 'interactive', eyebrow: 'Predict → test → redesign', title: 'Find where nobody wants to switch',
+        body: 'Pick a situation and tap a cell to start there. Test one player’s switch at a time. If neither player moves, you have found a Nash equilibrium. Show the best replies to check your answer.',
+        visual: 'payoff-matrix',
+        challenge: 'In the shared kitchen, start with both cleaning and predict where the switches will end. Then find the smallest cost on skipping that makes Clean / Clean the only stable cell. Next, try hide and seek without a cost. Can you find a cell where nobody moves?',
+      },
+      {
+        id: 'stable-not-best', type: 'explain', eyebrow: 'Why it works', title: 'Stable does not mean good',
+        body: 'In the kitchen, both people skip and get 2 each, even though both cleaning would give them 4 each. Nobody is being irrational. From Skip / Skip, cleaning alone drops you from 2 to 0. Escaping takes two changes, and each person controls only one. A cost on skipping can change this. Skipping gains each person 2 points, so a cost of 2 only creates a tie. A cost of 3 makes cleaning the better choice either way.',
+        bullets: ['To test for stability, change one player at a time.', 'To judge whether an outcome is good, compare it with the other outcomes.', 'Some games have two stable cells. Hide and seek has none unless players mix their choices at random.'],
+      },
+      {
+        id: 'trap-compare', type: 'compare', eyebrow: 'Match the fix to the problem', title: 'Tempted to switch or unsure what to match?',
+        prompt: 'Two people can miss a better outcome for different reasons.',
+        left: { label: 'Dilemma', body: 'In the kitchen, each person gains by skipping even after both promise to clean. Talking may not be enough. Change the payoffs with a rule, a cost, or future consequences.' },
+        right: { label: 'Coordination', body: 'With no phone signal, both friends want to be in the same place. Neither would leave once they match. A shared plan or a usual meeting place can solve it without any penalty.' },
+      },
+      {
+        id: 'dominance-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Is one choice always better?',
+        prompt: 'You can drive or take the bus. If your neighbor drives, you get 2 from driving and 1 from the bus. If your neighbor takes the bus, you get 5 from driving and 4 from the bus. Do you have a dominant choice?',
+        options: ['Yes, the bus', 'No, it depends on your neighbor', 'No, because the payoffs change', 'Yes, driving'],
+        correctAnswer: 'Yes, driving',
+        explanation: 'Driving wins both comparisons: 2 beats 1, and 5 beats 4. Your neighbor changes how much you get, but not which choice is better for you.',
+        conceptIds: ['dominant-strategy'],
+      },
+      {
+        id: 'concert-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Everyone is standing',
+        prompt: 'At a concert, everyone stands to see. Anyone who sits alone sees nothing. If everyone sat, they would all see just as well and be more comfortable. Is everyone standing a Nash equilibrium?',
+        options: ['Yes, because nobody gains by sitting alone', 'Yes, because standing is best for the group', 'No, because everyone would prefer to sit', 'No, because an equilibrium needs exactly two people'],
+        correctAnswer: 'Yes, because nobody gains by sitting alone',
+        explanation: 'The test changes one person at a time. Sitting alone means losing the view, so each person stays standing. Everyone sitting would be better for the group, but one person cannot make that happen.',
+        conceptIds: ['nash-equilibrium', 'equilibrium-efficiency'],
+      },
+      {
+        id: 'daily-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a game in your week',
+        prompt: 'Think of a situation where your best choice depended on someone else, such as chores, replying to messages, or choosing a route. What would each person gain or lose by switching alone? Is the problem temptation or coordination, and what one change might help?',
+        placeholder: 'If I switched alone, I would… They would… One change that might help is…',
+      },
+      {
+        id: 'nash-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Hold the other person’s choice still, then compare your own payoffs.',
+          'A Nash equilibrium is an outcome where nobody gains by switching alone.',
+          'A dominant choice is best whatever others do. Many games have none.',
+          'Stable is not the same as good. A better outcome may need several people to change together.',
+          'For temptation, change the payoffs. For coordination, create a shared expectation.',
+        ],
+      },
+    ],
+  },
+];

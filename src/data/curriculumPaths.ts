@@ -103,9 +103,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'local-rules-large-patterns',
     title: 'How local rules become large patterns',
-    description: 'Connect reusable word parts, formal rules, repeated interaction, cohort aging, multiplicative growth, and networks that learn from error.',
-    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'cooperation-depends-on-the-game-being-repeated', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'neural-networks-and-backpropagation-intuition'],
-    outcome: 'Recognize how composition, update rules, memory, age structure, repeated multiplication, and error correction generate large-scale outcomes.',
+    description: 'Connect reusable word parts, formal rules, best responses, repeated interaction, cohort aging, multiplicative growth, and networks that learn from error.',
+    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'cooperation-depends-on-the-game-being-repeated', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'neural-networks-and-backpropagation-intuition'],
+    outcome: 'Recognize how composition, update rules, incentives, memory, age structure, repeated multiplication, and error correction generate large-scale outcomes.',
   },
   {
     id: 'sound-societies-and-human-wellness',

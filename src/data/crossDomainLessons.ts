@@ -10,6 +10,7 @@ import { societiesAndWellnessLessons } from './societiesAndWellnessLessons';
 import { probabilityLessons } from './probabilityLessons';
 import { algorithmLessons } from './algorithmLessons';
 import { neuralNetworkLessons } from './neuralNetworkLessons';
+import { gameTheoryLessons } from './gameTheoryLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -24,4 +25,5 @@ export const crossDomainLessons = [
   ...probabilityLessons,
   ...algorithmLessons,
   ...neuralNetworkLessons,
+  ...gameTheoryLessons,
 ];

@@ -123,6 +123,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_neural_2: ['loss-gradient'],
   cs_neural_3: ['error-backpropagation'],
   cs_neural_4: ['learning-rate', 'loss-gradient'],
+  game_nash_1: ['best-response'],
+  game_nash_2: ['dominant-strategy', 'best-response'],
+  game_nash_3: ['nash-equilibrium'],
+  game_nash_4: ['equilibrium-efficiency', 'nash-equilibrium'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
