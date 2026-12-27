@@ -28,6 +28,7 @@ import { evolutionLessons } from './evolutionLessons';
 import { monteCarloLessons } from './monteCarloLessons';
 import { samplingDistributionLessons } from './samplingDistributionLessons';
 import { gradientDescentLessons } from './gradientDescentLessons';
+import { compressionLessons } from './compressionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -60,4 +61,5 @@ export const crossDomainLessons = [
   ...monteCarloLessons,
   ...samplingDistributionLessons,
   ...gradientDescentLessons,
+  ...compressionLessons,
 ];

@@ -23,6 +23,7 @@
 - `monte-carlo-random-walks-lesson.md` — Monte Carlo and random walks lesson, random walk lab, and practice questions
 - `central-limit-theorem-sampling-distributions-lesson.md` — central limit theorem lesson, sampling distribution lab, and practice questions
 - `gradient-descent-momentum-local-minima-lesson.md` — gradient descent lesson, descent lab, and practice questions
+- `compression-huffman-prefix-trees-lesson.md` — Huffman coding lesson, code tree lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

@@ -195,6 +195,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_descent_2: ['momentum-carry'],
   cs_descent_3: ['local-minimum', 'descent-basin'],
   cs_descent_4: ['step-overshoot', 'momentum-carry'],
+  info_huffman_1: ['huffman-merge'],
+  info_huffman_2: ['prefix-tree-path'],
+  info_huffman_3: ['prefix-rule'],
+  info_huffman_4: ['variable-length-code', 'huffman-limits'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

@@ -1765,5 +1765,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Run B rolled past the lower valley and settled in a higher one",
     "explanation": "Momentum keeps part of each step, so run B still had speed when it reached the lower valley. It rolled through, crossed a hill, and lost its speed in a higher valley. Momentum changes how w moves, not the curve, and the push from the slope always points downhill. Once run B has settled, more steps do not help.",
     "difficulty": "hard"
+  },
+  {
+    "id": "info_huffman_1",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A message contains E 9 times, T 6 times, A 5 times, X twice, and Q once. Which two letters does Huffman’s method join first?",
+    "options": [
+      "E and T",
+      "X and Q",
+      "A and X",
+      "E and Q"
+    ],
+    "correctAnswer": "X and Q",
+    "explanation": "Huffman’s method joins the two smallest counts, here 2 and 1. This join adds one bit to only 3 letters of the message. The rarest letters end up deepest in the tree, where long codes cost the least.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "info_huffman_2",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A prefix code uses A = 0, B = 10, C = 110, and D = 111. You receive 1100100. What is the message?",
+    "options": [
+      "CABA",
+      "CAAB",
+      "DABA",
+      "CBAA"
+    ],
+    "correctAnswer": "CABA",
+    "explanation": "Follow the bits until you reach a letter, then start again: 110 is C, 0 is A, 10 is B, and 0 is A. You never have to look ahead, because no code is the start of another.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_huffman_3",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "You want to read each letter as soon as its last bit arrives, with no separators. Which set of codes allows this?",
+    "options": [
+      "0, 01, 10, 11",
+      "1, 10, 100, 000",
+      "00, 11, 110, 01",
+      "1, 01, 001, 000"
+    ],
+    "correctAnswer": "1, 01, 001, 000",
+    "explanation": "No code in this set is the start of another. In the other sets, 0 is the start of 01, 1 is the start of 10, and 11 is the start of 110. After reading those shorter codes, you could not yet tell whether the letter was finished.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_huffman_4",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "Huffman coding shrinks a large text file by 40%. You run Huffman coding again on the bytes of the compressed file, and it hardly gets any smaller. What is the best explanation?",
+    "options": [
+      "The prefix rule allows each file to be compressed only once",
+      "In the compressed file, all byte values are about equally common",
+      "The second run removes information that the first run needs",
+      "The second tree joined the largest groups first"
+    ],
+    "correctAnswer": "In the compressed file, all byte values are about equally common",
+    "explanation": "Huffman coding saves space by giving common symbols shorter codes. The first run already used up most of the difference between common and rare bytes. With nearly equal counts, almost every byte gets a code of about 8 bits, and the second code table takes extra space.",
+    "difficulty": "hard"
   }
 ];

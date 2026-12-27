@@ -32,3 +32,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `monte-carlo-random-walks-lesson.md` — new lesson, `random-walk` lab, and four practice questions (`verification`)
 - `central-limit-theorem-sampling-distributions-lesson.md` — new lesson, `sampling-distribution` lab, and four practice questions (`verification`)
 - `gradient-descent-momentum-local-minima-lesson.md` — new lesson, `gradient-descent` lab, and four practice questions (`verification`)
+- `compression-huffman-prefix-trees-lesson.md` — new lesson, `huffman-tree` lab, and four practice questions (`verification`)

@@ -54,7 +54,8 @@ export type LessonVisualId =
   | 'allele-dynamics'
   | 'random-walk'
   | 'sampling-distribution'
-  | 'gradient-descent';
+  | 'gradient-descent'
+  | 'huffman-tree';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

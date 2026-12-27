@@ -51,6 +51,7 @@ const AlleleDynamicsLab = lazy(() => import('./AlleleDynamicsLab'));
 const RandomWalkLab = lazy(() => import('./RandomWalkLab'));
 const SamplingDistributionLab = lazy(() => import('./SamplingDistributionLab'));
 const GradientDescentLab = lazy(() => import('./GradientDescentLab'));
+const HuffmanTreeLab = lazy(() => import('./HuffmanTreeLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -101,6 +102,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'random-walk': RandomWalkLab,
   'sampling-distribution': SamplingDistributionLab,
   'gradient-descent': GradientDescentLab,
+  'huffman-tree': HuffmanTreeLab,
 };
 
 interface LabNote {

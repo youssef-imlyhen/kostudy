@@ -95,9 +95,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'uncertainty-information-networks',
     title: 'Uncertainty, information, and networks',
-    description: 'Move from probability and surprise to the entropy limit, noisy evidence, network paths, systematic route search, agreement between unreliable servers, belief updating, estimates from repeated simulation, and the behavior of sample averages.',
-    lessonIds: ['information-is-reduction-in-uncertainty', 'information-theory-and-shannon-entropy', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'graph-search-bfs-dfs-and-shortest-paths', 'distributed-systems-and-consensus-intuition', 'evidence-changes-belief', 'probability-and-bayesian-intuition', 'monte-carlo-simulation-and-random-walks', 'central-limit-theorem-and-sampling-distributions'],
-    outcome: 'Separate source uncertainty, compression limits, evidence overlap, network opportunity, route search, group agreement, posterior belief, simulation error, and sampling variation as different layers of an information process.',
+    description: 'Move from probability and surprise to the entropy limit, codes that come close to it, noisy evidence, network paths, systematic route search, agreement between unreliable servers, belief updating, estimates from repeated simulation, and the behavior of sample averages.',
+    lessonIds: ['information-is-reduction-in-uncertainty', 'information-theory-and-shannon-entropy', 'compression-huffman-coding-and-prefix-trees', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'graph-search-bfs-dfs-and-shortest-paths', 'distributed-systems-and-consensus-intuition', 'evidence-changes-belief', 'probability-and-bayesian-intuition', 'monte-carlo-simulation-and-random-walks', 'central-limit-theorem-and-sampling-distributions'],
+    outcome: 'Separate source uncertainty, compression limits, code design, evidence overlap, network opportunity, route search, group agreement, posterior belief, simulation error, and sampling variation as different layers of an information process.',
   },
   {
     id: 'structure-invariants-and-release',
