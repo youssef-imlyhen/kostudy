@@ -31,3 +31,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `evolutionary-dynamics-natural-selection-lesson.md` — new lesson, `allele-dynamics` lab, and four practice questions (`verification`)
 - `monte-carlo-random-walks-lesson.md` — new lesson, `random-walk` lab, and four practice questions (`verification`)
 - `central-limit-theorem-sampling-distributions-lesson.md` — new lesson, `sampling-distribution` lab, and four practice questions (`verification`)
+- `gradient-descent-momentum-local-minima-lesson.md` — new lesson, `gradient-descent` lab, and four practice questions (`verification`)

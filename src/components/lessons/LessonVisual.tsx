@@ -50,6 +50,7 @@ const HeatEngineLab = lazy(() => import('./HeatEngineLab'));
 const AlleleDynamicsLab = lazy(() => import('./AlleleDynamicsLab'));
 const RandomWalkLab = lazy(() => import('./RandomWalkLab'));
 const SamplingDistributionLab = lazy(() => import('./SamplingDistributionLab'));
+const GradientDescentLab = lazy(() => import('./GradientDescentLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -99,6 +100,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'allele-dynamics': AlleleDynamicsLab,
   'random-walk': RandomWalkLab,
   'sampling-distribution': SamplingDistributionLab,
+  'gradient-descent': GradientDescentLab,
 };
 
 interface LabNote {

@@ -27,6 +27,7 @@ import { thermodynamicsLessons } from './thermodynamicsLessons';
 import { evolutionLessons } from './evolutionLessons';
 import { monteCarloLessons } from './monteCarloLessons';
 import { samplingDistributionLessons } from './samplingDistributionLessons';
+import { gradientDescentLessons } from './gradientDescentLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -58,4 +59,5 @@ export const crossDomainLessons = [
   ...evolutionLessons,
   ...monteCarloLessons,
   ...samplingDistributionLessons,
+  ...gradientDescentLessons,
 ];

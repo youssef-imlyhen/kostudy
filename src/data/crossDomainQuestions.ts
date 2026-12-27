@@ -1705,5 +1705,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "The range covers only chance error, and the visitors may differ from other workers",
     "explanation": "The calculation is correct: 10 ÷ √10,000 = 0.1, and two standard errors are 0.2 minutes. But it describes people who visit a cycling website and choose to answer. The range 4 to 44 is about single travel times, not the average. With 10,000 answers, averages are close to a bell curve even if single times are not.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_descent_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A model is trained with gradient descent and no momentum. The learning rate never changes, but the steps get shorter as the model gets close to a low point. Why?",
+    "options": [
+      "The slope gets flatter near the low point",
+      "The learning rate falls on its own",
+      "The loss becomes negative",
+      "The model uses less data for each step"
+    ],
+    "correctAnswer": "The slope gets flatter near the low point",
+    "explanation": "Each step is the learning rate times the slope. Near the bottom of a smooth valley the slope approaches 0, so the steps shrink even though the learning rate is fixed.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_descent_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "The last step moved w by +0.4. Now the slope is +3, the learning rate is 0.1, and momentum is 0.5. How does w move next?",
+    "options": [
+      "It moves by −0.3",
+      "It moves by −0.1",
+      "It moves by +0.2",
+      "It moves by +0.5"
+    ],
+    "correctAnswer": "It moves by −0.1",
+    "explanation": "The push is −0.1 × 3 = −0.3, and the carry is 0.5 × 0.4 = +0.2. Together they give −0.1. The slope now pushes left, but the carry cancels part of that push. An answer of −0.3 ignores momentum, and +0.2 ignores the slope.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_descent_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "You train the same model from 10 random starting points. Seven runs settle at a loss of 0.8 and three settle at 0.3. Which conclusion is justified?",
+    "options": [
+      "The lowest possible loss is 0.8, because most runs ended there",
+      "The lowest possible loss is 0.3, because no run went lower",
+      "The best loss found is 0.3, but a lower one may exist",
+      "The seven runs at 0.8 only needed more steps"
+    ],
+    "correctAnswer": "The best loss found is 0.3, but a lower one may exist",
+    "explanation": "The starting point decides which valley a run reaches. Seven runs show only that many starts lead to 0.8, not that it is the best. Ten starts may also have missed a lower valley. Runs that have settled have a slope of about 0, so more steps with the same settings would not move them.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_descent_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Two runs use the same loss curve, starting point, and learning rate. Run A has no momentum and settles at a loss of 0.2. Run B has momentum 0.9 and settles at a loss of 1.55. What is the best explanation?",
+    "options": [
+      "Run B stopped too early and would reach 0.2 with more steps",
+      "Momentum changed the loss curve and raised its lowest point",
+      "Run B rolled past the lower valley and settled in a higher one",
+      "Momentum made run B follow the slope uphill"
+    ],
+    "correctAnswer": "Run B rolled past the lower valley and settled in a higher one",
+    "explanation": "Momentum keeps part of each step, so run B still had speed when it reached the lower valley. It rolled through, crossed a hill, and lost its speed in a higher valley. Momentum changes how w moves, not the curve, and the push from the slope always points downhill. Once run B has settled, more steps do not help.",
+    "difficulty": "hard"
   }
 ];

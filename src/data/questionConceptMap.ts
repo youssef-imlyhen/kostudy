@@ -191,6 +191,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_clt_2: ['standard-error'],
   stats_clt_3: ['central-limit-theorem', 'sampling-distribution'],
   stats_clt_4: ['sampling-conditions', 'two-standard-error-range'],
+  cs_descent_1: ['gradient-step'],
+  cs_descent_2: ['momentum-carry'],
+  cs_descent_3: ['local-minimum', 'descent-basin'],
+  cs_descent_4: ['step-overshoot', 'momentum-carry'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

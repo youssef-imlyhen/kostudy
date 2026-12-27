@@ -53,7 +53,8 @@ export type LessonVisualId =
   | 'heat-engine'
   | 'allele-dynamics'
   | 'random-walk'
-  | 'sampling-distribution';
+  | 'sampling-distribution'
+  | 'gradient-descent';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
