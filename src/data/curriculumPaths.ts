@@ -10,14 +10,15 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'change-through-time',
     title: 'How systems change through time',
-    description: 'Move from one object in motion to chemical balance, population change, and a planet-scale energy system.',
+    description: 'Move from one object in motion to chemical balance, population change, the limits on turning heat into work, and a planet-scale energy system.',
     lessonIds: [
       'a-throw-is-two-motions',
       'equilibrium-never-stands-still',
       'selection-changes-populations',
+      'thermodynamics-heat-work-and-efficiency-limits',
       'climate-starts-with-an-energy-budget',
     ],
-    outcome: 'Recognize state, rate, feedback, balance, and change across very different scientific systems.',
+    outcome: 'Recognize state, rate, feedback, balance, limits, and change across very different scientific systems.',
   },
   {
     id: 'signals-decisions-patterns',

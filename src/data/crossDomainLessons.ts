@@ -23,6 +23,7 @@ import { graphSearchLessons } from './graphSearchLessons';
 import { causalInferenceLessons } from './causalInferenceLessons';
 import { fourierLessons } from './fourierLessons';
 import { databaseIndexLessons } from './databaseIndexLessons';
+import { thermodynamicsLessons } from './thermodynamicsLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -50,4 +51,5 @@ export const crossDomainLessons = [
   ...causalInferenceLessons,
   ...fourierLessons,
   ...databaseIndexLessons,
+  ...thermodynamicsLessons,
 ];

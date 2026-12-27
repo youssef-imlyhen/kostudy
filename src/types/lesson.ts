@@ -49,7 +49,8 @@ export type LessonVisualId =
   | 'graph-search'
   | 'confounding-split'
   | 'harmonic-builder'
-  | 'index-tree';
+  | 'index-tree'
+  | 'heat-engine';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

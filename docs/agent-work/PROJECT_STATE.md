@@ -27,3 +27,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `causal-inference-confounding-lesson.md` — new lesson, `confounding-split` lab, and four practice questions (`verification`)
 - `fourier-sine-harmonics-lesson.md` — new lesson, `harmonic-builder` lab, and four practice questions (`verification`)
 - `database-indexing-b-tree-lesson.md` — new lesson, `index-tree` lab, and four practice questions (`verification`)
+- `thermodynamics-heat-work-efficiency-lesson.md` — new lesson, `heat-engine` lab, and four practice questions (`verification`)

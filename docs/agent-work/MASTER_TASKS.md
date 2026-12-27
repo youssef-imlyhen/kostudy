@@ -18,6 +18,7 @@
 - `causal-inference-confounding-lesson.md` — causal inference lesson, confounding lab, and practice questions
 - `fourier-sine-harmonics-lesson.md` — Fourier intuition lesson, harmonic builder lab, and practice questions
 - `database-indexing-b-tree-lesson.md` — database indexing and B-tree lesson, index tree lab, and practice questions
+- `thermodynamics-heat-work-efficiency-lesson.md` — thermodynamics lesson, heat engine lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

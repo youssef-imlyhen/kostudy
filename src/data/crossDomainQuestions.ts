@@ -1495,5 +1495,60 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Remove indexes that neither the report nor a data rule needs",
     "explanation": "Each insert must update all six indexes, and some updates split pages. The report reads nearly every row, so a full scan suits it and the indexes save little. Check first for indexes that enforce a rule, such as no duplicate readings.",
     "difficulty": "hard"
+  },
+  {
+    "id": "physics_thermo_1",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "In each cycle, an engine takes in 500 J of energy from a flame, turns a shaft with 150 J, and passes the rest to cooling water. Which description is correct?",
+    "options": [
+      "500 J of heat in, 150 J of work out, 350 J of heat out",
+      "500 J of work in, 150 J of heat out, 350 J of work out",
+      "500 J of heat in, 150 J of work out, 350 J destroyed",
+      "500 J of heat in, 150 J of work out, 650 J of heat out"
+    ],
+    "correctAnswer": "500 J of heat in, 150 J of work out, 350 J of heat out",
+    "explanation": "The flame and the water exchange energy with the engine because of temperature differences, so those transfers are heat. Turning a shaft is work. The engine ends each cycle as it started, so 500 J in must equal 150 J + 350 J out.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "physics_thermo_2",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "A large tank at 400 K passes 1,200 J of heat straight to a large room at 300 K. No engine is involved, and both temperatures stay steady. What happens to the total entropy?",
+    "options": [
+      "It falls by 1 J/K",
+      "It stays the same, because the energy is conserved",
+      "It rises by 1 J/K",
+      "It rises by 7 J/K"
+    ],
+    "correctAnswer": "It rises by 1 J/K",
+    "explanation": "The tank loses 1,200 ÷ 400 = 3 J/K and the room gains 1,200 ÷ 300 = 4 J/K, so the total rises by 1 J/K. Energy is conserved, but a chance to get work from that heat has been lost.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_thermo_3",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "An engine runs between a boiler at 227 °C and a river at 27 °C. What is the highest efficiency it could have? (Add 273 to change °C to kelvin.)",
+    "options": ["12%", "40%", "60%", "88%"],
+    "correctAnswer": "40%",
+    "explanation": "In kelvin, the temperatures are 500 K and 300 K, so the limit is 1 − 300 ÷ 500 = 40%. Using Celsius gives 1 − 27 ÷ 227 = 88%, which is wrong because 0 °C is not zero temperature. 60% is the share of heat that must go to the river.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_thermo_4",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "A heat pump uses 1 kJ of electricity and delivers 4 kJ of heat to a house. On a much colder day, it delivers only 2.5 kJ for each 1 kJ. Which explanation fits both facts?",
+    "options": [
+      "It creates 3 kJ of energy on the mild day, and creates less in the cold",
+      "It moves heat in from outdoors, and a larger temperature gap means more work for each joule delivered",
+      "It turns electricity into heat with 400% efficiency, and the cold slows the electricity down",
+      "It stores heat on mild days and releases it on cold days"
+    ],
+    "correctAnswer": "It moves heat in from outdoors, and a larger temperature gap means more work for each joule delivered",
+    "explanation": "On the mild day, 3 kJ comes from the outdoor air and 1 kJ from electricity, so the energy balances. The least work needed is 1 − cold ÷ hot for each joule delivered. That share grows as the outdoor air gets colder.",
+    "difficulty": "hard"
   }
 ];

@@ -175,6 +175,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_index_2: ['btree-fan-out', 'page-read-cost'],
   cs_index_3: ['index-range-scan', 'sorted-index'],
   cs_index_4: ['index-write-cost', 'page-read-cost'],
+  physics_thermo_1: ['heat-versus-work', 'cycle-energy-balance'],
+  physics_thermo_2: ['entropy-accounting'],
+  physics_thermo_3: ['carnot-limit'],
+  physics_thermo_4: ['heat-pump-leverage', 'cycle-energy-balance'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
