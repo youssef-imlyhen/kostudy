@@ -73,6 +73,7 @@ export const curriculumPaths: CurriculumPath[] = [
       'counterexamples-break-invalid-forms',
       'sorting-makes-procedure-visible',
       'efficiency-is-how-work-scales',
+      'algorithms-and-big-o-visualized',
     ],
     outcome: 'Identify qualitative boundaries, construct decisive counterexamples, and compare how systems change as parameters or input size grow.',
   },

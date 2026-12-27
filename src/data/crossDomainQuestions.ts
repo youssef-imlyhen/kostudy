@@ -600,5 +600,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "50%",
     "explanation": "A 10% chance is odds of 1 to 9. The friends add nothing beyond the post, so there is one clue to count: 9 to 9, or 50%. Treating the three reports as independent would multiply the odds by 9 three times and wrongly give about 99%.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_bigo_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A guest list has 500 names in no particular order. You check the names one at a time to see whether Mina is on it. What is the largest number of names you might have to check?",
+    "options": [
+      "1",
+      "9",
+      "250",
+      "500"
+    ],
+    "correctAnswer": "500",
+    "explanation": "The list is unordered, so a checked name tells you nothing about where Mina might be. If she is last or missing, you check all 500. Checking 9 names would be enough only if the list were sorted and you used binary search.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_bigo_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Binary search needs at most 10 checks for a sorted list of 1,000 items. What is the most it needs for a sorted list of 1,000,000 items?",
+    "options": [
+      "20",
+      "100",
+      "1,000",
+      "10,000"
+    ],
+    "correctAnswer": "20",
+    "explanation": "Each check discards about half of the remaining items. Going from 1,000 to 1,000,000 is about 10 doublings, and each doubling adds about one check. That gives about 10 more checks, for a maximum of 20. The list is 1,000 times as long, but the work only doubles.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_bigo_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A photo app looks for duplicates. It makes about 1 million comparisons for 1,000 photos, 4 million for 2,000 photos, and 16 million for 4,000 photos. Which growth fits best?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "correctAnswer": "O(n²)",
+    "explanation": "Each time the number of photos doubles, the comparisons become 4 times as many. Since 2² = 4, this is quadratic growth. Linear growth would only double the comparisons.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_bigo_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "For n items, program A takes 100n steps and program B takes n² steps. Every step takes the same time. Which statement is correct?",
+    "options": [
+      "A is faster for every input size",
+      "B is faster for every input size",
+      "B is faster below 100 items, and A is faster above 100",
+      "A is faster below 100 items, and B is faster above 100"
+    ],
+    "correctAnswer": "B is faster below 100 items, and A is faster above 100",
+    "explanation": "The programs tie when 100n = n², at n = 100. With 10 items, A takes 1,000 steps and B takes 100. With 1,000 items, A takes 100,000 and B takes 1,000,000. Big-O drops the factor of 100, so it tells you who wins for large inputs, not for every input.",
+    "difficulty": "hard"
   }
 ];

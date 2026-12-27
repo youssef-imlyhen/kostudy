@@ -34,7 +34,8 @@ export type LessonVisualId =
   | 'stick-slip'
   | 'geometry-transform'
   | 'electric-circuit'
-  | 'bayes-sequence';
+  | 'bayes-sequence'
+  | 'big-o-growth';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

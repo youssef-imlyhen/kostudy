@@ -12,3 +12,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 
 - `lesson-checkpoint-retry.md` — checkpoint retry and progress-gating improvement (`verification`)
 - `probability-bayesian-intuition-lesson.md` — new lesson, `bayes-sequence` lab, and four practice questions (`verification`)
+- `algorithms-big-o-visualized-lesson.md` — new lesson, `big-o-growth` lab, and four practice questions (`verification`)

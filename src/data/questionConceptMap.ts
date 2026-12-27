@@ -115,6 +115,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_intuition_2: ['likelihood-ratio'],
   stats_intuition_3: ['sequential-updating', 'likelihood-ratio'],
   stats_intuition_4: ['evidence-independence', 'sequential-updating'],
+  cs_bigo_1: ['worst-case-steps'],
+  cs_bigo_2: ['halving-search', 'doubling-test'],
+  cs_bigo_3: ['doubling-test'],
+  cs_bigo_4: ['dominant-term'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

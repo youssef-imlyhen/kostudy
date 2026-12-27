@@ -31,6 +31,7 @@ const StickSlipLab = lazy(() => import('./StickSlipLab'));
 const GeometryTransformLab = lazy(() => import('./GeometryTransformLab'));
 const CircuitLab = lazy(() => import('./CircuitLab'));
 const BayesSequenceLab = lazy(() => import('./BayesSequenceLab'));
+const BigOGrowthLab = lazy(() => import('./BigOGrowthLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -61,6 +62,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'geometry-transform': GeometryTransformLab,
   'electric-circuit': CircuitLab,
   'bayes-sequence': BayesSequenceLab,
+  'big-o-growth': BigOGrowthLab,
 };
 
 interface LabNote {

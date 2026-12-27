@@ -13,7 +13,7 @@ const allowedVisualIds: LessonVisualId[] = [
   'exponential-growth', 'compound-growth', 'orbit-motion', 'predator-prey', 'truth-table',
   'population-pyramid', 'signal-detection', 'morphology-builder', 'color-context', 'repeated-game',
   'entropy-compression', 'network-diffusion', 'stick-slip', 'geometry-transform', 'electric-circuit',
-  'bayes-sequence',
+  'bayes-sequence', 'big-o-growth',
 ];
 const allowedVisuals = new Set<LessonVisualId>(allowedVisualIds);
 const allowedBlockTypes = new Set(['explain', 'interactive', 'checkpoint', 'reflection', 'takeaways', 'compare', 'resources']);

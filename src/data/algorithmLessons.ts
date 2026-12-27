@@ -1,0 +1,95 @@
+import { Lesson } from '../types/lesson';
+
+export const algorithmLessons: Lesson[] = [
+  {
+    id: 'algorithms-and-big-o-visualized',
+    title: 'Algorithms & Big-O Visualized',
+    subtitle: 'Count steps, double the input, name the growth',
+    description: 'Step through four small procedures, watch what happens when the input doubles, and turn the pattern into Big-O notation.',
+    coreQuestion: 'If the input doubles, what happens to the work?',
+    firstPrinciple: 'Big-O describes how the number of steps grows with input size. It keeps the fastest-growing part and drops constant factors and smaller terms.',
+    durationMinutes: 16,
+    difficulty: 'intermediate',
+    emoji: '📈',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['input-size', 'work-growth'],
+    recommendedLessonIds: ['efficiency-is-how-work-scales', 'sorting-makes-procedure-visible', 'logarithms-run-growth-backward'],
+    learningObjectives: [
+      'Count the worst-case steps of a simple procedure.',
+      'Use the doubling test to tell constant, logarithmic, linear, and quadratic growth apart.',
+      'Explain why halving the remaining items leads to logarithmic growth.',
+      'Turn a step-count formula into Big-O by keeping its dominant term.',
+    ],
+    concepts: [
+      { id: 'worst-case-steps', label: 'Worst-case steps', description: 'The largest number of steps a procedure can need for any input of a given size.' },
+      { id: 'doubling-test', label: 'Doubling test', description: 'Doubling the input size and comparing step counts to reveal how work grows.' },
+      { id: 'halving-search', label: 'Halving search', description: 'Discarding about half of the remaining sorted items with each check, so doubling the list adds about one check.' },
+      { id: 'dominant-term', label: 'Dominant term', description: 'The fastest-growing part of a step count. Big-O keeps it and drops constant factors and smaller terms.' },
+    ],
+    tutorBrief: 'Start with exact step counts, then the doubling test, then notation. Ask for a prediction before each run. Big-O is formally an upper bound on growth; here it names the tightest simple bound, as is common in practice. Worst case and Big-O are separate ideas: one chooses which input to consider, the other describes growth. Mention that binary search needs sorted data and that constants matter at small sizes.',
+    blocks: [
+      {
+        id: 'count-steps', type: 'explain', eyebrow: 'First principle', title: 'Count steps, not seconds',
+        body: 'You are looking for one name on a list of 8. If the list is unordered and the name is missing, you must check all 8. If the list is sorted, you can check near the middle and discard about half each time, so 4 checks are always enough. Seconds depend on the computer. Step counts belong to the procedure.',
+        bullets: ['Choose what counts as one step.', 'Choose which case you are counting, such as the worst case.', 'Then change the input size and count again.'],
+      },
+      {
+        id: 'growth-lab', type: 'interactive', eyebrow: 'Predict → step → compare', title: 'Double the input and watch the work',
+        body: 'Pick a procedure and step through it. Then move the size slider, which doubles the input at each stop, and run it again. The table shows how each total responds to doubling.',
+        visual: 'big-o-growth',
+        challenge: 'Binary search needs 4 steps for 8 items. Before moving the slider, predict its total for 16 and 32 items. Then make the same predictions for “Compare all pairs” and explain why the two grow so differently.',
+      },
+      {
+        id: 'halving-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'What does doubling cost?',
+        prompt: 'In the worst case, binary search needs 5 checks for 16 sorted items. How many does it need for 32?',
+        options: ['5', '6', '10', '32'],
+        correctAnswer: '6',
+        explanation: 'One check rules out about half of the 32 items and leaves at most 16. Those need 5 more checks, so the total is 6. Doubling the list adds only one check.',
+        conceptIds: ['halving-search', 'doubling-test'],
+      },
+      {
+        id: 'loop-compare', type: 'compare', eyebrow: 'Look at the structure', title: 'One pass or every pair?',
+        prompt: 'The shape of a procedure often tells you how it grows.',
+        left: { label: 'One pass: O(n)', body: 'Look at each item once. With 8 items, that is 8 steps. With 16 items, it is 16. Doubling the input doubles the work.' },
+        right: { label: 'Every pair: O(n²)', body: 'Compare each item with every other item. With 8 items, that is 28 pairs. With 16 items, it is 120. As lists get larger, doubling the input makes the work about 4 times as large.' },
+      },
+      {
+        id: 'doubling-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Read the pattern',
+        prompt: 'A procedure takes 1,000 steps for 100 items, 2,000 steps for 200 items, and 4,000 steps for 400 items. Which growth fits?',
+        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+        correctAnswer: 'O(n)',
+        explanation: 'Each time the input doubles, the steps double too. That is linear growth. It takes 10 steps per item, but Big-O drops that constant factor.',
+        conceptIds: ['doubling-test'],
+      },
+      {
+        id: 'name-growth', type: 'explain', eyebrow: 'From count to notation', title: 'Keep the part that takes over',
+        body: 'Comparing all pairs of n items takes n²/2 − n/2 steps. For 1,000 items, the first part is 500,000 and the second is only 500. The n² part decides how the total grows, so we write O(n²).',
+        bullets: ['Drop smaller terms: n²/2 − n/2 becomes n²/2.', 'Drop constant factors: n²/2 becomes n².', 'Remember what was dropped. It can still matter for small inputs.'],
+      },
+      {
+        id: 'dominant-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Name the growth',
+        prompt: 'A program takes 5n + 300 steps for n items. Which Big-O best describes its growth?',
+        options: ['O(300)', 'O(n)', 'O(n + 300)', 'O(n²)'],
+        correctAnswer: 'O(n)',
+        explanation: 'The 300 setup steps stay fixed while 5n keeps growing. Drop the 300 and the constant factor 5, which leaves O(n). For small inputs, though, the setup is most of the work: at n = 10, it is 300 of 350 steps.',
+        conceptIds: ['dominant-term'],
+      },
+      {
+        id: 'growth-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find growth in everyday work',
+        prompt: 'Think of a task you repeat, such as finding a file, greeting guests, or checking a list. What counts as one step? What would happen to the number of steps if there were twice as many items?',
+        placeholder: 'One step is… With twice as many items, I would need…',
+      },
+      {
+        id: 'big-o-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Big-O describes how work grows, not how many seconds a program takes.',
+          'When the input doubles, O(1) stays the same, O(log n) adds about a fixed amount, O(n) doubles, and O(n²) roughly quadruples.',
+          'Halving the remaining items is powerful, but binary search needs sorted data.',
+          'Keep the dominant term, then drop its constant factor.',
+          'For small inputs, the dropped parts can decide which program is faster.',
+        ],
+      },
+    ],
+  },
+];
