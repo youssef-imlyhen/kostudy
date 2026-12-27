@@ -11,6 +11,7 @@ import { probabilityLessons } from './probabilityLessons';
 import { algorithmLessons } from './algorithmLessons';
 import { neuralNetworkLessons } from './neuralNetworkLessons';
 import { gameTheoryLessons } from './gameTheoryLessons';
+import { informationTheoryLessons } from './informationTheoryLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -26,4 +27,5 @@ export const crossDomainLessons = [
   ...algorithmLessons,
   ...neuralNetworkLessons,
   ...gameTheoryLessons,
+  ...informationTheoryLessons,
 ];

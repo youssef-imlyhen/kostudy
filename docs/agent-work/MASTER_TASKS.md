@@ -6,6 +6,7 @@
 - `algorithms-big-o-visualized-lesson.md` — Big-O lesson, step lab, and practice questions
 - `neural-networks-backpropagation-lesson.md` — neural network lesson, backpropagation lab, and practice questions
 - `game-theory-nash-equilibrium-lesson.md` — game theory lesson, payoff matrix lab, and practice questions
+- `information-theory-shannon-entropy-lesson.md` — Shannon entropy lesson, question plan lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

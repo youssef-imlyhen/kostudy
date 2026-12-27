@@ -89,9 +89,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'uncertainty-information-networks',
     title: 'Uncertainty, information, and networks',
-    description: 'Move from probability and surprise to noisy evidence, network paths, and belief updating.',
-    lessonIds: ['information-is-reduction-in-uncertainty', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'evidence-changes-belief', 'probability-and-bayesian-intuition'],
-    outcome: 'Separate source uncertainty, evidence overlap, network opportunity, and posterior belief as different layers of an information process.',
+    description: 'Move from probability and surprise to the entropy limit, noisy evidence, network paths, and belief updating.',
+    lessonIds: ['information-is-reduction-in-uncertainty', 'information-theory-and-shannon-entropy', 'signals-hide-inside-noise', 'structure-shapes-how-things-spread', 'evidence-changes-belief', 'probability-and-bayesian-intuition'],
+    outcome: 'Separate source uncertainty, compression limits, evidence overlap, network opportunity, and posterior belief as different layers of an information process.',
   },
   {
     id: 'structure-invariants-and-release',

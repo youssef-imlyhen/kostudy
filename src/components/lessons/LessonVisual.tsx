@@ -34,6 +34,7 @@ const BayesSequenceLab = lazy(() => import('./BayesSequenceLab'));
 const BigOGrowthLab = lazy(() => import('./BigOGrowthLab'));
 const BackpropNetworkLab = lazy(() => import('./BackpropNetworkLab'));
 const PayoffMatrixLab = lazy(() => import('./PayoffMatrixLab'));
+const QuestionPlanLab = lazy(() => import('./QuestionPlanLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -67,6 +68,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'big-o-growth': BigOGrowthLab,
   'backprop-network': BackpropNetworkLab,
   'payoff-matrix': PayoffMatrixLab,
+  'question-plan': QuestionPlanLab,
 };
 
 interface LabNote {

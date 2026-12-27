@@ -127,6 +127,10 @@ export const questionConceptMap: Record<string, string[]> = {
   game_nash_2: ['dominant-strategy', 'best-response'],
   game_nash_3: ['nash-equilibrium'],
   game_nash_4: ['equilibrium-efficiency', 'nash-equilibrium'],
+  info_shannon_1: ['bit-as-fair-split'],
+  info_shannon_2: ['surprise-in-bits'],
+  info_shannon_3: ['entropy-as-average', 'surprise-in-bits'],
+  info_shannon_4: ['entropy-limit', 'entropy-as-average'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

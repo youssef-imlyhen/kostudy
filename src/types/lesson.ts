@@ -37,7 +37,8 @@ export type LessonVisualId =
   | 'bayes-sequence'
   | 'big-o-growth'
   | 'backprop-network'
-  | 'payoff-matrix';
+  | 'payoff-matrix'
+  | 'question-plan';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

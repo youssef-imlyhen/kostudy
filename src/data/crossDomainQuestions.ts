@@ -780,5 +780,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Agree on the same offline hours",
     "explanation": "Both answering is stable because going offline alone drops you from 2 to 1. Both offline is also stable because answering alone drops you from 5 to 4. An agreement can move them together, and neither gains by breaking it. Answering is not dominant, so a penalty is not required.",
     "difficulty": "hard"
+  },
+  {
+    "id": "info_shannon_1",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A friend picks a whole number from 1 to 64, all equally likely. You ask whether it is above 32, and the answer is yes. If every question keeps cutting the options in half, how many more do you need?",
+    "options": [
+      "6",
+      "31",
+      "5",
+      "32"
+    ],
+    "correctAnswer": "5",
+    "explanation": "The first answer gave you one bit and left 32 numbers. They shrink 32 → 16 → 8 → 4 → 2 → 1, which takes five more questions. Six is the total for all 64 numbers.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "info_shannon_2",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "Your bus is late on 1 day in 4. The office elevator is broken on 1 day in 8. The two are independent, and today both happen. How many bits of surprise is that in total?",
+    "options": [
+      "5 bits",
+      "6 bits",
+      "12 bits",
+      "32 bits"
+    ],
+    "correctAnswer": "5 bits",
+    "explanation": "A 1/4 event gives 2 bits and a 1/8 event gives 3 bits. Independent surprises add, so the total is 5 bits. You can check it from the combined chance: 1/4 × 1/8 = 1/32, which is five halvings.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_shannon_3",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "At a café, half of the orders are coffee, a quarter are tea, and a quarter are juice. What is the entropy of one order?",
+    "options": [
+      "1 bit",
+      "5 bits",
+      "2 bits",
+      "1.5 bits"
+    ],
+    "correctAnswer": "1.5 bits",
+    "explanation": "The surprises are 1 bit for coffee and 2 bits each for tea and juice. Weight them by how often they happen: 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 bits. Adding them without weights gives 5, which is not an average.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_shannon_4",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A sensor reports “normal” 90% of the time and “fault” 10% of the time. Readings are independent, and the entropy is about 0.47 bits per reading. You now store each reading as one bit. How far can lossless compression go?",
+    "options": [
+      "No further, because one reading cannot use less than one bit",
+      "Below 1 bit per reading by coding groups, but not below about 0.47",
+      "As far as you like, if the code is clever enough",
+      "To almost zero, because rare faults can be left out"
+    ],
+    "correctAnswer": "Below 1 bit per reading by coding groups, but not below about 0.47",
+    "explanation": "A reading coded alone needs at least one whole bit. A code for groups of readings can give a short codeword to a long run of “normal”, so the average per reading drops toward 0.47. Entropy is the limit. Leaving out the faults would lose information.",
+    "difficulty": "hard"
   }
 ];

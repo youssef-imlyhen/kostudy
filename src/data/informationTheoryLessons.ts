@@ -1,0 +1,95 @@
+import { Lesson } from '../types/lesson';
+
+export const informationTheoryLessons: Lesson[] = [
+  {
+    id: 'information-theory-and-shannon-entropy',
+    title: 'Information Theory & Shannon Entropy',
+    subtitle: 'Yes/no questions, surprise, and the limit of compression',
+    description: 'Find lost keys with as few yes/no questions as you can, and discover the limit that no plan can beat.',
+    coreQuestion: 'How few yes/no questions can you ask, on average, and still always find the answer?',
+    firstPrinciple: 'A fair yes/no question gives one bit. Entropy is the average surprise of a source in bits, and no plan of yes/no questions can average fewer.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🔑',
+    field: 'Information Theory',
+    relatedCategory: 'Information Theory',
+    prerequisiteConceptIds: ['symbol-probability', 'self-information'],
+    recommendedLessonIds: ['information-is-reduction-in-uncertainty', 'probability-and-bayesian-intuition', 'signals-hide-inside-noise'],
+    learningObjectives: [
+      'Count bits as the number of fair yes/no questions needed to find one of several equally likely options.',
+      'Convert a probability into surprise, and add the surprise of independent events.',
+      'Calculate entropy by weighting each outcome’s surprise by its probability.',
+      'Use entropy to judge whether a question plan or lossless code is possible.',
+    ],
+    concepts: [
+      { id: 'bit-as-fair-split', label: 'One bit', description: 'The information in the answer to a yes/no question when both answers are equally likely.' },
+      { id: 'surprise-in-bits', label: 'Surprise in bits', description: 'The base-two logarithm of 1 divided by the probability. Halving the probability adds one bit, and independent surprises add up.' },
+      { id: 'entropy-as-average', label: 'Entropy as an average', description: 'The surprise of every outcome, weighted by how often that outcome happens.' },
+      { id: 'entropy-limit', label: 'The entropy limit', description: 'No plan of yes/no questions, and no lossless code, can average fewer bits per outcome than the entropy.' },
+    ],
+    tutorBrief: 'Start with halving equally likely options, then move to unequal chances. Introduce the logarithm as a count of halvings. The most common error is to confuse the surprise of one rare outcome with the entropy of the whole source: a rare outcome is very surprising but adds little to the average because it seldom happens. A second error is to average the surprises without weighting them. In the lab, a finished plan is a binary prefix code: yes and no are the two digits. The best plan matches the entropy only when every question is a fair split. With chances of 90, 5, 3 and 2 percent, the best plan averages 1.15 questions while the entropy is about 0.62 bits, because even an easy search costs one whole question. Coding many independent outcomes together closes that gap but never crosses the limit. The limit assumes a known model, independent outcomes, and lossless recovery. Entropy says nothing about meaning or importance.',
+    blocks: [
+      {
+        id: 'halving-story', type: 'explain', eyebrow: 'First principle', title: 'A good question cuts the options in half',
+        body: 'Your keys are in one of eight drawers, all equally likely, and a friend knows which. You could ask about one drawer at a time, but that might take seven questions. Instead, ask whether they are in the first four. Either answer leaves four drawers. The next question leaves two, and the third leaves one. Three questions always work.',
+        bullets: ['A yes/no answer gives one bit when yes and no are equally likely.', 'Eight equal options take three halvings, so finding one gives 3 bits.', 'A lopsided question gives less than one bit on average, because you could already guess the answer.'],
+      },
+      {
+        id: 'halving-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Count the halvings',
+        prompt: 'A friend picks one of 32 songs, all equally likely. You ask yes/no questions that always cut the remaining songs in half. How many do you need?',
+        options: ['16', '5', '31', '32'],
+        correctAnswer: '5',
+        explanation: 'The songs left go 32 → 16 → 8 → 4 → 2 → 1. That is five halvings, so finding the song gives 5 bits.',
+        conceptIds: ['bit-as-fair-split'],
+      },
+      {
+        id: 'question-plan-lab', type: 'interactive', eyebrow: 'Predict → build → compare', title: 'Find the keys with fewer questions',
+        body: 'Build a plan of yes/no questions that always finds the keys. Tap the places your question asks about, check the split, and ask it. When the plan is complete, compare its average with the entropy. You will see where that number comes from next.',
+        visual: 'question-plan',
+        challenge: 'Find a plan for “All equal”, then use the same questions for “Usually the desk”. Can you get the average below 2? Then try “Almost always”. Why can’t any plan get the average below 1, even though the entropy is lower?',
+      },
+      {
+        id: 'average-surprise', type: 'explain', eyebrow: 'Why it works', title: 'Entropy is the average surprise',
+        body: 'Surprise counts halvings. A chance of 1/2 gives 1 bit, 1/4 gives 2 bits, and 1/8 gives 3 bits. In “Usually the desk”, the four places have surprises of 1, 2, 3 and 3 bits. Weight each one by its chance: 1/2 × 1 + 1/4 × 2 + 1/8 × 3 + 1/8 × 3 = 1.75 bits. That is the entropy. The best plan also averages 1.75 questions, because it asks one question for the desk, two for the coat, and three for the others.',
+        bullets: ['Likely outcomes should get short question paths. Rare ones can have longer paths.', 'Surprises of independent events add. A 1/2 event and a 1/4 event together give 1 + 2 = 3 bits.', 'If you write 1 for yes and 0 for no, a question plan becomes a code. Entropy limits lossless compression for the same reason.'],
+      },
+      {
+        id: 'one-versus-average', type: 'compare', eyebrow: 'Do not mix these up', title: 'One surprise or the average?',
+        prompt: 'In “Almost always”, the car has a 2% chance and the desk has 90%.',
+        left: { label: 'Surprise of one outcome', body: 'Finding the keys in the car gives about 5.6 bits. Finding them on the desk gives only about 0.15 bits.' },
+        right: { label: 'Entropy of the source', body: 'The average is only about 0.62 bits. The car is very surprising, but it happens so rarely that it adds just 0.11 bits to the average.' },
+      },
+      {
+        id: 'alarm-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'How surprising is the alarm?',
+        prompt: 'An alarm goes off on 1 day in 16. It goes off today. How many bits of surprise is that?',
+        options: ['1/16 of a bit', '1 bit', '16 bits', '4 bits'],
+        correctAnswer: '4 bits',
+        explanation: 'Halve 1 four times to reach 1/16: 1/2, 1/4, 1/8, 1/16. Each halving adds one bit of surprise.',
+        conceptIds: ['surprise-in-bits'],
+      },
+      {
+        id: 'claim-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Would you believe this app?',
+        prompt: 'A game sends one of four moves: up, down, left or right. All four are equally likely, and each move is independent of the others. An app claims to store long games without losing anything, using 1.5 bits per move on average. Is that possible?',
+        options: ['Yes, because a clever code can shorten every move', 'No, because the entropy is 2 bits per move', 'Yes, because some moves can get 1-bit codes', 'No, because every move needs a full byte'],
+        correctAnswer: 'No, because the entropy is 2 bits per move',
+        explanation: 'Each move has a surprise of 2 bits, so the average is also 2 bits. Giving one move a shorter code forces longer codes on others. With equal chances, that never lowers the average below 2.',
+        conceptIds: ['entropy-as-average', 'entropy-limit'],
+      },
+      {
+        id: 'entropy-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a predictable source',
+        prompt: 'Think of something that repeats in your life, such as the weather, your lunch, or the first word of a text message. What are the possible outcomes, and roughly how likely is each one? Which yes/no question would you ask first?',
+        placeholder: 'The outcomes are… The most likely is… I would first ask…',
+      },
+      {
+        id: 'entropy-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'A fair yes/no question gives one bit. A lopsided one gives less on average.',
+          'Each time you halve a probability, you add one bit of surprise.',
+          'Entropy is the average surprise, weighted by how often each outcome happens.',
+          'No question plan or lossless code can average fewer bits than the entropy.',
+          'Give likely outcomes short codes and rare outcomes longer ones.',
+        ],
+      },
+    ],
+  },
+];
