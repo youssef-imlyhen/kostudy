@@ -42,7 +42,8 @@ export type LessonVisualId =
   | 'eigen-directions'
   | 'market-traders'
   | 'decision-traps'
-  | 'public-key-ring';
+  | 'public-key-ring'
+  | 'consensus-votes';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

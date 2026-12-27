@@ -16,6 +16,7 @@ import { linearAlgebraLessons } from './linearAlgebraLessons';
 import { marketLessons } from './marketLessons';
 import { decisionBiasLessons } from './decisionBiasLessons';
 import { cryptographyLessons } from './cryptographyLessons';
+import { distributedSystemsLessons } from './distributedSystemsLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -36,4 +37,5 @@ export const crossDomainLessons = [
   ...marketLessons,
   ...decisionBiasLessons,
   ...cryptographyLessons,
+  ...distributedSystemsLessons,
 ];

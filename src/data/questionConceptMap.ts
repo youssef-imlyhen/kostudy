@@ -147,6 +147,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_crypto_2: ['digital-signature', 'public-private-pair'],
   cs_crypto_3: ['key-inverse'],
   cs_crypto_4: ['factoring-asymmetry', 'key-inverse'],
+  cs_consensus_1: ['majority-quorum'],
+  cs_consensus_2: ['silence-ambiguity'],
+  cs_consensus_3: ['safety-before-progress', 'majority-quorum'],
+  cs_consensus_4: ['quorum-overlap', 'replicated-log'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

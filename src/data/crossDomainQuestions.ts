@@ -1080,5 +1080,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Split 77 into 7 × 11, get 6 × 10 = 60, and find the power that matches 7",
     "explanation": "The matching power is 43, because 7 × 43 = 301 = 5 × 60 + 1. A public key always contains enough information to find the private key. Real keys are safe only because their public numbers take far too long to split.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_consensus_1",
+    "type": "multiple-choice",
+    "category": "Distributed Systems",
+    "question": "A cluster of seven servers needs a majority for every decision. How many servers can crash while the others can still decide?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correctAnswer": "3",
+    "explanation": "A majority of seven is 4, so 7 − 4 = 3 servers can be down. The number 4 is how many must keep running, not how many can fail.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_consensus_2",
+    "type": "multiple-choice",
+    "category": "Distributed Systems",
+    "question": "Server A is one of five servers. It has heard nothing from server B for ten seconds. What does A know about B?",
+    "options": [
+      "B has crashed, because a working server would have answered",
+      "B is running, but the network between them is broken",
+      "B may have crashed, be slow, or be cut off, and A cannot tell which",
+      "B has left the cluster, so a majority is now 3 of the 4 other servers"
+    ],
+    "correctAnswer": "B may have crashed, be slow, or be cut off, and A cannot tell which",
+    "explanation": "All three cases look the same from A. This is also why B still counts as a member: a majority is still 3 of 5, because B may be running and voting where A cannot see it.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_consensus_3",
+    "type": "multiple-choice",
+    "category": "Distributed Systems",
+    "question": "A bank uses six servers and needs a majority for every transfer. A network fault splits them into two groups of three. What happens to new transfers?",
+    "options": [
+      "Both groups accept them, because three is half of six",
+      "Neither group accepts them until the groups reconnect",
+      "The group with the old leader accepts them, and the other group waits",
+      "Both groups accept them and compare their lists later"
+    ],
+    "correctAnswer": "Neither group accepts them until the groups reconnect",
+    "explanation": "A majority of six is 4, and each group has only 3. The old leader cannot confirm anything either, because it also needs 4 copies. All transfers stop, but the two groups can never disagree about the money.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_consensus_4",
+    "type": "multiple-choice",
+    "category": "Distributed Systems",
+    "question": "Servers S1 to S5 use a leader and a log. S1, S2, and S3 stored an entry, and the client was told it was confirmed. Then S1 and S2 crash. S5, which does not have the entry, asks for votes. What happens?",
+    "options": [
+      "S5 wins with 3 votes, and the entry is lost",
+      "S5 wins with 2 votes, because only three servers are running",
+      "S5 gets 2 votes and loses, but S3 could still win with 3",
+      "No server can win, because two of the five servers are down"
+    ],
+    "correctAnswer": "S5 gets 2 votes and loses, but S3 could still win with 3",
+    "explanation": "S5 votes for itself and S4 agrees, but S3 refuses because S5 is missing an entry that S3 has. A leader needs 3 of all 5 servers, not a majority of the running ones. S3 has the entry, so all three running servers can vote for it.",
+    "difficulty": "hard"
   }
 ];
