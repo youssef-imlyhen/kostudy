@@ -112,9 +112,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'local-rules-large-patterns',
     title: 'How local rules become large patterns',
-    description: 'Connect reusable word parts, formal rules, best responses, repeated interaction, cohort aging, multiplicative growth, the local slope of a curve, networks that learn from error, and the downhill steps that train them.',
-    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'cooperation-depends-on-the-game-being-repeated', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'calculus-derivatives-as-local-linearization', 'neural-networks-and-backpropagation-intuition', 'gradient-descent-momentum-and-local-minima'],
-    outcome: 'Recognize how composition, update rules, incentives, memory, age structure, repeated multiplication, local slopes, error correction, and step-by-step descent generate large-scale outcomes.',
+    description: 'Connect reusable word parts, formal rules, best responses, repeated interaction, auction rules, cohort aging, multiplicative growth, the local slope of a curve, networks that learn from error, and the downhill steps that train them.',
+    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'cooperation-depends-on-the-game-being-repeated', 'mechanism-design-and-auction-theory', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'calculus-derivatives-as-local-linearization', 'neural-networks-and-backpropagation-intuition', 'gradient-descent-momentum-and-local-minima'],
+    outcome: 'Recognize how composition, update rules, incentives, rule design, memory, age structure, repeated multiplication, local slopes, error correction, and step-by-step descent generate large-scale outcomes.',
   },
   {
     id: 'sound-societies-and-human-wellness',

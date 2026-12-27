@@ -37,3 +37,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `tcp-congestion-control-packet-flow-lesson.md` — new lesson, `congestion-window` lab, and four practice questions (`verification`)
 - `floating-point-precision-pitfalls-lesson.md` — new lesson, `floating-point` lab, and four practice questions (`verification`)
 - `options-payoffs-hedging-lesson.md` — new lesson, `option-payoff` lab, and four practice questions (`verification`)
+- `mechanism-design-auction-theory-lesson.md` — new lesson, `auction-rules` lab, and four practice questions (`verification`)

@@ -2065,5 +2065,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "At least $4.70, and $6.70 if the market price is $7.00",
     "explanation": "Below $5.00 she uses the puts and sells for $5.00, so she never gets less than $5.00 − $0.30 = $4.70. At $7.00 she ignores the puts, sells at the market price, and is down only the premium. Receiving the same amount at every price would need an agreement to sell at a fixed price, which also removes the gain.",
     "difficulty": "hard"
+  },
+  {
+    "id": "game_auction_1",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "In a secret auction, the highest bid wins and the winner pays the second-highest bid. A guitar is worth $200 to you. You bid $250, and the next bid is $230. What is your result?",
+    "options": [
+      "You gain $20, because you paid less than your bid",
+      "You lose $30, because you paid $230",
+      "You lose $50, because you paid $250",
+      "You gain $0, because you won"
+    ],
+    "correctAnswer": "You lose $30, because you paid $230",
+    "explanation": "You pay the second-highest bid, $230, for a guitar worth $200 to you. Compare the price with your value, not with your bid. An honest bid of $200 would have lost, and you would have ended with $0. Bidding above your value adds only wins like this one.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "game_auction_2",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "The winner of a secret auction pays their own bid. A desk is worth $100 to you. You think that a bid of $60 wins half the time, $80 wins 70% of the time, and $100 always wins. Which bid gives you the highest average gain?",
+    "options": [
+      "$60",
+      "$80",
+      "$100",
+      "All three give the same average gain"
+    ],
+    "correctAnswer": "$60",
+    "explanation": "Multiply what you keep by the chance to win. A bid of $60 gives $40 × 50% = $20, $80 gives $20 × 70% = $14, and $100 gives $0 × 100% = $0. The bid that wins most often is the worst one here, because it leaves you nothing.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_auction_3",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "A seller uses second-price auctions with honest bidders and tries a reserve price of $50. Four auctions have these pairs of values: $90 and $70, $80 and $20, $60 and $40, $30 and $10. How does the total income compare with having no reserve?",
+    "options": [
+      "It falls by $10, because one item is not sold",
+      "It stays the same, because the bids are the same",
+      "It rises by $40, because two prices go up",
+      "It rises by $30, because the gains are bigger than the lost sale"
+    ],
+    "correctAnswer": "It rises by $30, because the gains are bigger than the lost sale",
+    "explanation": "Without a reserve, the seller earns 70 + 20 + 40 + 10 = $140. With it, the prices are $70, $50, and $50, and the last item is not sold, so the total is $170. Two prices rise by $30 and $10, and one $10 sale is lost. Honest bidding stays best here, so the bids do not change.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_auction_4",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "A city has one free market stall and wants to give it to the trader who values it most. Only the traders know their own values, and they do not work together. Which rule fits this goal best?",
+    "options": [
+      "Ask each trader for their value, and give the stall free to the highest number",
+      "Take secret bids. The highest bid wins and pays the second-highest bid",
+      "Take secret bids. The highest bid wins, and every trader pays the average bid",
+      "Give the stall to the trader who asks first"
+    ],
+    "correctAnswer": "Take secret bids. The highest bid wins and pays the second-highest bid",
+    "explanation": "Under this rule, each trader’s best choice is to bid their true value, so the highest bid shows who values the stall most. If the stall is free, everyone has a reason to exaggerate. If everyone pays the average bid, your own bid changes what you pay even when you lose, so honesty is not safe. Asking first shows speed, not value.",
+    "difficulty": "hard"
   }
 ];

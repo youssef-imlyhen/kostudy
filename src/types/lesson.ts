@@ -59,7 +59,8 @@ export type LessonVisualId =
   | 'memo-table'
   | 'congestion-window'
   | 'floating-point'
-  | 'option-payoff';
+  | 'option-payoff'
+  | 'auction-rules';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

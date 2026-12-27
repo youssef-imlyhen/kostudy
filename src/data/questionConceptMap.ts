@@ -215,6 +215,10 @@ export const questionConceptMap: Record<string, string[]> = {
   finance_option_2: ['premium-break-even'],
   finance_option_3: ['option-seller-duty', 'expiry-payoff'],
   finance_option_4: ['hedge-floor', 'premium-break-even'],
+  game_auction_1: ['truthful-bidding'],
+  game_auction_2: ['bid-shading'],
+  game_auction_3: ['reserve-price', 'revenue-equivalence'],
+  game_auction_4: ['mechanism-rules', 'truthful-bidding'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

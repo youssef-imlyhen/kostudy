@@ -33,6 +33,7 @@ import { dynamicProgrammingLessons } from './dynamicProgrammingLessons';
 import { congestionControlLessons } from './congestionControlLessons';
 import { floatingPointLessons } from './floatingPointLessons';
 import { optionPayoffLessons } from './optionPayoffLessons';
+import { auctionLessons } from './auctionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -70,4 +71,5 @@ export const crossDomainLessons = [
   ...congestionControlLessons,
   ...floatingPointLessons,
   ...optionPayoffLessons,
+  ...auctionLessons,
 ];

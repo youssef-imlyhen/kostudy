@@ -28,6 +28,7 @@
 - `tcp-congestion-control-packet-flow-lesson.md` — TCP congestion control lesson, congestion window lab, and practice questions
 - `floating-point-precision-pitfalls-lesson.md` — floating-point lesson, precision lab, and practice questions
 - `options-payoffs-hedging-lesson.md` — options and hedging lesson, option payoff lab, and practice questions
+- `mechanism-design-auction-theory-lesson.md` — mechanism design and auction lesson, auction rules lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.
