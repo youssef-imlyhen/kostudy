@@ -46,7 +46,8 @@ export type LessonVisualId =
   | 'consensus-votes'
   | 'present-value'
   | 'local-linearization'
-  | 'graph-search';
+  | 'graph-search'
+  | 'confounding-split';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

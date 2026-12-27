@@ -1320,5 +1320,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "3 minutes, because C is taken first and gives B a smaller total",
     "explanation": "After A, the waiting totals are C at 1 and B at 4. The search takes C, which lowers B to 1 + 2 = 3. A total can fall while a place is waiting. The answer 2 counts only the last road, not the whole trip from A.",
     "difficulty": "hard"
+  },
+  {
+    "id": "stats_causal_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "City records show that fires with more firefighters present end with more damage. What is the best explanation?",
+    "options": [
+      "Firefighters cause most of the damage",
+      "Bigger fires bring more firefighters and also cause more damage",
+      "Damage makes the city send more firefighters the next day",
+      "The city needs more records before the link can be real"
+    ],
+    "correctAnswer": "Bigger fires bring more firefighters and also cause more damage",
+    "explanation": "The size of the fire affects both the number of firefighters and the damage, so it is a confounder. The link in the records is real, but it does not mean that sending fewer firefighters would reduce damage. More records of the same kind would show the same link.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_causal_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "Courier A delivers 90 of 100 nearby parcels and 180 of 300 distant parcels on time. Courier B delivers 240 of 300 nearby parcels and 50 of 100 distant parcels on time. Nothing else about the parcels differs. Which courier is the better choice for a distant parcel?",
+    "options": [
+      "B, because it is on time for 290 of 400 parcels and A for only 270 of 400",
+      "A, because it is on time for 60% of distant parcels and B for only 50%",
+      "B, because it has more experience with nearby parcels",
+      "Neither, because the totals and the split disagree"
+    ],
+    "correctAnswer": "A, because it is on time for 60% of distant parcels and B for only 50%",
+    "explanation": "Compare like with like. A is better for distant parcels (60% against 50%) and for nearby ones (90% against 80%). B has the better total only because most of its parcels are nearby, and those are easier to deliver on time.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_causal_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "In a language app, people who turn on reminders practice twice as often as people who do not. Which test would best show whether reminders cause more practice?",
+    "options": [
+      "Check whether the same pattern appears among a million more users",
+      "Ask people who turned reminders on whether they helped",
+      "Turn reminders on for a randomly chosen half of new users, then compare the halves",
+      "Compare the most active users with the least active users"
+    ],
+    "correctAnswer": "Turn reminders on for a randomly chosen half of new users, then compare the halves",
+    "explanation": "Keen learners may be the ones who turn reminders on. Random choice breaks that link, so the half without reminders shows what the other half would have done without them. A million more users who choose for themselves would repeat the same problem on a larger scale.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_causal_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A gardener gives fertilizer to randomly chosen tomato plants. Fertilizer works by helping plants grow more leaves, and more leaves lead to more tomatoes. She then compares only plants with the same number of leaves and finds no difference in tomatoes. What went wrong?",
+    "options": [
+      "Nothing. Fertilizer has no effect on tomatoes",
+      "Leaf count is a confounder, so she should have chosen plants by their leaves",
+      "Leaf count is how the fertilizer works, so holding it equal hid the effect",
+      "Random choice does not work for plants"
+    ],
+    "correctAnswer": "Leaf count is how the fertilizer works, so holding it equal hid the effect",
+    "explanation": "Fertilizer changes the leaves, and the leaves change the tomatoes. Leaf count is a step in between, not a confounder: it did not affect which plants got fertilizer. To see the full effect, she should compare all the treated plants with all the untreated ones.",
+    "difficulty": "hard"
   }
 ];

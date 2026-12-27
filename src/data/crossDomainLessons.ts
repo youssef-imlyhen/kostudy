@@ -20,6 +20,7 @@ import { distributedSystemsLessons } from './distributedSystemsLessons';
 import { presentValueLessons } from './presentValueLessons';
 import { calculusLessons } from './calculusLessons';
 import { graphSearchLessons } from './graphSearchLessons';
+import { causalInferenceLessons } from './causalInferenceLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -44,4 +45,5 @@ export const crossDomainLessons = [
   ...presentValueLessons,
   ...calculusLessons,
   ...graphSearchLessons,
+  ...causalInferenceLessons,
 ];

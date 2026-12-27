@@ -163,6 +163,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_graph_2: ['breadth-first-layers', 'graph-model'],
   cs_graph_3: ['search-frontier'],
   cs_graph_4: ['weighted-shortest-path'],
+  stats_causal_1: ['confounding-variable'],
+  stats_causal_2: ['stratified-comparison', 'confounding-variable'],
+  stats_causal_3: ['random-assignment', 'counterfactual-comparison'],
+  stats_causal_4: ['mediating-variable'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

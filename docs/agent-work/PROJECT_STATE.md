@@ -24,3 +24,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `compound-interest-present-value-lesson.md` — new lesson, `present-value` lab, and four practice questions (`verification`)
 - `calculus-local-linearization-lesson.md` — new lesson, `local-linearization` lab, and four practice questions (`verification`)
 - `graph-search-shortest-paths-lesson.md` — new lesson, `graph-search` lab, and four practice questions (`verification`)
+- `causal-inference-confounding-lesson.md` — new lesson, `confounding-split` lab, and four practice questions (`verification`)
