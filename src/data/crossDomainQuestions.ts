@@ -1825,5 +1825,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "In the compressed file, all byte values are about equally common",
     "explanation": "Huffman coding saves space by giving common symbols shorter codes. The first run already used up most of the difference between common and rare bytes. With nearly equal counts, almost every byte gets a code of about 8 bits, and the second code table takes extra space.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_dp_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "In a number sequence, F(0) = 0, F(1) = 1, and every later term is the sum of the two before it. Plain recursion does 7 additions to find F(5). How many additions are needed if each answer is saved the first time?",
+    "options": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "correctAnswer": "4",
+    "explanation": "F(2), F(3), F(4), and F(5) each need one addition, and F(0) and F(1) are given. Plain recursion does more because it works out F(3) twice and F(2) three times.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_dp_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Your coins are worth 1, 4, and 5. The fewest coins for 3 is 3, for 4 is 1, and for 7 is 3. What is the fewest coins for 8?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Coin 1 leaves 7, for a total of 4. Coin 4 leaves 4, for a total of 2. Coin 5 leaves 3, for a total of 4. The best is 4 + 4. Taking the largest coin first gives 5 + 1 + 1 + 1, which uses four coins.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_dp_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "You are filling a table called best, with cells 0 to 50. Cell 50 is known. Every other cell i is worked out from cells i + 1 and i + 5, ignoring any cell past 50. Which order works?",
+    "options": [
+      "From cell 0 up to cell 49",
+      "From cell 49 down to cell 0",
+      "Even cells first, then odd cells",
+      "Any order, because the table has a cell for every answer"
+    ],
+    "correctAnswer": "From cell 49 down to cell 0",
+    "explanation": "Each cell needs cells with higher numbers, so those must be filled first. Tabulation starts from the known case, which is not always cell 0. In any other order, some cell would be worked out before the answers it needs exist.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_dp_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "You want the fewest coins that pay 1,000, using coins worth 50 and 100. One program uses memoization. Another fills a table with a cell for every amount from 0 to 1,000. How do they compare?",
+    "options": [
+      "Both work out 1,001 amounts",
+      "Memoization works out 21 amounts, and the table works out 1,001",
+      "Memoization works out 1,001 amounts, and the table works out 21",
+      "The table is exact, but memoization may miss the best answer"
+    ],
+    "correctAnswer": "Memoization works out 21 amounts, and the table works out 1,001",
+    "explanation": "Starting from 1,000, subtracting 50 or 100 reaches only multiples of 50: 0, 50, 100, and so on up to 1,000. That is 21 amounts. The table fills every cell, including amounts like 37 that are never needed. Both programs find the same answer, 10 coins.",
+    "difficulty": "hard"
   }
 ];

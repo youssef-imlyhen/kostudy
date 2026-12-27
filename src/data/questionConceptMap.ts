@@ -199,6 +199,10 @@ export const questionConceptMap: Record<string, string[]> = {
   info_huffman_2: ['prefix-tree-path'],
   info_huffman_3: ['prefix-rule'],
   info_huffman_4: ['variable-length-code', 'huffman-limits'],
+  cs_dp_1: ['overlapping-subproblems', 'memoization-on-demand'],
+  cs_dp_2: ['optimal-substructure'],
+  cs_dp_3: ['tabulation-fill-order'],
+  cs_dp_4: ['subproblem-work-count', 'memoization-on-demand'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

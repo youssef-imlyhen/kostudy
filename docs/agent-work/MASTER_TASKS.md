@@ -24,6 +24,7 @@
 - `central-limit-theorem-sampling-distributions-lesson.md` — central limit theorem lesson, sampling distribution lab, and practice questions
 - `gradient-descent-momentum-local-minima-lesson.md` — gradient descent lesson, descent lab, and practice questions
 - `compression-huffman-prefix-trees-lesson.md` — Huffman coding lesson, code tree lab, and practice questions
+- `dynamic-programming-memoization-tabulation-lesson.md` — dynamic programming lesson, memo table lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

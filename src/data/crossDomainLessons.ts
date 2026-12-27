@@ -29,6 +29,7 @@ import { monteCarloLessons } from './monteCarloLessons';
 import { samplingDistributionLessons } from './samplingDistributionLessons';
 import { gradientDescentLessons } from './gradientDescentLessons';
 import { compressionLessons } from './compressionLessons';
+import { dynamicProgrammingLessons } from './dynamicProgrammingLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -62,4 +63,5 @@ export const crossDomainLessons = [
   ...samplingDistributionLessons,
   ...gradientDescentLessons,
   ...compressionLessons,
+  ...dynamicProgrammingLessons,
 ];
