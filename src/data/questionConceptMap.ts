@@ -207,6 +207,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_tcp_2: ['aimd-sawtooth'],
   cs_tcp_3: ['loss-signal'],
   cs_tcp_4: ['bottleneck-queue', 'loss-signal'],
+  cs_float_1: ['binary-fraction-limits'],
+  cs_float_2: ['float-spacing'],
+  cs_float_3: ['tolerance-comparison', 'rounding-accumulation'],
+  cs_float_4: ['absorption-cancellation', 'float-spacing'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

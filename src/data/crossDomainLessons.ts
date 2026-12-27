@@ -31,6 +31,7 @@ import { gradientDescentLessons } from './gradientDescentLessons';
 import { compressionLessons } from './compressionLessons';
 import { dynamicProgrammingLessons } from './dynamicProgrammingLessons';
 import { congestionControlLessons } from './congestionControlLessons';
+import { floatingPointLessons } from './floatingPointLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -66,4 +67,5 @@ export const crossDomainLessons = [
   ...compressionLessons,
   ...dynamicProgrammingLessons,
   ...congestionControlLessons,
+  ...floatingPointLessons,
 ];

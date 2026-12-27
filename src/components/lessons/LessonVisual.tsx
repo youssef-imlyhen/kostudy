@@ -54,6 +54,7 @@ const GradientDescentLab = lazy(() => import('./GradientDescentLab'));
 const HuffmanTreeLab = lazy(() => import('./HuffmanTreeLab'));
 const MemoTableLab = lazy(() => import('./MemoTableLab'));
 const CongestionWindowLab = lazy(() => import('./CongestionWindowLab'));
+const FloatingPointLab = lazy(() => import('./FloatingPointLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -107,6 +108,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'huffman-tree': HuffmanTreeLab,
   'memo-table': MemoTableLab,
   'congestion-window': CongestionWindowLab,
+  'floating-point': FloatingPointLab,
 };
 
 interface LabNote {

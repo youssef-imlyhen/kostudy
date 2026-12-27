@@ -1945,5 +1945,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "The router has a very long queue, and the upload keeps it nearly full",
     "explanation": "Packets of the call wait behind packets of the upload, so they arrive late but are not lost. The upload gets no warning until the queue overflows, so it keeps the queue long. A bigger queue would make the delay worse. This problem is called bufferbloat.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_float_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "In most programming languages, 0.5 + 0.25 is exactly equal to 0.75, but 0.1 + 0.2 is not exactly equal to 0.3. What explains the difference?",
+    "options": [
+      "0.5, 0.25, and 0.75 are sums of halves and quarters, so binary stores them exactly",
+      "0.1 and 0.2 are too small for a computer to add",
+      "0.1 + 0.2 has fewer digits after the point, so it is rounded more",
+      "The computer adds larger numbers more carefully"
+    ],
+    "correctAnswer": "0.5, 0.25, and 0.75 are sums of halves and quarters, so binary stores them exactly",
+    "explanation": "Binary can store a fraction exactly if its bottom number is a power of two: 1/2, 1/4, and 3/4 fit. 0.1, 0.2, and 0.3 have a factor of 5 in the bottom number (1/10, 1/5, 3/10), so all three are rounded before you start. Size is not the reason: 0.125 is smaller than 0.2 and is exact.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_float_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A web page receives the order number 9007199254740993 and stores it as a double-precision number. The page shows 9007199254740992. What happened?",
+    "options": [
+      "The number is too large to store, so the computer picked a random one",
+      "At this size the gap between stored numbers is 2, so this odd number does not exist in the format",
+      "The last digit was cut off to save space on the screen",
+      "Whole numbers are always rounded down to an even number"
+    ],
+    "correctAnswer": "At this size the gap between stored numbers is 2, so this odd number does not exist in the format",
+    "explanation": "Double precision has 53 significant bits, so every whole number up to 2⁵³ = 9007199254740992 fits. Above that the gap is 2, and odd numbers are rounded to an even neighbor. Smaller whole numbers are stored exactly, whether odd or even. Long ID numbers are safer as text.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_float_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A test adds 0.1 ten times in double precision and checks whether the total is exactly 1. The test fails, because the total is 0.9999999999999999. What is the best way to fix the test?",
+    "options": [
+      "Add 0.1 one more time",
+      "Check whether the difference from 1 is smaller than a small limit, such as 0.000000001",
+      "Run the test again until it passes",
+      "Check whether the total is less than 1"
+    ],
+    "correctAnswer": "Check whether the difference from 1 is smaller than a small limit, such as 0.000000001",
+    "explanation": "The total has a normal rounding error of about 0.0000000000000001. A small limit accepts this error but still finds real mistakes. Running the test again gives the same total. Checking for “less than 1” would also accept a very wrong total, such as 0.2.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_float_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A program in double precision adds 10¹⁶ and ten 1s. Near 10¹⁶, the gap between stored numbers is 2, and a tie between 10¹⁶ and the next number is rounded to 10¹⁶. Order A starts with 10¹⁶ and adds the 1s one at a time. Order B adds the ten 1s first and then adds 10¹⁶. What are the results?",
+    "options": [
+      "Both give 10¹⁶ + 10",
+      "A gives 10¹⁶, and B gives 10¹⁶ + 10",
+      "A gives 10¹⁶ + 10, and B gives 10¹⁶",
+      "Both give 10¹⁶"
+    ],
+    "correctAnswer": "A gives 10¹⁶, and B gives 10¹⁶ + 10",
+    "explanation": "In order A, each sum 10¹⁶ + 1 is halfway between two stored numbers and is rounded back to 10¹⁶. All ten 1s are lost. In order B, the 1s first make 10. This is a multiple of the gap, so 10¹⁶ + 10 is stored exactly. Adding small numbers first protects them.",
+    "difficulty": "hard"
   }
 ];
