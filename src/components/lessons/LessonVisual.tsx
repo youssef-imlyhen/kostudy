@@ -36,6 +36,7 @@ const BackpropNetworkLab = lazy(() => import('./BackpropNetworkLab'));
 const PayoffMatrixLab = lazy(() => import('./PayoffMatrixLab'));
 const QuestionPlanLab = lazy(() => import('./QuestionPlanLab'));
 const EigenvectorLab = lazy(() => import('./EigenvectorLab'));
+const MarketTradersLab = lazy(() => import('./MarketTradersLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -71,6 +72,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'payoff-matrix': PayoffMatrixLab,
   'question-plan': QuestionPlanLab,
   'eigen-directions': EigenvectorLab,
+  'market-traders': MarketTradersLab,
 };
 
 interface LabNote {

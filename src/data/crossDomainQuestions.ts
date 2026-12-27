@@ -900,5 +900,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "An area of 30 cm², mirrored",
     "explanation": "The determinant is the product of the eigenvalues: 3 × (−2) = −6. Its size multiplies the area, so 5 becomes 30 cm². Its negative sign means that the logo is mirrored.",
     "difficulty": "hard"
+  },
+  {
+    "id": "econ_market_1",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Five buyers will pay up to $30, $25, $20, $15, and $10 for a used lamp. Four sellers will accept at least $8, $14, $20, and $28. Each person trades one lamp at most. At which price do the same number of buyers and sellers say yes?",
+    "options": [
+      "$10",
+      "$15",
+      "$20",
+      "$28"
+    ],
+    "correctAnswer": "$20",
+    "explanation": "At $20, three buyers ($30, $25, $20) and three sellers ($8, $14, $20) say yes. At $10 and $15 there are more willing buyers than sellers. At $28 there are more willing sellers than buyers.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "econ_market_2",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "At today’s price, bakers offer 110 loaves and customers want 80. No rule fixes the price. What is most likely to happen next?",
+    "options": [
+      "The price rises, because 110 is more than 80",
+      "The price falls, so customers want more and bakers offer fewer",
+      "The demand curve shifts until customers want 110",
+      "The price stays the same, because bakers choose it"
+    ],
+    "correctAnswer": "The price falls, so customers want more and bakers offer fewer",
+    "explanation": "There is a surplus of 30 loaves. Bakers with unsold bread do better by accepting less. As the price falls, both sides move along their curves until the quantities match. The curves themselves do not shift.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "econ_market_3",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Oats become more expensive to grow. The price of oat milk rises from $3 to $4, and people buy fewer cartons. What happened to the demand curve for oat milk?",
+    "options": [
+      "It shifted left, because people bought less",
+      "It shifted right, because the price went up",
+      "It disappeared until the price fell again",
+      "It stayed where it was, and buyers moved along it"
+    ],
+    "correctAnswer": "It stayed where it was, and buyers moved along it",
+    "explanation": "Higher costs shifted supply. The price then rose, and some buyers dropped out. What each buyer was willing to pay did not change, so demand is the same curve at a different point.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "econ_market_4",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Four cyclists will pay up to $70, $60, $50, and $30 for a repair. Four shops will accept at least $20, $30, $40, and $60. Each does one repair at most, and the price is $45. A new rule caps the price at $30. What happens?",
+    "options": [
+      "Repairs fall from 3 to 2, and at least $10 of total gain is lost",
+      "Repairs rise from 3 to 4, because more cyclists say yes",
+      "Repairs stay at 3, and money moves from shops to cyclists",
+      "Repairs fall from 3 to 2, but the total gain stays the same"
+    ],
+    "correctAnswer": "Repairs fall from 3 to 2, and at least $10 of total gain is lost",
+    "explanation": "At $45, three cyclists and three shops trade. The gains are $50, $30, and $10, which add up to $90. At $30, all four cyclists say yes but only two shops do. The best possible total is then $50 + $30 = $80, and it is lower if the repairs go to cyclists with lower limits.",
+    "difficulty": "hard"
   }
 ];

@@ -39,7 +39,8 @@ export type LessonVisualId =
   | 'backprop-network'
   | 'payoff-matrix'
   | 'question-plan'
-  | 'eigen-directions';
+  | 'eigen-directions'
+  | 'market-traders';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

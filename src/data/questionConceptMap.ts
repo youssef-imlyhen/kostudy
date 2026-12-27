@@ -135,6 +135,10 @@ export const questionConceptMap: Record<string, string[]> = {
   math_eigen_2: ['eigenvalue-scale'],
   math_eigen_3: ['characteristic-equation'],
   math_eigen_4: ['eigenvalue-fingerprint', 'eigenvalue-scale'],
+  econ_market_1: ['reservation-price'],
+  econ_market_2: ['price-adjustment'],
+  econ_market_3: ['shift-versus-movement'],
+  econ_market_4: ['price-ceiling', 'gains-from-trade'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

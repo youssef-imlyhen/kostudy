@@ -8,6 +8,7 @@
 - `game-theory-nash-equilibrium-lesson.md` — game theory lesson, payoff matrix lab, and practice questions
 - `information-theory-shannon-entropy-lesson.md` — Shannon entropy lesson, question plan lab, and practice questions
 - `linear-algebra-eigenvalues-lesson.md` — eigenvalue lesson, eigenvector lab, and practice questions
+- `supply-demand-market-equilibria-lesson.md` — market equilibrium lesson, market traders lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

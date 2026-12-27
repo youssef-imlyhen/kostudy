@@ -26,6 +26,7 @@ export const curriculumPaths: CurriculumPath[] = [
     lessonIds: [
       'evidence-changes-belief',
       'price-is-a-coordination-signal',
+      'supply-demand-and-market-equilibria',
       'sorting-makes-procedure-visible',
       'rhythm-is-division-through-time',
     ],

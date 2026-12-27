@@ -13,6 +13,7 @@ import { neuralNetworkLessons } from './neuralNetworkLessons';
 import { gameTheoryLessons } from './gameTheoryLessons';
 import { informationTheoryLessons } from './informationTheoryLessons';
 import { linearAlgebraLessons } from './linearAlgebraLessons';
+import { marketLessons } from './marketLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -30,4 +31,5 @@ export const crossDomainLessons = [
   ...gameTheoryLessons,
   ...informationTheoryLessons,
   ...linearAlgebraLessons,
+  ...marketLessons,
 ];
