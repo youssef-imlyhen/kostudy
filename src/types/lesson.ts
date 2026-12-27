@@ -44,7 +44,8 @@ export type LessonVisualId =
   | 'decision-traps'
   | 'public-key-ring'
   | 'consensus-votes'
-  | 'present-value';
+  | 'present-value'
+  | 'local-linearization';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

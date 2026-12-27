@@ -1200,5 +1200,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Its net present value is $0, so it does as well as earning 10% elsewhere",
     "explanation": "$1,100 ÷ 1.1 = $1,000 and $1,210 ÷ 1.1² = $1,000. Together they are worth $2,000 today, exactly the cost. You still earn a return of 10% a year. The $310 compares dollars from different dates.",
     "difficulty": "hard"
+  },
+  {
+    "id": "math_derivative_1",
+    "type": "multiple-choice",
+    "category": "Calculus",
+    "question": "You zoom in on a smooth curve at x = 2 until it looks like a straight line. That line rises 0.03 for every 0.01 you move right. What is the derivative at x = 2?",
+    "options": [
+      "0.03",
+      "3",
+      "0.0003",
+      "1/3"
+    ],
+    "correctAnswer": "3",
+    "explanation": "The derivative is the slope of the line you see up close: rise ÷ run = 0.03 ÷ 0.01 = 3. The rise alone, 0.03, depends on how far you moved.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math_derivative_2",
+    "type": "multiple-choice",
+    "category": "Calculus",
+    "question": "A smooth function has f(5) = 20 and f′(5) = −3. What is the best linear estimate of f(5.2)?",
+    "options": [
+      "17",
+      "20.6",
+      "19.4",
+      "4.4"
+    ],
+    "correctAnswer": "19.4",
+    "explanation": "Start at the known value and add slope × nudge: 20 + (−3) × 0.2 = 19.4. An answer of 17 uses a nudge of 1, and 4.4 multiplies the slope by 5.2 instead of by the distance from 5.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_derivative_3",
+    "type": "multiple-choice",
+    "category": "Calculus",
+    "question": "A tangent line to y = x² misses the curve by 0.04 when you move 0.2 away from the point of contact. How large is the miss if you move only 0.1 away?",
+    "options": [
+      "0.02",
+      "0.01",
+      "0.04",
+      "0"
+    ],
+    "correctAnswer": "0.01",
+    "explanation": "For x², the miss is Δx², so 0.1² = 0.01. Half the nudge gives a quarter of the miss. That is why the line is so accurate up close, although it is not perfect.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math_derivative_4",
+    "type": "multiple-choice",
+    "category": "Calculus",
+    "question": "A phone plan costs $20 for up to 5 GB. Each GB beyond that adds $4, charged in proportion to use. What is the derivative of the cost at exactly 5 GB?",
+    "options": [
+      "$4 per GB, because that is the price of extra data",
+      "$0 per GB, because the cost has been flat so far",
+      "$2 per GB, halfway between the two rates",
+      "It does not exist, because the rate is different on each side"
+    ],
+    "correctAnswer": "It does not exist, because the rate is different on each side",
+    "explanation": "The cost has slope 0 just below 5 GB and slope 4 just above it. The corner stays a corner at any zoom, so no single line matches both sides. Each rate is right on its own side only.",
+    "difficulty": "hard"
   }
 ];

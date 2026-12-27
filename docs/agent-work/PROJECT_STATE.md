@@ -22,3 +22,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `cryptography-public-key-math-lesson.md` — new lesson, `public-key-ring` lab, and four practice questions (`verification`)
 - `distributed-systems-consensus-lesson.md` — new lesson, `consensus-votes` lab, and four practice questions (`verification`)
 - `compound-interest-present-value-lesson.md` — new lesson, `present-value` lab, and four practice questions (`verification`)
+- `calculus-local-linearization-lesson.md` — new lesson, `local-linearization` lab, and four practice questions (`verification`)

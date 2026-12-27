@@ -155,6 +155,10 @@ export const questionConceptMap: Record<string, string[]> = {
   finance_pv_2: ['present-value', 'discounting'],
   finance_pv_3: ['discount-rate', 'discounting'],
   finance_pv_4: ['net-present-value', 'discount-rate'],
+  math_derivative_1: ['derivative-local-slope'],
+  math_derivative_2: ['linear-approximation'],
+  math_derivative_3: ['linearization-error'],
+  math_derivative_4: ['differentiability', 'derivative-local-slope'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
