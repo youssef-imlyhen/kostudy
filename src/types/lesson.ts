@@ -50,7 +50,8 @@ export type LessonVisualId =
   | 'confounding-split'
   | 'harmonic-builder'
   | 'index-tree'
-  | 'heat-engine';
+  | 'heat-engine'
+  | 'allele-dynamics';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

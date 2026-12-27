@@ -1550,5 +1550,55 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "It moves heat in from outdoors, and a larger temperature gap means more work for each joule delivered",
     "explanation": "On the mild day, 3 kJ comes from the outdoor air and 1 kJ from electricity, so the energy balances. The least work needed is 1 − cold ÷ hot for each joule delivered. That share grows as the outdoor air gets colder.",
     "difficulty": "hard"
+  },
+  {
+    "id": "bio_evo_1",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "A sample of 50 beetles has 20 with genotype GG, 20 with Gg, and 10 with gg. What is the frequency of allele G?",
+    "options": ["40%", "50%", "60%", "80%"],
+    "correctAnswer": "60%",
+    "explanation": "The 50 beetles carry 100 copies of the gene. G makes up 20 × 2 + 20 = 60 of them, so its frequency is 60%. 40% is the share of beetles that are GG, and 80% is the share with at least one G.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "bio_evo_2",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "Two types of a plant each live for one summer. Type X stays healthy until autumn and leaves 30 surviving offspring on average. Type Y dies in July but leaves 60. What is the relative fitness of X compared with Y?",
+    "options": [
+      "0.5, because X leaves half as many offspring",
+      "2, because X lives longer",
+      "1, because both types reproduce",
+      "It cannot be found without knowing which type is stronger"
+    ],
+    "correctAnswer": "0.5, because X leaves half as many offspring",
+    "explanation": "Fitness counts surviving offspring, so X compared with Y is 30 ÷ 60 = 0.5. A longer or healthier life raises fitness only if it leads to more offspring.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_evo_3",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "A harmful recessive allele has a frequency of 20% in a large population with random mating. In 1,000 births, about 40 have two copies and 320 have one copy. What share of the harmful copies are in carriers with no symptoms?",
+    "options": ["20%", "32%", "80%", "89%"],
+    "correctAnswer": "80%",
+    "explanation": "The carriers hold 320 copies, and the 40 affected individuals hold 80, so carriers have 320 ÷ 400 = 80%. Selection cannot act on those copies. 89% comes from counting individuals (320 ÷ 360) instead of copies.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "bio_evo_4",
+    "type": "multiple-choice",
+    "category": "Biology",
+    "question": "Ten large, separate populations of a fish started with very different frequencies of allele M, from 10% to 90%. They live in similar environments. Many generations later, M is close to 70% in all ten and stays there. Which explanation fits best?",
+    "options": [
+      "Genetic drift moved every population to the same frequency",
+      "Fish with one copy of each allele leave the most offspring",
+      "M is dominant, so it settles at about 70%",
+      "Fish with two copies of M leave the most offspring"
+    ],
+    "correctAnswer": "Fish with one copy of each allele leave the most offspring",
+    "explanation": "When fish with both alleles do best, selection raises M when it is rare and lowers it when it is common, so every population moves to the same balance. Drift is random and would not bring ten populations together. If MM did best, M would keep rising toward 100%.",
+    "difficulty": "hard"
   }
 ];

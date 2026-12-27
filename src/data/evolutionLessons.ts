@@ -1,0 +1,107 @@
+import { Lesson } from '../types/lesson';
+
+export const evolutionLessons: Lesson[] = [
+  {
+    id: 'evolutionary-dynamics-and-natural-selection',
+    title: 'Evolutionary Dynamics & Natural Selection',
+    subtitle: 'How selection and chance change a gene pool',
+    description: 'Follow one gene through 100 generations. See when selection spreads an allele, why harmful alleles can hide, and when chance takes over.',
+    coreQuestion: 'If selection favors what works, why do harmful alleles persist and helpful ones sometimes vanish?',
+    firstPrinciple: 'Evolution is a change in how common alleles are. Selection pushes that share in a direction, while chance moves it at random, most strongly in small populations.',
+    durationMinutes: 18,
+    difficulty: 'intermediate',
+    emoji: '🧬',
+    field: 'Biology',
+    relatedCategory: 'Biology',
+    prerequisiteConceptIds: ['population-variation', 'differential-reproduction', 'generational-change'],
+    recommendedLessonIds: ['selection-changes-populations', 'predators-and-prey-create-cycles', 'probability-and-bayesian-intuition'],
+    learningObjectives: [
+      'Calculate how common an allele is from genotype counts.',
+      'Use survival and reproduction to compare the fitness of genotypes.',
+      'Explain why selection removes a rare recessive allele slowly.',
+      'Predict when selection will keep two alleles in a population.',
+      'Tell the effects of selection apart from the effects of chance.',
+    ],
+    concepts: [
+      { id: 'allele-frequency', label: 'Allele frequency', description: 'The share of all copies of a gene in a population that are one particular version.' },
+      { id: 'relative-fitness', label: 'Relative fitness', description: 'How many offspring a genotype leaves on average, compared with another genotype in the same environment.' },
+      { id: 'recessive-masking', label: 'Recessive masking', description: 'A recessive allele has no visible effect in carriers with one copy, so selection cannot act on it there.' },
+      { id: 'balancing-selection', label: 'Balancing selection', description: 'Selection that keeps two or more alleles in a population, for example because carriers of both do best.' },
+      { id: 'genetic-drift', label: 'Genetic drift', description: 'Random change in allele frequency from one generation to the next. It is strongest in small populations.' },
+    ],
+    tutorBrief: 'Keep asking two questions: which way does selection push the allele, and how strong is chance in a population of this size? Have the learner count gene copies, not individuals. Common misconceptions: dominant alleles spread because they are dominant; fitness means strength or long life; selection always removes harmful alleles; a helpful allele always spreads; evolution has a goal; and drift happens only in small populations. Drift occurs in every finite population but is weaker in large ones. The lab assumes random mating, fixed survival rates, a fixed population size, and no mutation or migration. In nature, mutation supplies new alleles and migration moves them between populations. The sickle-cell survival numbers in the lesson are simplified for teaching and are not measured values. Never use fitness to rank the worth of people.',
+    blocks: [
+      {
+        id: 'count-copies', type: 'explain', eyebrow: 'First principle', title: 'Count the copies of a gene',
+        body: 'A gene can come in different versions, called alleles. Call two of them A and B. Many animals and plants carry two copies of each gene, one from each parent, so an individual can be AA, AB, or BB. That pair is its genotype. Evolution happens when the share of A or B in the whole population changes from one generation to the next.',
+        bullets: ['Take 10 mice: 3 are AA, 4 are AB, and 3 are BB.', 'They carry 20 copies of the gene. A makes up 3 × 2 + 4 = 10 of them.', 'So the frequency of A is 10 ÷ 20 = 50%.'],
+      },
+      {
+        id: 'fitness-push', type: 'explain', eyebrow: 'Set the rules', title: 'Selection changes the count',
+        body: 'Suppose 100 of every 100 AA mice survive to breed, but only 80 of every 100 BB mice do. If survivors breed equally well, the relative fitness of BB is 0.8 compared with AA. More copies of A reach the next generation, so A becomes more common. No mouse changed its genes.',
+        bullets: ['Fitness counts offspring. It does not measure strength, health, or long life.', 'Fitness depends on the environment, so the best genotype can change.', 'New alleles come from mutation, which does not aim at what is needed.'],
+      },
+      {
+        id: 'allele-lab', type: 'interactive', eyebrow: 'Predict → run → explain', title: 'Follow an allele for 100 generations',
+        body: 'Choose a case and read the survival numbers. Predict what selection will do to A, and four populations will run. The dashed line shows selection alone, and the solid lines add chance. Try all four cases, then use the lower slider to look inside a generation.',
+        visual: 'allele-dynamics',
+        challenge: 'Run “Helpful A” with 20 adults several times. A helps its carriers, so why does it sometimes disappear? Then try 2,000 adults.',
+      },
+      {
+        id: 'slow-removal-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Why does removal slow down?',
+        prompt: 'In the “Hidden harm” case, only BB individuals survive less often. With selection alone, B falls from 50% to 10% in about 20 generations. Going from 10% to 1% takes more than 180. Why?',
+        options: ['B becomes less harmful as it gets rarer', 'Most remaining copies of B are in AB carriers, who survive normally', 'Mutation keeps replacing the lost copies of B', 'The population is getting used to B'],
+        correctAnswer: 'Most remaining copies of B are in AB carriers, who survive normally',
+        explanation: 'BB survival stays the same throughout. But as B gets rarer, two copies seldom meet in one individual, so selection has fewer chances to remove it. The lab has no mutation.',
+        conceptIds: ['recessive-masking', 'relative-fitness'],
+      },
+      {
+        id: 'hiding-place', type: 'explain', eyebrow: 'Look closer', title: 'A rare recessive allele hides in carriers',
+        body: 'An allele is recessive if its effect shows only in individuals with two copies. With random mating, the chance of getting two copies of B is the frequency of B multiplied by itself. Suppose B is at 10%. In 1,000 births, about 10 are BB and 180 are AB.',
+        bullets: ['The 10 BB individuals hold 20 copies of B.', 'The 180 carriers hold 180 copies, which is 90% of the total.', 'At a frequency of 1%, carriers hold 99% of the copies.'],
+      },
+      {
+        id: 'carrier-balance', type: 'compare', eyebrow: 'Find the balance', title: 'When carriers do best, both alleles stay',
+        prompt: 'The sickle-cell allele, S, is common in some regions with malaria. One copy gives some protection against severe malaria, but two copies cause sickle-cell disease. Imagine that 85 of 100 AA children survive, 100 of 100 AS, and 20 of 100 SS. These are simplified numbers.',
+        left: { label: 'When S is rare', body: 'Nearly every S is in a protected AS carrier. S copies survive better than A copies on average, so S becomes more common.' },
+        right: { label: 'When S is common', body: 'Many S copies are in SS children, who often die. S copies now survive worse on average, so S becomes less common. With these numbers, the balance is near 16%.' },
+      },
+      {
+        id: 'malaria-gone-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Change the environment',
+        prompt: 'Malaria is eliminated from a region where S was held in balance. AA children now survive as well as AS children, while SS children still survive less often. What will selection do to S?',
+        options: ['Remove it within one generation', 'Keep it at the same balance', 'Reduce it, but more and more slowly', 'Make it more common, because AS children are still healthy'],
+        correctAnswer: 'Reduce it, but more and more slowly',
+        explanation: 'Carriers have lost their advantage, so nothing holds S up. Only SS children are now at a disadvantage. As S gets rarer, more of its copies are in healthy carriers, so the decline slows.',
+        conceptIds: ['balancing-selection', 'recessive-masking'],
+      },
+      {
+        id: 'chance-matters', type: 'explain', eyebrow: 'Add chance', title: 'Chance also changes the gene pool',
+        body: 'Each child receives one of a parent’s two copies at random, and some individuals leave no children through bad luck. These accidents shift allele frequencies even when every genotype is equally fit. This is genetic drift. In a large population the accidents mostly cancel out. In a small one, they can add up until one allele is lost.',
+        bullets: ['Selection has a direction. Drift does not.', 'Once an allele is lost, only mutation or migration can bring it back.', 'A helpful allele is easily lost while it is rare, because only a few individuals carry it.'],
+      },
+      {
+        id: 'islands-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Selection or chance?',
+        prompt: 'Five small islands each start with 12 lizards, and two alleles are equally common on each. The alleles have no effect on survival or reproduction. After 100 generations, one allele has taken over on three islands and the other has taken over on two. What best explains this?',
+        options: ['Selection favored a different allele on each island', 'Genetic drift, which is strong in small populations', 'The lizards adapted to their own islands', 'The dominant allele won on most of the islands'],
+        correctAnswer: 'Genetic drift, which is strong in small populations',
+        explanation: 'The alleles do not affect fitness, so selection cannot act on them. Random changes went different ways on different islands. Being dominant does not make an allele spread.',
+        conceptIds: ['genetic-drift'],
+      },
+      {
+        id: 'evolution-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Direction or luck?',
+        prompt: 'Think of a change in a living population, such as bacteria that resist antibiotics, insects that survive a pesticide, or a rare animal with little genetic variety. What would you measure to find out whether selection or drift caused it?',
+        placeholder: 'I would compare… If selection caused it, I would expect… If drift caused it…',
+      },
+      {
+        id: 'evolution-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Evolution is a change in allele frequencies across generations.',
+          'Fitness compares how many offspring genotypes leave in a given environment.',
+          'Rare recessive alleles persist because most copies are in healthy carriers.',
+          'When carriers of both alleles do best, selection keeps both.',
+          'Drift is random and strongest in small populations. It can remove a helpful allele.',
+        ],
+      },
+    ],
+  },
+];

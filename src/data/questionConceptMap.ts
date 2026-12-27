@@ -179,6 +179,10 @@ export const questionConceptMap: Record<string, string[]> = {
   physics_thermo_2: ['entropy-accounting'],
   physics_thermo_3: ['carnot-limit'],
   physics_thermo_4: ['heat-pump-leverage', 'cycle-energy-balance'],
+  bio_evo_1: ['allele-frequency'],
+  bio_evo_2: ['relative-fitness'],
+  bio_evo_3: ['recessive-masking', 'allele-frequency'],
+  bio_evo_4: ['balancing-selection', 'genetic-drift'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

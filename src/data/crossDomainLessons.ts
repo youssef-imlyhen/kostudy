@@ -24,6 +24,7 @@ import { causalInferenceLessons } from './causalInferenceLessons';
 import { fourierLessons } from './fourierLessons';
 import { databaseIndexLessons } from './databaseIndexLessons';
 import { thermodynamicsLessons } from './thermodynamicsLessons';
+import { evolutionLessons } from './evolutionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -52,4 +53,5 @@ export const crossDomainLessons = [
   ...fourierLessons,
   ...databaseIndexLessons,
   ...thermodynamicsLessons,
+  ...evolutionLessons,
 ];

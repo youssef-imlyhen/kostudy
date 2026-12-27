@@ -47,6 +47,7 @@ const ConfoundingLab = lazy(() => import('./ConfoundingLab'));
 const HarmonicBuilderLab = lazy(() => import('./HarmonicBuilderLab'));
 const IndexTreeLab = lazy(() => import('./IndexTreeLab'));
 const HeatEngineLab = lazy(() => import('./HeatEngineLab'));
+const AlleleDynamicsLab = lazy(() => import('./AlleleDynamicsLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -93,6 +94,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'harmonic-builder': HarmonicBuilderLab,
   'index-tree': IndexTreeLab,
   'heat-engine': HeatEngineLab,
+  'allele-dynamics': AlleleDynamicsLab,
 };
 
 interface LabNote {
