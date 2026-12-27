@@ -56,7 +56,8 @@ export type LessonVisualId =
   | 'sampling-distribution'
   | 'gradient-descent'
   | 'huffman-tree'
-  | 'memo-table';
+  | 'memo-table'
+  | 'congestion-window';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

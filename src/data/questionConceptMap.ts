@@ -203,6 +203,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_dp_2: ['optimal-substructure'],
   cs_dp_3: ['tabulation-fill-order'],
   cs_dp_4: ['subproblem-work-count', 'memoization-on-demand'],
+  cs_tcp_1: ['slow-start-doubling', 'congestion-window'],
+  cs_tcp_2: ['aimd-sawtooth'],
+  cs_tcp_3: ['loss-signal'],
+  cs_tcp_4: ['bottleneck-queue', 'loss-signal'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

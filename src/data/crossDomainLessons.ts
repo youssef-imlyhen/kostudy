@@ -30,6 +30,7 @@ import { samplingDistributionLessons } from './samplingDistributionLessons';
 import { gradientDescentLessons } from './gradientDescentLessons';
 import { compressionLessons } from './compressionLessons';
 import { dynamicProgrammingLessons } from './dynamicProgrammingLessons';
+import { congestionControlLessons } from './congestionControlLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -64,4 +65,5 @@ export const crossDomainLessons = [
   ...gradientDescentLessons,
   ...compressionLessons,
   ...dynamicProgrammingLessons,
+  ...congestionControlLessons,
 ];

@@ -34,3 +34,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `gradient-descent-momentum-local-minima-lesson.md` — new lesson, `gradient-descent` lab, and four practice questions (`verification`)
 - `compression-huffman-prefix-trees-lesson.md` — new lesson, `huffman-tree` lab, and four practice questions (`verification`)
 - `dynamic-programming-memoization-tabulation-lesson.md` — new lesson, `memo-table` lab, and four practice questions (`verification`)
+- `tcp-congestion-control-packet-flow-lesson.md` — new lesson, `congestion-window` lab, and four practice questions (`verification`)

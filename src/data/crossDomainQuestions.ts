@@ -1885,5 +1885,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Memoization works out 21 amounts, and the table works out 1,001",
     "explanation": "Starting from 1,000, subtracting 50 or 100 reaches only multiples of 50: 0, 50, 100, and so on up to 1,000. That is 21 amounts. The table fills every cell, including amounts like 37 that are never needed. Both programs find the same answer, 10 coins.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_tcp_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A new TCP connection starts with a congestion window of 3 packets. It is in slow start and no packets are lost. What is the window after 4 round trips?",
+    "options": [
+      "7 packets",
+      "12 packets",
+      "48 packets",
+      "81 packets"
+    ],
+    "correctAnswer": "48 packets",
+    "explanation": "In slow start the window doubles every round trip: 3, 6, 12, 24, 48. You get 7 if you add 1 each time, which is the rule after slow start. The name is misleading: slow start begins small but grows fast.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_tcp_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A sender has finished slow start. At a window of 40 packets, it learns about a loss from three duplicate ACKs. How many round trips without another loss does it need to reach a window of 40 again?",
+    "options": [
+      "1",
+      "2",
+      "20",
+      "40"
+    ],
+    "correctAnswer": "20",
+    "explanation": "The loss halves the window to 20. It then grows by 1 packet per round trip, so it needs 20 round trips. It would need only 1 if it doubled, but the new threshold is 20, so slow start does not run again.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_tcp_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "Two downloads each lose a packet. Download X gets three duplicate ACKs and halves its window. Download Y gets no useful reply until its timer runs out, and restarts with a window of 1. Why is the reaction of Y stronger?",
+    "options": [
+      "Y lost a larger packet",
+      "Duplicate ACKs show that later packets still arrive, but a timeout gives no such sign",
+      "A timeout proves that the receiver has shut down",
+      "Duplicate ACKs show that X did not lose a packet"
+    ],
+    "correctAnswer": "Duplicate ACKs show that later packets still arrive, but a timeout gives no such sign",
+    "explanation": "Each duplicate ACK is sent because a later packet reached the receiver, so the path still works. After a timeout, the sender does not know how much the network can carry, so it starts again carefully. A timeout is not proof that the receiver is gone.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_tcp_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "During a large upload, your video call starts to lag. The round-trip time has risen from 20 ms to 400 ms, but almost no packets are lost. The upload slows down only when it notices a loss. What is the most likely cause?",
+    "options": [
+      "The upload window is too small to fill the link",
+      "The router has a very long queue, and the upload keeps it nearly full",
+      "The upload is in slow start, so it sends too slowly",
+      "The router drops the packets of the call to protect the upload"
+    ],
+    "correctAnswer": "The router has a very long queue, and the upload keeps it nearly full",
+    "explanation": "Packets of the call wait behind packets of the upload, so they arrive late but are not lost. The upload gets no warning until the queue overflows, so it keeps the queue long. A bigger queue would make the delay worse. This problem is called bufferbloat.",
+    "difficulty": "hard"
   }
 ];
