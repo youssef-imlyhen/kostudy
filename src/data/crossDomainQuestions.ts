@@ -360,5 +360,185 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "One changes incoming reflection; the other outgoing infrared escape",
     "explanation": "They act on different energy-flow stages.",
     "difficulty": "hard"
+  },
+  {
+    "id": "music_harmonics_1",
+    "type": "multiple-choice",
+    "category": "Music",
+    "question": "An ideal guitar string vibrates at a fundamental of 110 Hz. You pluck it while lightly touching the point exactly one-third of the way along its length, forcing that point to stay still. What is the lowest frequency that can keep ringing?",
+    "options": [
+      "110 Hz",
+      "165 Hz",
+      "220 Hz",
+      "330 Hz"
+    ],
+    "correctAnswer": "330 Hz",
+    "explanation": "Only vibration modes with a stationary point (node) at one-third of the length survive. Mode n has nodes at multiples of 1/n of the length, so n must be a multiple of 3. The lowest surviving mode is n = 3, which rings at 3 \u00d7 110 = 330 Hz.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "music_harmonics_2",
+    "type": "multiple-choice",
+    "category": "Music",
+    "question": "A speaker plays three pure tones together: 400 Hz, 600 Hz, and 800 Hz. Listeners typically hear them fuse into one note whose pitch matches the repetition rate of the combined wave. What is that repetition rate?",
+    "options": [
+      "100 Hz",
+      "200 Hz",
+      "400 Hz",
+      "600 Hz"
+    ],
+    "correctAnswer": "200 Hz",
+    "explanation": "The combined wave repeats when all three tones complete a whole number of cycles at once. That rate is the greatest common divisor of 400, 600, and 800, which is 200 Hz. The tones are harmonics 2, 3, and 4 of a 200 Hz fundamental that is not physically present, an effect called the missing fundamental.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "music_harmonics_3",
+    "type": "multiple-choice",
+    "category": "Music",
+    "question": "One hand taps 3 evenly spaced beats per cycle while the other taps 4 evenly spaced beats in the same cycle. Both hands start together. How many distinct moments in each cycle contain at least one tap?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "12"
+    ],
+    "correctAnswer": "6",
+    "explanation": "The taps fall at 0, 1/3, 2/3 and at 0, 1/4, 1/2, 3/4 of the cycle. Because 3 and 4 share no common factor, the hands coincide only at the start. That gives 3 + 4 \u2212 1 = 6 distinct moments.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "music_harmonics_4",
+    "type": "multiple-choice",
+    "category": "Music",
+    "question": "A drummer plays 3 evenly spaced notes per beat at 80 beats per minute. Without changing the speed of the notes, she begins feeling them in groups of 4 per beat. What is the new tempo?",
+    "options": [
+      "60 beats per minute",
+      "100 beats per minute",
+      "107 beats per minute",
+      "120 beats per minute"
+    ],
+    "correctAnswer": "60 beats per minute",
+    "explanation": "The note rate stays fixed at 3 \u00d7 80 = 240 notes per minute. With 4 notes in each beat, the beat rate is 240 \u00f7 4 = 60 beats per minute. The notes are unchanged, but each beat now holds more of them, so the beat slows down.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "soc_rules_1",
+    "type": "multiple-choice",
+    "category": "Societies",
+    "question": "In a country where everyone drives on the right, drivers would keep doing so even if police stopped enforcing the rule. What best explains this?",
+    "options": [
+      "Driving on the right is inherently safer than driving on the left",
+      "Drivers do not realize that enforcement has stopped",
+      "Given that others drive on the right, switching sides alone makes a driver worse off",
+      "Drivers value obeying the law more than their own safety"
+    ],
+    "correctAnswer": "Given that others drive on the right, switching sides alone makes a driver worse off",
+    "explanation": "A norm is self-enforcing when following it is each person's best response to everyone else following it. Driving on the left would work equally well if everyone did it, but a lone switcher risks a collision. The expected behavior of others does the enforcing.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "soc_rules_2",
+    "type": "multiple-choice",
+    "category": "Societies",
+    "question": "Two traders meet repeatedly. Mutual cooperation pays each 3 per round. Cheating a cooperator pays 5 once, but afterward both cheat forever and earn 1 per round. After each round, the relationship continues with probability p. Payoffs are otherwise undiscounted. What is the smallest p at which cooperating is at least as good as cheating?",
+    "options": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "correctAnswer": "1/2",
+    "explanation": "Cooperating forever is worth 3/(1 \u2212 p). Cheating now is worth 5 + p/(1 \u2212 p). Setting 3/(1 \u2212 p) \u2265 5 + p/(1 \u2212 p) and multiplying by (1 \u2212 p) gives 3 \u2265 5 \u2212 4p, so p \u2265 1/2. Cooperation holds only when the future is likely enough to outweigh the immediate gain of 2.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "soc_rules_3",
+    "type": "multiple-choice",
+    "category": "Societies",
+    "question": "Twelve people sit in a circle, and each is influenced by the two nearest people on each side. A person adopts a new practice once at least 2 of these 4 neighbors have adopted it, and adopters never quit. Which set of initial adopters will spread the practice to everyone?",
+    "options": [
+      "Any one person",
+      "Two people sitting next to each other",
+      "Two people sitting directly opposite each other",
+      "No set of two or fewer people"
+    ],
+    "correctAnswer": "Two people sitting next to each other",
+    "explanation": "Two adjacent adopters are both neighbors of the person beside them, so that person reaches the threshold and adopts. The process then repeats around the circle. A single adopter, or two on opposite sides, gives every other person at most one adopting neighbor, so nothing spreads. When adoption needs reinforcement, clustered adopters can beat scattered ones.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "soc_rules_4",
+    "type": "multiple-choice",
+    "category": "Societies",
+    "question": "Ten firms all use standard A. A firm using A earns 2 plus the number of other firms using A. A firm using B earns 5 plus the number of other firms using B. What is the smallest group that could switch to B together and leave every switcher strictly better off, even if no one else follows?",
+    "options": [
+      "2 firms",
+      "4 firms",
+      "6 firms",
+      "8 firms"
+    ],
+    "correctAnswer": "8 firms",
+    "explanation": "Each firm currently earns 2 + 9 = 11. If k firms switch together, each switcher earns 5 + (k \u2212 1) = k + 4. This exceeds 11 only when k > 7, so at least 8 firms must move together. If all ten switched, each would earn 14, yet a lone switcher would earn just 5. That gap is what locks in the inferior standard.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "wellness_energy_1",
+    "type": "multiple-choice",
+    "category": "Human Wellness",
+    "question": "Someone eats 2,500 kcal and expends 2,200 kcal per day. They add a workout that burns 400 kcal but unconsciously move less afterward, cutting other expenditure by 150 kcal. If intake stays the same, what is their new daily energy balance?",
+    "options": [
+      "A deficit of 250 kcal",
+      "A deficit of 100 kcal",
+      "A surplus of 50 kcal",
+      "A surplus of 300 kcal"
+    ],
+    "correctAnswer": "A surplus of 50 kcal",
+    "explanation": "New expenditure is 2,200 + 400 \u2212 150 = 2,450 kcal. Balance is intake minus expenditure: 2,500 \u2212 2,450 = +50 kcal. The workout raises total expenditure by only 250 kcal because reduced movement elsewhere offsets part of it.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "wellness_energy_2",
+    "type": "multiple-choice",
+    "category": "Human Wellness",
+    "question": "Use a simplified model in which sleep debt adds up hour for hour and is repaid hour for hour. A person who needs 8 hours sleeps 6.5 hours on each of 5 nights, then sleeps 9 hours per night. How many 9-hour nights are needed to fully clear the debt?",
+    "options": [
+      "2 nights",
+      "3 nights",
+      "5 nights",
+      "8 nights"
+    ],
+    "correctAnswer": "8 nights",
+    "explanation": "The debt is 5 \u00d7 (8 \u2212 6.5) = 7.5 hours. Each 9-hour night repays only the 1 hour above the 8-hour need, so 7 nights leave 0.5 hours unpaid and the 8th clears it. Only recovery beyond the daily need reduces the debt. Real sleep recovery is more complex than this model.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "wellness_energy_3",
+    "type": "multiple-choice",
+    "category": "Human Wellness",
+    "question": "You have 60 minutes in total to learn a set of first-aid steps that you must recall a month from now. Which plan is most likely to produce the best recall?",
+    "options": [
+      "Reread the steps for 60 minutes in one sitting",
+      "Reread the steps for 15 minutes on each of 4 spread-out days",
+      "Recall the steps from memory and check errors for 60 minutes in one sitting",
+      "Recall the steps from memory and check errors for 15 minutes on each of 4 spread-out days"
+    ],
+    "correctAnswer": "Recall the steps from memory and check errors for 15 minutes on each of 4 spread-out days",
+    "explanation": "Two separate effects matter here. Pulling information from memory generally strengthens later recall more than rereading does, and spreading practice out generally improves long-term retention more than massing it. Only this plan combines both, with feedback to correct mistakes.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "wellness_energy_4",
+    "type": "multiple-choice",
+    "category": "Human Wellness",
+    "question": "Four people each want daily stretching to become automatic. All four stretch equally often. Whose plan best supports forming a cue-driven habit?",
+    "options": [
+      "Ana stretches right after pouring her morning coffee",
+      "Ben stretches whenever he feels motivated",
+      "Cy stretches at a new time and place each day",
+      "Dee stretches after weighing the pros and cons each day"
+    ],
+    "correctAnswer": "Ana stretches right after pouring her morning coffee",
+    "explanation": "Habits form when a behavior is repeated in response to a consistent cue, until the cue itself triggers the action. Ana pairs the same cue with the same action each time. The other plans rely on shifting moods, changing contexts, or fresh deliberation, so repetition does not build one strong cue-action link.",
+    "difficulty": "medium"
   }
 ];

@@ -105,4 +105,15 @@ export const curriculumPaths: CurriculumPath[] = [
     lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'cooperation-depends-on-the-game-being-repeated', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication'],
     outcome: 'Recognize how composition, update rules, memory, age structure, and repeated multiplication generate large-scale outcomes.',
   },
+  {
+    id: 'sound-societies-and-human-wellness',
+    title: 'Sound, societies, and human wellness',
+    description: 'Connect harmonic physics and polyrhythms to how social norms lock in and how energy and recovery shape durable habits.',
+    lessonIds: [
+      'sound-harmonics-to-modern-song',
+      'how-societies-lock-in-rules',
+      'energy-recovery-and-human-wellness',
+    ],
+    outcome: 'Trace how waveforms become songs, how repeated incentives lock in institutions, and how energy budgets and spacing sustain human wellness.',
+  },
 ];

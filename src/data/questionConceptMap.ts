@@ -99,6 +99,18 @@ export const questionConceptMap: Record<string, string[]> = {
   electric_circuit_1: ['current-continuity'],
   electric_circuit_2: ['voltage-difference'],
   electric_circuit_3: ['equivalent-resistance', 'voltage-difference'],
+  music_harmonics_1: ["harmonic-overtones", "fundamental-frequency"],
+  music_harmonics_2: ["fundamental-frequency", "harmonic-overtones"],
+  music_harmonics_3: ["polyrhythm", "rhythmic-subdivision"],
+  music_harmonics_4: ["rhythmic-subdivision"],
+  soc_rules_1: ["self-enforcing-norm"],
+  soc_rules_2: ["shadow-of-the-future", "self-enforcing-norm"],
+  soc_rules_3: ["social-reinforcement"],
+  soc_rules_4: ["institutional-lock-in"],
+  wellness_energy_1: ["energy-budget"],
+  wellness_energy_2: ["recovery-debt"],
+  wellness_energy_3: ["spaced-retrieval"],
+  wellness_energy_4: ["habit-consolidation"],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

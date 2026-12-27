@@ -6,6 +6,7 @@ import { logicLessons } from './logicLessons';
 import { advancedLessons } from './advancedLessons';
 import { humanSystemsLessons } from './humanSystemsLessons';
 import { frontierFoundationsLessons } from './frontierFoundationsLessons';
+import { societiesAndWellnessLessons } from './societiesAndWellnessLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -16,4 +17,5 @@ export const crossDomainLessons = [
   ...advancedLessons,
   ...humanSystemsLessons,
   ...frontierFoundationsLessons,
+  ...societiesAndWellnessLessons,
 ];
