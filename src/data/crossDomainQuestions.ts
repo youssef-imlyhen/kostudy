@@ -2965,5 +2965,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Divide the chips by each customer's past sales, and ask for their current sales data",
     "explanation": "If a larger order no longer brings more chips, there is no reason to order too much. Sales data shows what is really needed. Filling the largest orders first rewards exaggeration, and an earlier announcement gives customers more time to exaggerate. New factories would be planned for demand that disappears after the shortage.",
     "difficulty": "hard"
+  },
+  {
+    "id": "vision_cones_1",
+    "type": "multiple-choice",
+    "category": "Visual Perception",
+    "question": "A web page on your phone has a white background. Which lights in the pixels are on?",
+    "options": [
+      "Only a special white light",
+      "None, because white means no color",
+      "Red, green, and blue, all at full power",
+      "Only red and green"
+    ],
+    "correctAnswer": "Red, green, and blue, all at full power",
+    "explanation": "Light adds up, and all three lights together look white: rgb(255, 255, 255). If no light is on, the pixel is black. Red and green alone make yellow.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "vision_cones_2",
+    "type": "multiple-choice",
+    "category": "Visual Perception",
+    "question": "A button has the color hsl(210, 80%, 40%). When the mouse is over it, the button should show a lighter version of the same blue. Which color fits best?",
+    "options": [
+      "hsl(210, 80%, 55%)",
+      "hsl(250, 80%, 40%)",
+      "hsl(210, 30%, 40%)",
+      "hsl(210, 80%, 25%)"
+    ],
+    "correctAnswer": "hsl(210, 80%, 55%)",
+    "explanation": "Keep the hue and the saturation, and raise the lightness from 40% to 55%. A hue of 250° moves toward purple. A saturation of 30% makes the blue grayer. A lightness of 25% makes it darker.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "vision_cones_3",
+    "type": "multiple-choice",
+    "category": "Visual Perception",
+    "question": "White text is easy to read on a button with the color hsl(240, 100%, 50%), a pure blue. A designer changes only the hue to 60°, a pure yellow. What happens to the text?",
+    "options": [
+      "It stays easy to read, because the lightness is still 50%",
+      "It gets easier to read, because yellow is a warm color",
+      "It stays easy to read, because the saturation is still 100%",
+      "It becomes very hard to read, because this yellow is almost as bright as white"
+    ],
+    "correctAnswer": "It becomes very hard to read, because this yellow is almost as bright as white",
+    "explanation": "Text needs a difference in brightness. For the eye, pure blue has about 7% of the brightness of white, and pure yellow about 93%. HSL lightness is 50% for both, so it does not warn you.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "vision_cones_4",
+    "type": "multiple-choice",
+    "category": "Visual Perception",
+    "question": "A jacket and a pair of trousers look like the same gray under the lamps in a shop. Outside in daylight, the trousers look slightly brown. Neither of them has changed. What best explains this?",
+    "options": [
+      "Daylight changes the dye in the trousers within seconds",
+      "They reflect different mixes of wavelengths, which caused the same cone signals only under the shop lamps",
+      "The cones in your eye cannot see gray in daylight",
+      "They reflect exactly the same light, and the difference is only imagined"
+    ],
+    "correctAnswer": "They reflect different mixes of wavelengths, which caused the same cone signals only under the shop lamps",
+    "explanation": "The two dyes reflect light differently. With the shop lamps, both happened to give the same three cone signals, so they looked equal. Daylight contains a different mix of wavelengths, and the signals are no longer the same. This is why it helps to compare colors in the light where you will use them.",
+    "difficulty": "hard"
   }
 ];

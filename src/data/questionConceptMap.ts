@@ -275,6 +275,10 @@ export const questionConceptMap: Record<string, string[]> = {
   econ_bullwhip_2: ['stock-target'],
   econ_bullwhip_3: ['order-batching'],
   econ_bullwhip_4: ['shortage-gaming', 'shared-demand-data'],
+  vision_cones_1: ['additive-mixing'],
+  vision_cones_2: ['hsl-coordinates'],
+  vision_cones_3: ['lightness-vs-brightness'],
+  vision_cones_4: ['metamers', 'cone-signals'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

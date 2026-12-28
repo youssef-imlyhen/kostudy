@@ -74,7 +74,8 @@ export type LessonVisualId =
   | 'inflation-basket'
   | 'error-correction'
   | 'ab-test'
-  | 'supply-chain';
+  | 'supply-chain'
+  | 'color-space';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

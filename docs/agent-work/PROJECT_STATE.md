@@ -52,3 +52,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `error-correcting-codes-parity-hamming-lesson.md` — new lesson, `error-correction` lab, and four practice questions (`verification`)
 - `ab-testing-power-p-hacking-lesson.md` — new lesson, `ab-test` lab, and four practice questions (`verification`)
 - `supply-chains-bullwhip-effect-lesson.md` — new lesson, `supply-chain` lab, and four practice questions (`verification`)
+- `color-spaces-rgb-hsl-cone-vision-lesson.md` — new lesson, `color-space` lab, and four practice questions (`verification`)

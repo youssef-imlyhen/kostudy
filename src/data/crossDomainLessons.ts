@@ -48,6 +48,7 @@ import { inflationLessons } from './inflationLessons';
 import { errorCorrectionLessons } from './errorCorrectionLessons';
 import { abTestingLessons } from './abTestingLessons';
 import { supplyChainLessons } from './supplyChainLessons';
+import { colorVisionLessons } from './colorVisionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -100,4 +101,5 @@ export const crossDomainLessons = [
   ...errorCorrectionLessons,
   ...abTestingLessons,
   ...supplyChainLessons,
+  ...colorVisionLessons,
 ];

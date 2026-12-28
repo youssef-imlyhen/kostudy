@@ -92,9 +92,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'perception-evidence-action',
     title: 'From perception to action',
-    description: 'Move from contextual appearance to noisy detection, probabilistic updating, cause versus coincidence, common decision traps, and consequence-aware action thresholds.',
-    lessonIds: ['color-is-relational', 'signals-hide-inside-noise', 'evidence-changes-belief', 'causal-inference-and-confounding-variables', 'cognitive-biases-and-decision-traps', 'probability-is-not-a-decision'],
-    outcome: 'Separate physical stimulus, noisy evidence, updated belief, causal effect, irrelevant cues, response criterion, and action threshold.',
+    description: 'Move from the three signals behind every color to contextual appearance, noisy detection, probabilistic updating, cause versus coincidence, common decision traps, and consequence-aware action thresholds.',
+    lessonIds: ['color-spaces-rgb-vs-hsl-and-human-cone-vision', 'color-is-relational', 'signals-hide-inside-noise', 'evidence-changes-belief', 'causal-inference-and-confounding-variables', 'cognitive-biases-and-decision-traps', 'probability-is-not-a-decision'],
+    outcome: 'Separate physical stimulus, cone signals, noisy evidence, updated belief, causal effect, irrelevant cues, response criterion, and action threshold.',
   },
 
   {
