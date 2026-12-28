@@ -2665,5 +2665,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "About 1 million fast adds, then one that takes about 160 ms",
     "explanation": "The slow add moved all 1 million players to a table with 2 million slots. That leaves room for 1 million more. The next move must place 2 million players, so it takes about twice as long. Slow adds get longer but also rarer, so the average cost per add stays low.",
     "difficulty": "hard"
+  },
+  {
+    "id": "physics_fluids_1",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "A canal is 20 m wide and 2 m deep, and its water moves at 0.5 m/s. It then passes through a section that is 10 m wide and 1 m deep. No water is added or lost, and the flow is steady. How fast does the water move there?",
+    "options": [
+      "0.5 m/s",
+      "1 m/s",
+      "2 m/s",
+      "4 m/s"
+    ],
+    "correctAnswer": "2 m/s",
+    "explanation": "The flow rate is 20 × 2 × 0.5 = 20 m³/s in both sections. The second section has an area of 10 m², so the speed is 20 ÷ 10 = 2 m/s. Both width and depth are halved, so the area falls to a quarter and the speed is 4 times as high.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "physics_fluids_2",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "Water flows steadily up a full pipe to a point 2 m higher. The pipe has the same diameter everywhere, and friction is small. How do the speed and pressure at the upper point compare with the lower point? (Climbing 1 m costs about 10 kPa.)",
+    "options": [
+      "Slower, with the same pressure",
+      "Slower, with a pressure about 20 kPa lower",
+      "The same speed, with the same pressure",
+      "The same speed, with a pressure about 20 kPa lower"
+    ],
+    "correctAnswer": "The same speed, with a pressure about 20 kPa lower",
+    "explanation": "The area is the same, so continuity keeps the speed the same. The water cannot slow down as a thrown ball does, because the pipe stays full. The height energy must then come from pressure: 2 × 10 = 20 kPa.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_fluids_3",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "Water flows steadily through a level pipe whose width changes. Friction is small. Three gauges along the pipe show 30 kPa at X, 22 kPa at Y, and 27 kPa at Z. What can you conclude about the width of the pipe?",
+    "options": [
+      "It is narrowest at X, because squeezed water presses hardest",
+      "It is narrowest at Y, because the water is fastest where the pressure is lowest",
+      "It is narrowest at Z, because it is the last point in the flow",
+      "Nothing, because pressure does not depend on the width"
+    ],
+    "correctAnswer": "It is narrowest at Y, because the water is fastest where the pressure is lowest",
+    "explanation": "In a level pipe, pressure and motion energy share a fixed total. The lowest pressure means the highest speed, and continuity puts the highest speed in the narrowest part. From X to Y the pressure pushes the water forward and it speeds up. From Y to Z the pressure ahead is higher, so it slows down again.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_fluids_4",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "Two large open tanks each have a small round hole in the side. Tank P has a 1 cm² hole 80 cm below the surface. Tank Q has a 2 cm² hole 20 cm below the surface. Friction is small. Which tank loses more water per second at first?",
+    "options": [
+      "Tank P, because its hole is 4 times as deep",
+      "Tank Q, because its hole is twice as large",
+      "Neither: P’s jet is twice as fast, but its hole has half the area",
+      "Neither: the speed of a jet does not depend on depth"
+    ],
+    "correctAnswer": "Neither: P’s jet is twice as fast, but its hole has half the area",
+    "explanation": "The speed of a jet grows with the square root of the depth, so 4 times the depth gives twice the speed: about 4 m/s for P and 2 m/s for Q. Flow rate is area × speed, and 1 × 4 equals 2 × 2. The jets look very different, but both tanks lose the same volume each second.",
+    "difficulty": "hard"
   }
 ];

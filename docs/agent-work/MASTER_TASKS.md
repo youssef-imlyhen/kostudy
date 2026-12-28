@@ -38,6 +38,7 @@
 - `attention-transformers-intuition-lesson.md` — attention and transformers lesson, attention lab, and practice questions
 - `markov-chains-steady-state-lesson.md` — Markov chains and steady states lesson, chain lab, and practice questions
 - `hash-tables-collisions-load-factor-lesson.md` — hash tables, collisions, and load factor lesson, hash table lab, and practice questions
+- `fluid-dynamics-continuity-bernoulli-lesson.md` — continuity and Bernoulli’s principle lesson, fluid flow lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

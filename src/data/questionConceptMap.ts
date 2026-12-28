@@ -255,6 +255,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_hash_2: ['collision-resolution', 'hash-collision'],
   cs_hash_3: ['load-factor', 'collision-resolution'],
   cs_hash_4: ['table-resizing'],
+  physics_fluids_1: ['flow-continuity', 'volume-flow-rate'],
+  physics_fluids_2: ['bernoulli-energy-balance', 'flow-continuity'],
+  physics_fluids_3: ['pressure-driven-acceleration', 'bernoulli-energy-balance'],
+  physics_fluids_4: ['torricelli-outflow', 'volume-flow-rate'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

@@ -107,8 +107,8 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'structure-invariants-and-release',
     title: 'Structure, invariants, and release',
-    description: 'Compare geometric invariants, the directions a matrix preserves, the quantity that light keeps when it bends, circuit constraints, dividers and filters that share a voltage, network topology, and slow stress loading that ends in abrupt slip.',
-    lessonIds: ['transformations-reveal-what-stays-the-same', 'linear-algebra-eigenvalues-and-geometric-transformations', 'optics-refraction-snell-law-and-lenses', 'circuits-are-constraints-on-flow', 'circuits-ohm-law-voltage-dividers-and-rc-filters', 'structure-shapes-how-things-spread', 'earthquakes-are-sudden-release-after-slow-loading'],
+    description: 'Compare geometric invariants, the directions a matrix preserves, the quantity that light keeps when it bends, circuit constraints, dividers and filters that share a voltage, the volume and energy that a flow of water keeps, network topology, and slow stress loading that ends in abrupt slip.',
+    lessonIds: ['transformations-reveal-what-stays-the-same', 'linear-algebra-eigenvalues-and-geometric-transformations', 'optics-refraction-snell-law-and-lenses', 'circuits-are-constraints-on-flow', 'circuits-ohm-law-voltage-dividers-and-rc-filters', 'fluid-dynamics-continuity-and-bernoulli-principle', 'structure-shapes-how-things-spread', 'earthquakes-are-sudden-release-after-slow-loading'],
     outcome: 'Identify what a structure preserves, what it constrains, and how local connections or thresholds shape system-level behavior.',
   },
   {

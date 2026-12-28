@@ -43,6 +43,7 @@ import { queueingLessons } from './queueingLessons';
 import { attentionLessons } from './attentionLessons';
 import { markovLessons } from './markovLessons';
 import { hashTableLessons } from './hashTableLessons';
+import { fluidDynamicsLessons } from './fluidDynamicsLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -90,4 +91,5 @@ export const crossDomainLessons = [
   ...attentionLessons,
   ...markovLessons,
   ...hashTableLessons,
+  ...fluidDynamicsLessons,
 ];

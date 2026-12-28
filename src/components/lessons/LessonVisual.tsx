@@ -66,6 +66,7 @@ const QueueFlowLab = lazy(() => import('./QueueFlowLab'));
 const AttentionLab = lazy(() => import('./AttentionLab'));
 const MarkovChainLab = lazy(() => import('./MarkovChainLab'));
 const HashTableLab = lazy(() => import('./HashTableLab'));
+const FluidFlowLab = lazy(() => import('./FluidFlowLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -131,6 +132,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'attention-heads': AttentionLab,
   'markov-chain': MarkovChainLab,
   'hash-table': HashTableLab,
+  'fluid-flow': FluidFlowLab,
 };
 
 interface LabNote {

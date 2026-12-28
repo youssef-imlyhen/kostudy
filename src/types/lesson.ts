@@ -69,7 +69,8 @@ export type LessonVisualId =
   | 'queue-flow'
   | 'attention-heads'
   | 'markov-chain'
-  | 'hash-table';
+  | 'hash-table'
+  | 'fluid-flow';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
