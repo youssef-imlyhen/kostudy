@@ -68,9 +68,10 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'boundaries-counterexamples-stability',
     title: 'Boundaries, counterexamples, and stability',
-    description: 'Study what changes at a boundary: bound versus escape, damped versus amplified feedback, valid versus invalid inference, manageable versus rapidly growing work, when saving answers removes repeated work, when an index helps or hurts, and when rounding stops being harmless.',
+    description: 'Study what changes at a boundary: bound versus escape and the energy that decides it, damped versus amplified feedback, valid versus invalid inference, manageable versus rapidly growing work, when saving answers removes repeated work, when an index helps or hurts, and when rounding stops being harmless.',
     lessonIds: [
       'orbits-are-falling-sideways',
+      'orbital-mechanics-kepler-laws-and-gravity-wells',
       'escape-is-a-boundary-not-no-gravity',
       'predators-and-prey-create-cycles',
       'feedback-strength-changes-stability',

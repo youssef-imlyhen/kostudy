@@ -62,7 +62,8 @@ export type LessonVisualId =
   | 'option-payoff'
   | 'auction-rules'
   | 'epidemic-sir'
-  | 'refraction-lens';
+  | 'refraction-lens'
+  | 'kepler-orbit';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

@@ -36,6 +36,7 @@ import { optionPayoffLessons } from './optionPayoffLessons';
 import { auctionLessons } from './auctionLessons';
 import { epidemicLessons } from './epidemicLessons';
 import { opticsLessons } from './opticsLessons';
+import { orbitalMechanicsLessons } from './orbitalMechanicsLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -76,4 +77,5 @@ export const crossDomainLessons = [
   ...auctionLessons,
   ...epidemicLessons,
   ...opticsLessons,
+  ...orbitalMechanicsLessons,
 ];

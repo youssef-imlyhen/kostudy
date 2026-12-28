@@ -227,6 +227,10 @@ export const questionConceptMap: Record<string, string[]> = {
   physics_optics_2: ['snell-law'],
   physics_optics_3: ['total-internal-reflection'],
   physics_optics_4: ['lens-focal-length', 'real-virtual-image'],
+  astronomy_kepler_1: ['equal-areas'],
+  astronomy_kepler_2: ['kepler-ellipse', 'period-distance-law'],
+  astronomy_kepler_3: ['gravity-well'],
+  astronomy_kepler_4: ['orbital-energy'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

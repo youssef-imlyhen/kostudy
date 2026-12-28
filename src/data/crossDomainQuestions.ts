@@ -2245,5 +2245,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Nowhere, because the slide is now inside the focal length",
     "explanation": "The focal length grows because glass and water have similar refractive indexes, so the rays bend less. The slide is now 15 cm from a lens with a 39 cm focal length. The rays still spread apart after the lens, so the image is virtual and no screen can show it. Moving the screen farther away would work only if the slide were beyond the focus.",
     "difficulty": "hard"
+  },
+  {
+    "id": "astronomy_kepler_1",
+    "type": "multiple-choice",
+    "category": "Astronomy",
+    "question": "Earth is closest to the Sun in early January and farthest away in early July. What follows from this?",
+    "options": [
+      "Earth moves fastest along its orbit in January",
+      "Earth moves slowest along its orbit in January",
+      "The line from the Sun to Earth sweeps more area each day in January",
+      "Earth moves at the same speed all year, because its period is fixed"
+    ],
+    "correctAnswer": "Earth moves fastest along its orbit in January",
+    "explanation": "The line to the Sun sweeps equal areas in equal times. In January the line is shorter, so Earth must move faster to sweep the same area. The difference is small, about 3%, because Earth’s orbit is almost a circle.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "astronomy_kepler_2",
+    "type": "multiple-choice",
+    "category": "Astronomy",
+    "question": "A comet orbits the Sun. Its nearest point is 1 AU from the Sun and its farthest point is 7 AU from the Sun. How long does one orbit take?",
+    "options": [
+      "1 year",
+      "8 years",
+      "About 18.5 years",
+      "About 22.6 years"
+    ],
+    "correctAnswer": "8 years",
+    "explanation": "The longest width of the ellipse is 1 + 7 = 8 AU, so the semi-major axis is 4 AU. Then 4³ = 64 = 8², which gives 8 years. Using the farthest distance, 7 AU, gives about 18.5 years. Using the full width, 8 AU, gives about 22.6 years.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "astronomy_kepler_3",
+    "type": "multiple-choice",
+    "category": "Astronomy",
+    "question": "Climbing from 1 AU to 2 AU from the Sun takes a probe an amount of energy E against gravity. How much more energy does it need to climb from 2 AU to a place extremely far away?",
+    "options": [
+      "Far more than E, because the distance is so much greater",
+      "About half of E, because gravity is weaker there",
+      "About E, the same again",
+      "Almost none, because gravity ends soon after 2 AU"
+    ],
+    "correctAnswer": "About E, the same again",
+    "explanation": "The depth of the well is proportional to 1 ÷ distance. From 1 AU to 2 AU, it changes from 1 to 1/2. From 2 AU to extremely far away, it changes from 1/2 to almost 0. Both changes are 1/2, so the first 1 AU costs as much as all the rest.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "astronomy_kepler_4",
+    "type": "multiple-choice",
+    "category": "Astronomy",
+    "question": "A spacecraft moves in a circular orbit around the Sun. It fires its engine briefly to gain speed in its direction of motion, but not enough to escape. Half an orbit later, how does it compare with its original circular orbit?",
+    "options": [
+      "It is farther from the Sun and moving faster than before the burn",
+      "It is at the same distance from the Sun and moving faster than before the burn",
+      "It is closer to the Sun and moving faster than before the burn",
+      "It is farther from the Sun and moving slower than before the burn"
+    ],
+    "correctAnswer": "It is farther from the Sun and moving slower than before the burn",
+    "explanation": "The burn raises the total energy, so the semi-major axis grows. The burn point becomes the nearest point, and half an orbit later the spacecraft is at its farthest point. During the climb it trades motion energy for height, and it arrives there slower than its original circular speed.",
+    "difficulty": "hard"
   }
 ];
