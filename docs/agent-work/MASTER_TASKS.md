@@ -40,6 +40,7 @@
 - `hash-tables-collisions-load-factor-lesson.md` — hash tables, collisions, and load factor lesson, hash table lab, and practice questions
 - `fluid-dynamics-continuity-bernoulli-lesson.md` — continuity and Bernoulli’s principle lesson, fluid flow lab, and practice questions
 - `inflation-real-nominal-purchasing-power-lesson.md` — inflation, real and nominal value lesson, inflation lab, and practice questions
+- `error-correcting-codes-parity-hamming-lesson.md` — parity bits and Hamming distance lesson, error correction lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

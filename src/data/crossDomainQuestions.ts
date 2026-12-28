@@ -2785,5 +2785,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "The borrower, because the repayment buys less than the money that was lent",
     "explanation": "The expected real rate was 1.05 ÷ 1.02 − 1, or about 2.9%. The actual real rate is 1.05 ÷ 1.08 − 1, or about −2.8%. The bank gets back more dollars, but they buy less than the dollars it lent. The unexpected inflation moved value from the lender to the borrower.",
     "difficulty": "hard"
+  },
+  {
+    "id": "info_ecc_1",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "Words are sent with one parity bit, so that the number of 1s is even. A received word has an even number of 1s. What can the receiver conclude?",
+    "options": [
+      "The word is correct",
+      "At most one bit flipped",
+      "Either nothing flipped or an even number of bits flipped",
+      "The data is correct, but the parity bit may be wrong"
+    ],
+    "correctAnswer": "Either nothing flipped or an even number of bits flipped",
+    "explanation": "Each flip changes the number of 1s by one. After two, four, or six flips, the number is even again and the check passes. If only the parity bit had flipped, the number of 1s would be odd and the check would fail.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "info_ecc_2",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A space probe cannot send its data again, so its code must repair any 2 flipped bits in a word. What is the smallest minimum distance that works?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswer": "5",
+    "explanation": "After 2 flips, the word must still be closer to the codeword that was sent than to any other. With distance 5, it is 2 flips from the right codeword and at least 3 from the others. With distance 4, it could be exactly halfway between two codewords. Distance 3 is enough to detect 2 flips, but not to repair them.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_ecc_3",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A code has four codewords: 000000, 111000, 000111, and 111111. The receiver gets 110111. Flips are rare and independent. What should it do?",
+    "options": [
+      "Read it as 111111, which is one flip away",
+      "Read it as 000111, because the last three bits match exactly",
+      "Accept 110111 as it is",
+      "Ask again, because two codewords are equally close"
+    ],
+    "correctAnswer": "Read it as 111111, which is one flip away",
+    "explanation": "The distances from 110111 are 5 to 000000, 4 to 111000, 2 to 000111, and 1 to 111111. The nearest codeword needs the fewest flips, so it is the most likely one. 110111 is not a codeword, so it cannot be what was sent.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "info_ecc_4",
+    "type": "multiple-choice",
+    "category": "Information Theory",
+    "question": "A 7-bit Hamming word arrives as 0100111, with bit 1 on the left. Each check should contain an even number of 1s. Check 1 covers bits 1, 3, 5, 7. Check 2 covers bits 2, 3, 6, 7. Check 4 covers bits 4, 5, 6, 7. The data is in bits 3, 5, 6, 7. At most one bit flipped. Which data was sent?",
+    "options": [
+      "0111",
+      "0101",
+      "0110",
+      "1111"
+    ],
+    "correctAnswer": "0101",
+    "explanation": "Check 1 has two 1s and passes. Checks 2 and 4 have three 1s each and fail. 2 + 4 = 6, so bit 6 is wrong. The repaired word is 0100101, and its bits 3, 5, 6, 7 are 0101. Reading the data without the repair would give 0111.",
+    "difficulty": "hard"
   }
 ];

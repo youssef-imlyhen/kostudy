@@ -71,7 +71,8 @@ export type LessonVisualId =
   | 'markov-chain'
   | 'hash-table'
   | 'fluid-flow'
-  | 'inflation-basket';
+  | 'inflation-basket'
+  | 'error-correction';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

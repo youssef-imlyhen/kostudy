@@ -263,6 +263,10 @@ export const questionConceptMap: Record<string, string[]> = {
   finance_inflation_2: ['nominal-real-value', 'price-index'],
   finance_inflation_3: ['purchasing-power', 'inflation-rate'],
   finance_inflation_4: ['real-rate-of-change', 'nominal-real-value'],
+  info_ecc_1: ['parity-bit'],
+  info_ecc_2: ['code-minimum-distance'],
+  info_ecc_3: ['nearest-codeword-decoding', 'hamming-distance'],
+  info_ecc_4: ['overlapping-parity-checks', 'parity-bit'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
