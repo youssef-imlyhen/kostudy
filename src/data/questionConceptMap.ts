@@ -259,6 +259,10 @@ export const questionConceptMap: Record<string, string[]> = {
   physics_fluids_2: ['bernoulli-energy-balance', 'flow-continuity'],
   physics_fluids_3: ['pressure-driven-acceleration', 'bernoulli-energy-balance'],
   physics_fluids_4: ['torricelli-outflow', 'volume-flow-rate'],
+  finance_inflation_1: ['inflation-rate', 'price-index'],
+  finance_inflation_2: ['nominal-real-value', 'price-index'],
+  finance_inflation_3: ['purchasing-power', 'inflation-rate'],
+  finance_inflation_4: ['real-rate-of-change', 'nominal-real-value'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

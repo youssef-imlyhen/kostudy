@@ -48,3 +48,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `markov-chains-steady-state-lesson.md` — new lesson, `markov-chain` lab, and four practice questions (`verification`)
 - `hash-tables-collisions-load-factor-lesson.md` — new lesson, `hash-table` lab, and four practice questions (`verification`)
 - `fluid-dynamics-continuity-bernoulli-lesson.md` — new lesson, `fluid-flow` lab, and four practice questions (`verification`)
+- `inflation-real-nominal-purchasing-power-lesson.md` — new lesson, `inflation-basket` lab, and four practice questions (`verification`)

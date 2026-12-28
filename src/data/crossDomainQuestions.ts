@@ -2725,5 +2725,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Neither: P’s jet is twice as fast, but its hole has half the area",
     "explanation": "The speed of a jet grows with the square root of the depth, so 4 times the depth gives twice the speed: about 4 m/s for P and 2 m/s for Q. Flow rate is area × speed, and 1 × 4 equals 2 × 2. The jets look very different, but both tanks lose the same volume each second.",
     "difficulty": "hard"
+  },
+  {
+    "id": "finance_inflation_1",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A price index was 120 last year and is 126 this year. What was the inflation rate over the year?",
+    "options": [
+      "5%",
+      "6%",
+      "20%",
+      "26%"
+    ],
+    "correctAnswer": "5%",
+    "explanation": "The index rose by 6 points from a level of 120, and 6 ÷ 120 = 5%. The 6 points equal 6% only when the index starts at 100. The number 126 means that prices are 26% higher than in the base year, not than last year.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "finance_inflation_2",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A movie ticket cost $5 when the price index was 80. Now it costs $12, and the index is 200. How did the real price of a ticket change?",
+    "options": [
+      "It rose by $7",
+      "It more than doubled",
+      "It did not change, because all prices rose",
+      "It fell slightly, because $5 then equals $12.50 now"
+    ],
+    "correctAnswer": "It fell slightly, because $5 then equals $12.50 now",
+    "explanation": "Prices overall are 200 ÷ 80 = 2.5 times as high, so $5 then equals 5 × 2.5 = $12.50 in today’s dollars. A ticket now costs $12, which is a little less. The nominal price rose by $7, but the ticket became slightly cheaper compared with other things.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_inflation_3",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "Inflation was 8% in the first year and 3% in the second. You kept $1,000 in cash the whole time. What is true after the two years?",
+    "options": [
+      "Prices fell in the second year, so the cash regained some purchasing power",
+      "Prices are about 11% higher, and the cash buys about 10% less than at the start",
+      "Prices are about 3% higher, and the cash buys about 3% less than at the start",
+      "Prices are about 11% higher, but the cash buys the same because it is still $1,000"
+    ],
+    "correctAnswer": "Prices are about 11% higher, and the cash buys about 10% less than at the start",
+    "explanation": "1.08 × 1.03 = 1.1124, so prices are about 11% higher. The cash buys 1 ÷ 1.1124, or about 90% of what it bought before. Inflation of 3% is slower than 8%, but prices still rose in the second year.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_inflation_4",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A bank lends money for one year at a fixed rate of 5%. Both sides expect 2% inflation, but prices rise by 8%. Who gains from the surprise?",
+    "options": [
+      "The borrower, because the repayment buys less than the money that was lent",
+      "The bank, because it receives 5% more dollars than it lent",
+      "The bank, because higher inflation raises the fixed rate",
+      "Neither, because the number of dollars to repay did not change"
+    ],
+    "correctAnswer": "The borrower, because the repayment buys less than the money that was lent",
+    "explanation": "The expected real rate was 1.05 ÷ 1.02 − 1, or about 2.9%. The actual real rate is 1.05 ÷ 1.08 − 1, or about −2.8%. The bank gets back more dollars, but they buy less than the dollars it lent. The unexpected inflation moved value from the lender to the borrower.",
+    "difficulty": "hard"
   }
 ];

@@ -1,0 +1,113 @@
+import { Lesson } from '../types/lesson';
+
+export const inflationLessons: Lesson[] = [
+  {
+    id: 'inflation-real-vs-nominal-value-and-purchasing-power',
+    title: 'Inflation, Real vs Nominal Value & Purchasing Power',
+    subtitle: 'Why more dollars can buy less',
+    description: 'Build a price index from a basket of goods, watch idle cash lose purchasing power, and find out whether a raise is really a raise.',
+    coreQuestion: 'How can you tell whether you have more money or only bigger numbers?',
+    firstPrinciple: 'Money is useful for what it can buy. To compare amounts from different years, divide each one by the price level of its year. What is left is a comparison of real goods and services.',
+    durationMinutes: 16,
+    difficulty: 'intermediate',
+    emoji: '🛒',
+    field: 'Finance',
+    relatedCategory: 'Finance',
+    prerequisiteConceptIds: ['multiplicative-growth'],
+    recommendedLessonIds: ['compound-interest-is-time-multiplying', 'compound-interest-discounting-and-present-value', 'supply-demand-and-market-equilibria'],
+    learningObjectives: [
+      'Calculate a price index and an inflation rate from the cost of a basket.',
+      'Convert an amount of money from one year into the dollars of another year.',
+      'Explain how much purchasing power cash loses when prices rise.',
+      'Tell the difference between slower inflation and falling prices.',
+      'Find the real change in pay, savings, or debt.',
+    ],
+    concepts: [
+      { id: 'price-index', label: 'Price index', description: 'The cost of a fixed basket of goods and services, written as a number that is 100 in a chosen base year.' },
+      { id: 'inflation-rate', label: 'Inflation rate', description: 'The percentage by which the overall price level rises over a period, usually one year.' },
+      { id: 'purchasing-power', label: 'Purchasing power', description: 'The amount of goods and services that a sum of money can buy.' },
+      { id: 'nominal-real-value', label: 'Nominal and real value', description: 'Nominal value is the number of dollars. Real value is that number adjusted for prices, so that different years can be compared.' },
+      { id: 'real-rate-of-change', label: 'Real rate', description: 'The percentage change in what money can buy: (1 + nominal rate) ÷ (1 + inflation) − 1.' },
+    ],
+    tutorBrief: 'Teach how to compare amounts across years, and do not give personal financial advice. Keep asking: “What could this money buy then, and what can it buy now?” In the lab, the basket costs $1,000: rent $600, food $300, and bus fares $100. Doubling bus fares raises the index to 110, not 133, because each price change is weighted by its share of spending. With 2% inflation for 35 years, prices double and $100 buys 25 loaves instead of 50. A 5% raise with 8% inflation takes pay from $2,000 to $2,100, which is $1,944 in last year’s dollars, a real change of −2.8%. Common misconceptions: prices that rise by 100% wipe out the value of cash (it falls by half); a lower inflation rate means that prices fall (they still rise, only more slowly); a rise in the index from 120 to 126 is 6% inflation (it is 6 points, or 5%); inflation means that every price rises (it is an average, and some prices can fall); and a higher nominal number always means being better off. The shortcut “nominal rate minus inflation” is close at low rates and poor at high ones: with 21% interest and 10% inflation, the real rate is 10%, not 11%. If the learner goes deeper: unexpected inflation moves value from lenders to borrowers when the loan rate is fixed; interest rates usually include expected inflation; and a price index can miss changes in quality or in what people buy.',
+    blocks: [
+      {
+        id: 'same-note-smaller-basket', type: 'explain', eyebrow: 'First principle', title: 'The same note, a smaller basket',
+        body: 'You find a $20 note in an old coat. Ten years ago, it paid for four sandwiches at $5 each. Today a sandwich costs $8, so the note pays for only two and a half. The number on the note has not changed, but what it can buy has. That number is its nominal value. What it can buy is its purchasing power.',
+        bullets: ['Nominal value counts dollars.', 'Purchasing power counts what those dollars can buy.', 'When prices rise, the same dollars buy less.'],
+      },
+      {
+        id: 'measure-with-a-basket', type: 'explain', eyebrow: 'Build the measure', title: 'One number for many prices',
+        body: 'One price does not tell you much, because sandwiches can get dearer while phones get cheaper. So statisticians choose a basket of things that people usually buy and price the same basket every year. They call its cost in one base year 100. If the basket later costs 15% more, the index is 115. The yearly percentage rise in the index is the inflation rate.',
+        bullets: ['Price index = cost now ÷ cost in the base year × 100.', 'Things that take more of the budget count for more.', 'Inflation is an average. Some prices can fall while it is positive.'],
+      },
+      {
+        id: 'inflation-lab', type: 'interactive', eyebrow: 'Predict → adjust → check', title: 'See through the numbers',
+        body: 'Each experiment starts with a prediction. First, change three prices and see how the cost of a basket reacts. Next, leave $100 in a drawer while prices rise. Last, find out what a raise is worth after inflation.',
+        visual: 'inflation-basket',
+        challenge: 'In “Test a raise”, set inflation to 10%. Find the raise that leaves you exactly where you were. Then set the raise to 15% and predict the real change before you look. Why is it not exactly 5%?',
+      },
+      {
+        id: 'weighted-basket-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Two prices, one basket',
+        prompt: 'A student spends $400 a month on rent and $100 on food. One year later, rent is 5% higher and food is 20% higher. By how much did the cost of this basket rise?',
+        options: ['8%', '12.5%', '20%', '25%'],
+        correctAnswer: '8%',
+        explanation: 'Rent is now $420 and food is $120, so the basket costs $540 instead of $500. That is $40 more, or 8%. The plain average of 5% and 20% is 12.5%, but it treats food as if it cost as much as rent.',
+        conceptIds: ['price-index', 'inflation-rate'],
+      },
+      {
+        id: 'convert-between-years', type: 'explain', eyebrow: 'Use the measure', title: 'Move an amount to another year',
+        body: 'A price index lets you compare amounts from different years. Suppose your pay was $2,000 a month when the index was 100. Now it is $2,300 and the index is 125. Divide by the rise in prices: $2,300 ÷ 1.25 = $1,840. So today’s pay buys what $1,840 bought back then. In nominal terms you gained $300, but in real terms you lost $160.',
+        bullets: ['Real value = nominal value × index of the year you convert to ÷ index of the year it comes from.', 'Always say which year’s dollars you are using.', 'If prices double, cash loses half of its purchasing power, not all of it.'],
+      },
+      {
+        id: 'real-pay-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Is the new pay better?',
+        prompt: 'A job paid $24,000 a year when the price index was 100. Now the same job pays $30,000, and the index is 150. How does the purchasing power of the pay compare?',
+        options: ['It is higher, because $30,000 is more than $24,000', 'It is the same, because pay and prices both rose', 'It is lower: $30,000 now buys what $20,000 bought then', 'It is lower: $30,000 now buys what $15,000 bought then'],
+        correctAnswer: 'It is lower: $30,000 now buys what $20,000 bought then',
+        explanation: '$30,000 ÷ 1.5 = $20,000 in the dollars of the first year, which is less than $24,000. Pay rose by 25%, but prices rose by 50%. The pay would need to be $36,000 to keep up.',
+        conceptIds: ['nominal-real-value', 'purchasing-power'],
+      },
+      {
+        id: 'slower-is-not-lower', type: 'compare', eyebrow: 'Do not mix these up', title: '“Inflation fell” does not mean “prices fell”',
+        prompt: 'Inflation is the speed at which prices rise. A car that slows down is still moving forward.',
+        left: { label: 'Inflation falls from 8% to 3%', body: 'A basket that cost $100 rises to $108 in the first year and to about $111 in the second. Prices rise more slowly, but they do not go back to $100.' },
+        right: { label: 'Prices fall by 3%', body: 'The basket goes from $108 down to about $105. This is called deflation. Now the same cash buys more than it did the year before.' },
+      },
+      {
+        id: 'real-rate', type: 'explain', eyebrow: 'Extend the idea', title: 'Interest has a real value too',
+        body: 'You save $1,000 at 4% interest while prices rise by 6%. After a year you have $1,040. But things that cost $1,000 now cost $1,060, so you can buy less than before. Divide the two factors: 1.04 ÷ 1.06 is about 0.981, so your purchasing power fell by about 1.9%. The quick estimate, 4% − 6% = −2%, is close because both rates are small.',
+        bullets: ['Real rate = (1 + nominal rate) ÷ (1 + inflation) − 1.', 'Cash earns 0%, so any inflation gives it a negative real rate.', 'For a loan with a fixed rate, inflation works the other way: the borrower repays with dollars that buy less.'],
+      },
+      {
+        id: 'real-return-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'High interest, high inflation',
+        prompt: 'In one country, a savings account pays 21% a year. Prices rise by 10% in the same year. By how much does the purchasing power of the savings grow?',
+        options: ['31%', '21%', '11%', '10%'],
+        correctAnswer: '10%',
+        explanation: '1.21 ÷ 1.10 = 1.10, so the savings buy exactly 10% more. Subtracting gives 11%, which is slightly too high, because the interest is also paid in dollars that buy less.',
+        conceptIds: ['real-rate-of-change'],
+      },
+      {
+        id: 'index-limits', type: 'explain', eyebrow: 'Know the limits', title: 'Your inflation may not be the average',
+        body: 'An official index describes an average household, and nobody is exactly average. If rent rises quickly, renters feel more inflation than people who own their homes. The basket is also hard to keep fair. Products improve, and people switch to cheaper choices when a price jumps. The index is still very useful, but treat it as a careful estimate.',
+        bullets: ['Ask whose basket the index describes.', 'Some prices, such as food and fuel, move much more than the average.', 'When you compare distant years, small errors in the index add up.'],
+      },
+      {
+        id: 'inflation-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Check a number you know',
+        prompt: 'Choose an amount that has changed over the years, such as a wage, a rent, or the price of a ticket. How would you find out whether it really rose? Which index and which two years would you use?',
+        placeholder: 'The amount went from… to… Prices rose by… In the dollars of…, it is…',
+      },
+      {
+        id: 'inflation-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Nominal value counts dollars. Real value tells you what they can buy.',
+          'A price index follows the cost of one basket, and larger expenses count for more.',
+          'Compare amounts from different years only after you convert them into the dollars of one year.',
+          'If prices double, cash loses half of its purchasing power.',
+          'Lower inflation means that prices rise more slowly, not that they fall.',
+          'For a real rate, divide the growth factors. Subtracting the rates is a good shortcut only when they are small.',
+        ],
+      },
+    ],
+  },
+];

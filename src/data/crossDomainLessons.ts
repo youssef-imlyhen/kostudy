@@ -44,6 +44,7 @@ import { attentionLessons } from './attentionLessons';
 import { markovLessons } from './markovLessons';
 import { hashTableLessons } from './hashTableLessons';
 import { fluidDynamicsLessons } from './fluidDynamicsLessons';
+import { inflationLessons } from './inflationLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -92,4 +93,5 @@ export const crossDomainLessons = [
   ...markovLessons,
   ...hashTableLessons,
   ...fluidDynamicsLessons,
+  ...inflationLessons,
 ];

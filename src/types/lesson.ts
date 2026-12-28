@@ -70,7 +70,8 @@ export type LessonVisualId =
   | 'attention-heads'
   | 'markov-chain'
   | 'hash-table'
-  | 'fluid-flow';
+  | 'fluid-flow'
+  | 'inflation-basket';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
