@@ -42,6 +42,7 @@
 - `inflation-real-nominal-purchasing-power-lesson.md` — inflation, real and nominal value lesson, inflation lab, and practice questions
 - `error-correcting-codes-parity-hamming-lesson.md` — parity bits and Hamming distance lesson, error correction lab, and practice questions
 - `ab-testing-power-p-hacking-lesson.md` — A/B testing, power, and p-hacking lesson, A/B test lab, and practice questions
+- `supply-chains-bullwhip-effect-lesson.md` — supply chains and bullwhip effect lesson, supply chain lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

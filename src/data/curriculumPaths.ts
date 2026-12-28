@@ -37,9 +37,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'growth-feedback-limits',
     title: 'Growth, feedback, and limits',
-    description: 'Move from pure exponential structure to money over time, the inflation that changes what money can buy, coupled ecology, epidemics that run out of people to infect, and planetary constraints.',
-    lessonIds: ['exponential-growth-is-repeated-multiplication', 'compound-interest-is-time-multiplying', 'inflation-real-vs-nominal-value-and-purchasing-power', 'predators-and-prey-create-cycles', 'epidemic-dynamics-sir-models-and-herd-immunity', 'climate-starts-with-an-energy-budget'],
-    outcome: 'Recognize multiplicative growth, delayed feedback, purchasing-power changes, immunity thresholds, and limits that stop simple curves continuing forever.',
+    description: 'Move from pure exponential structure to money over time, the inflation that changes what money can buy, coupled ecology, supply chains that turn small changes into large waves, epidemics that run out of people to infect, and planetary constraints.',
+    lessonIds: ['exponential-growth-is-repeated-multiplication', 'compound-interest-is-time-multiplying', 'inflation-real-vs-nominal-value-and-purchasing-power', 'predators-and-prey-create-cycles', 'supply-chains-and-the-bullwhip-effect', 'epidemic-dynamics-sir-models-and-herd-immunity', 'climate-starts-with-an-energy-budget'],
+    outcome: 'Recognize multiplicative growth, delayed feedback, reactions that amplify each other, purchasing-power changes, immunity thresholds, and limits that stop simple curves continuing forever.',
   },
   {
     id: 'rules-motion-evidence',

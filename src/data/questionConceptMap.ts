@@ -271,6 +271,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_abtest_2: ['statistical-power', 'planned-sample-size'],
   stats_abtest_3: ['optional-stopping'],
   stats_abtest_4: ['multiple-comparisons', 'p-value'],
+  econ_bullwhip_1: ['bullwhip-effect'],
+  econ_bullwhip_2: ['stock-target'],
+  econ_bullwhip_3: ['order-batching'],
+  econ_bullwhip_4: ['shortage-gaming', 'shared-demand-data'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

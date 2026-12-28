@@ -2905,5 +2905,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "One",
     "explanation": "The stricter line is 0.05 ÷ 5 = 0.01. Only 0.008 is below it. The value 0.012 is close, but it does not pass. With the usual line of 0.05, four measures would seem to be winners, but five comparisons give luck five chances.",
     "difficulty": "hard"
+  },
+  {
+    "id": "econ_bullwhip_1",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Families buy about the same amount of toilet paper every week. The shops' orders vary a little, the wholesaler's orders vary more, and the paper mill swings between overtime and empty machines. What best explains this?",
+    "options": [
+      "Families secretly change how much they use",
+      "Each stage adjusts its stock and passes the change on, so the swings grow",
+      "The mill has the worst managers in the chain",
+      "The swings are random and equally likely at every stage"
+    ],
+    "correctAnswer": "Each stage adjusts its stock and passes the change on, so the swings grow",
+    "explanation": "This is the bullwhip effect. Every stage orders what it sent out plus a change in its own stock, and the next stage reads the total as demand. No stage has to act foolishly, and customers do not have to change much.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "econ_bullwhip_2",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "A shop sells 50 lamps a week. It always wants stock for 2 weeks of sales, on hand or on the way. This week it sells 60 and expects this to continue. How many lamps does it order this week?",
+    "options": [
+      "60",
+      "70",
+      "80",
+      "120"
+    ],
+    "correctAnswer": "80",
+    "explanation": "It replaces the 60 lamps it sold. Its stock target rises from 2 × 50 = 100 to 2 × 60 = 120, so it also needs 20 more. 60 + 20 = 80. Sales rose by 20%, but the order is 60% higher than the usual 50.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "econ_bullwhip_3",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Six cafés each use 10 bags of coffee a week. Each café orders once every 3 weeks, and all six order in the same week. The supplier asks them to take turns, so that two cafés order each week. How does the supplier's busiest week change?",
+    "options": [
+      "From 180 bags to 60",
+      "From 180 bags to 90",
+      "From 60 bags to 20",
+      "It stays the same, because the cafés use the same amount"
+    ],
+    "correctAnswer": "From 180 bags to 60",
+    "explanation": "Each order covers 3 weeks: 3 × 10 = 30 bags. When all six order together, that is 180 bags, followed by two weeks without orders. With two cafés per week, it is 2 × 30 = 60 bags every week, which is exactly what the cafés use.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "econ_bullwhip_4",
+    "type": "multiple-choice",
+    "category": "Economics",
+    "question": "Computer chips are scarce, and a chip maker fills the same share of every order. Its customers now order twice what they need. The maker wants to divide the chips fairly and learn the real demand. Which plan works best?",
+    "options": [
+      "Build new factories for the doubled orders",
+      "Fill the largest orders first",
+      "Divide the chips by each customer's past sales, and ask for their current sales data",
+      "Fill the same share of every order, but announce it earlier"
+    ],
+    "correctAnswer": "Divide the chips by each customer's past sales, and ask for their current sales data",
+    "explanation": "If a larger order no longer brings more chips, there is no reason to order too much. Sales data shows what is really needed. Filling the largest orders first rewards exaggeration, and an earlier announcement gives customers more time to exaggerate. New factories would be planned for demand that disappears after the shortage.",
+    "difficulty": "hard"
   }
 ];

@@ -73,7 +73,8 @@ export type LessonVisualId =
   | 'fluid-flow'
   | 'inflation-basket'
   | 'error-correction'
-  | 'ab-test';
+  | 'ab-test'
+  | 'supply-chain';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

@@ -47,6 +47,7 @@ import { fluidDynamicsLessons } from './fluidDynamicsLessons';
 import { inflationLessons } from './inflationLessons';
 import { errorCorrectionLessons } from './errorCorrectionLessons';
 import { abTestingLessons } from './abTestingLessons';
+import { supplyChainLessons } from './supplyChainLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -98,4 +99,5 @@ export const crossDomainLessons = [
   ...inflationLessons,
   ...errorCorrectionLessons,
   ...abTestingLessons,
+  ...supplyChainLessons,
 ];

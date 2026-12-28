@@ -70,6 +70,7 @@ const FluidFlowLab = lazy(() => import('./FluidFlowLab'));
 const InflationLab = lazy(() => import('./InflationLab'));
 const ErrorCorrectionLab = lazy(() => import('./ErrorCorrectionLab'));
 const AbTestLab = lazy(() => import('./AbTestLab'));
+const SupplyChainLab = lazy(() => import('./SupplyChainLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -139,6 +140,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'inflation-basket': InflationLab,
   'error-correction': ErrorCorrectionLab,
   'ab-test': AbTestLab,
+  'supply-chain': SupplyChainLab,
 };
 
 interface LabNote {
