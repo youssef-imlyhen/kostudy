@@ -64,6 +64,7 @@ const DividerFilterLab = lazy(() => import('./DividerFilterLab'));
 const VotingRulesLab = lazy(() => import('./VotingRulesLab'));
 const QueueFlowLab = lazy(() => import('./QueueFlowLab'));
 const AttentionLab = lazy(() => import('./AttentionLab'));
+const MarkovChainLab = lazy(() => import('./MarkovChainLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -127,6 +128,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'voting-rules': VotingRulesLab,
   'queue-flow': QueueFlowLab,
   'attention-heads': AttentionLab,
+  'markov-chain': MarkovChainLab,
 };
 
 interface LabNote {

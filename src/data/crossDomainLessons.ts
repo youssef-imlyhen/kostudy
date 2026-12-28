@@ -41,6 +41,7 @@ import { circuitLessons } from './circuitLessons';
 import { votingLessons } from './votingLessons';
 import { queueingLessons } from './queueingLessons';
 import { attentionLessons } from './attentionLessons';
+import { markovLessons } from './markovLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -86,4 +87,5 @@ export const crossDomainLessons = [
   ...votingLessons,
   ...queueingLessons,
   ...attentionLessons,
+  ...markovLessons,
 ];

@@ -67,7 +67,8 @@ export type LessonVisualId =
   | 'divider-filter'
   | 'voting-rules'
   | 'queue-flow'
-  | 'attention-heads';
+  | 'attention-heads'
+  | 'markov-chain';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

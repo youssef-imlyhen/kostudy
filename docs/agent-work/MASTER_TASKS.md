@@ -36,6 +36,7 @@
 - `voting-systems-arrow-impossibility-lesson.md` — voting systems and Arrow’s theorem lesson, voting rules lab, and practice questions
 - `queueing-theory-littles-law-bottlenecks-lesson.md` — Little’s law and bottlenecks lesson, queue lab, and practice questions
 - `attention-transformers-intuition-lesson.md` — attention and transformers lesson, attention lab, and practice questions
+- `markov-chains-steady-state-lesson.md` — Markov chains and steady states lesson, chain lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

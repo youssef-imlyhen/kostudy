@@ -247,6 +247,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_attention_2: ['attention-weights', 'query-key-value'],
   cs_attention_3: ['causal-mask'],
   cs_attention_4: ['position-signal', 'transformer-block'],
+  stats_markov_1: ['transition-probabilities'],
+  stats_markov_2: ['flow-balance', 'steady-state-distribution'],
+  stats_markov_3: ['markov-property'],
+  stats_markov_4: ['chain-convergence', 'steady-state-distribution'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

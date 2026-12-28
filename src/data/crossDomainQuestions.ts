@@ -2545,5 +2545,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "They are the same, because no step in any block uses the order",
     "explanation": "Attention compares queries with keys and does not know where the words stand. The small network works on each word separately, so it cannot see neighbors. If each word has the same numbers after one block, the same is true after the next one, and so on. More blocks do not help. A position signal does.",
     "difficulty": "hard"
+  },
+  {
+    "id": "stats_markov_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A coffee machine works today. After a working day, it works the next day with 90% and is broken with 10%. After a broken day, it works the next day with 50%. What is the chance that it works in two days?",
+    "options": [
+      "81%",
+      "86%",
+      "90%",
+      "95%"
+    ],
+    "correctAnswer": "86%",
+    "explanation": "There are two paths. Works, then works: 90% × 90% = 81%. Broken, then works: 10% × 50% = 5%. Together that is 86%. The answer 81% forgets that the machine can break and be repaired.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_markov_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A city has 200 taxis. Each hour, 10% of the taxis in the center drive to the airport, and 40% of the taxis at the airport drive to the center. What do you expect after many hours?",
+    "options": [
+      "100 in the center and 100 at the airport, because taxis go both ways",
+      "All 200 in the center, because the chance of going there is higher",
+      "40 in the center and 160 at the airport, and taxis stop moving",
+      "160 in the center and 40 at the airport, with about 16 going each way per hour"
+    ],
+    "correctAnswer": "160 in the center and 40 at the airport, with about 16 going each way per hour",
+    "explanation": "Balance the flows: the share in the center is 40 ÷ (10 + 40) = 80%, so 160 taxis. Check: 10% of 160 = 16, and 40% of 40 = 16. The taxis keep moving, but the numbers stay about the same.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_markov_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A café uses a Markov chain with the states “busy today” and “quiet today”. The data show that a third busy day in a row is much less likely than a second one. How can the café repair the model?",
+    "options": [
+      "Use states that describe the last two days, such as “busy, then busy”",
+      "Keep the states and collect more data for the same chances",
+      "Use the steady state as the forecast for every day",
+      "Make both chances 50%, so that the past does not matter"
+    ],
+    "correctAnswer": "Use states that describe the last two days, such as “busy, then busy”",
+    "explanation": "“Busy today” does not say whether yesterday was busy too, and that changes the chances for tomorrow. If the state includes both days, it holds this information. More data would only measure an average over two different situations more precisely.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_markov_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "Four squares form a circle and are numbered 1 to 4 in order. A token starts on square 1. Each turn, it moves to one of its two neighbors, with 50% each. What can you say about its position after a very large number of turns?",
+    "options": [
+      "The chance is 25% for each square, whatever the number of turns",
+      "It is most likely on square 1, because it started there",
+      "It depends on whether the number of turns is even or odd",
+      "Nothing, because each move is random"
+    ],
+    "correctAnswer": "It depends on whether the number of turns is even or odd",
+    "explanation": "Each move goes from an odd square to an even one, or back. After an even number of turns, the token is on 1 or 3, with 50% each. After an odd number, it is on 2 or 4. Shares of 25% each would stay the same, but this start never settles there. A small chance to stay in place would break the rhythm.",
+    "difficulty": "hard"
   }
 ];
