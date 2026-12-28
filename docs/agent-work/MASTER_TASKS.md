@@ -34,6 +34,7 @@
 - `orbital-mechanics-kepler-gravity-wells-lesson.md` — Kepler laws and gravity wells lesson, orbit lab, and practice questions
 - `circuits-ohm-dividers-rc-filters-lesson.md` — Ohm’s law, voltage dividers, and RC filters lesson, circuit lab, and practice questions
 - `voting-systems-arrow-impossibility-lesson.md` — voting systems and Arrow’s theorem lesson, voting rules lab, and practice questions
+- `queueing-theory-littles-law-bottlenecks-lesson.md` — Little’s law and bottlenecks lesson, queue lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

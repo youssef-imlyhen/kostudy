@@ -39,6 +39,7 @@ import { opticsLessons } from './opticsLessons';
 import { orbitalMechanicsLessons } from './orbitalMechanicsLessons';
 import { circuitLessons } from './circuitLessons';
 import { votingLessons } from './votingLessons';
+import { queueingLessons } from './queueingLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -82,4 +83,5 @@ export const crossDomainLessons = [
   ...orbitalMechanicsLessons,
   ...circuitLessons,
   ...votingLessons,
+  ...queueingLessons,
 ];

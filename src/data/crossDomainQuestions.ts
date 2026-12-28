@@ -2425,5 +2425,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "For some ballots, the group’s order of two options depends on where voters place another option",
     "explanation": "The three properties are possible together. A points rule has all of them. The theorem says that they cannot be combined with independence, so independence must fail for some ballots. It does not say how often this happens, and it does not say that every result is unfair.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_queue_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A warehouse receives 200 parcels per day and sends out 200 per day. On average, 600 parcels are in the building. How long does a parcel stay there on average?",
+    "options": [
+      "A third of a day",
+      "1 day, because as many leave as arrive",
+      "3 days",
+      "It cannot be known without tracking single parcels"
+    ],
+    "correctAnswer": "3 days",
+    "explanation": "Little’s law says that the number inside is the rate times the time. So the time is the number divided by the rate: 600 ÷ 200 per day = 3 days. You do not need to follow any single parcel.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_queue_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "One agent answers a help line. Calls arrive at random, and their length is random with an average of 5 minutes. The wait follows the rule: service time × load ÷ (1 − load). At 80% load, callers wait 20 minutes on average. The manager wants a load of 90%. What will the average wait be?",
+    "options": [
+      "45 minutes",
+      "22.5 minutes",
+      "25 minutes",
+      "20 minutes, because the load is still below 100%"
+    ],
+    "correctAnswer": "45 minutes",
+    "explanation": "5 × 0.9 ÷ 0.1 = 45 minutes. The load rises only a little, but the agent’s free time falls by half, from 20% to 10%. Because the calls are random, that free time is needed to clear the line after a busy moment.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_queue_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A hotel laundry can wash 30 loads per hour, dry 20, and fold 25. There are always more loads waiting to be washed. The hotel buys new dryers and can now dry 40 loads per hour. How many loads per hour are finished now?",
+    "options": [
+      "40, the new speed of the dryers",
+      "30, the speed of the washers",
+      "20, because the washers did not change",
+      "25, because folding is now the slowest step"
+    ],
+    "correctAnswer": "25, because folding is now the slowest step",
+    "explanation": "Before, drying was the bottleneck and 20 loads per hour came out. Now the lowest capacity is folding, with 25. The output rises by 5, not by 20, because the bottleneck moved. More dryers would not help any further.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_queue_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A software team finishes 5 tasks per week and has 20 tasks in progress on average. Code review is the slowest step. The team decides to have only 10 tasks in progress. The reviewers still always have something to review. What happens after a few weeks?",
+    "options": [
+      "The team finishes 2.5 tasks per week, and each takes 4 weeks",
+      "The team finishes 5 tasks per week, and each takes 2 weeks",
+      "The team finishes 10 tasks per week, and each takes 1 week",
+      "Nothing changes, because the reviewers are not faster"
+    ],
+    "correctAnswer": "The team finishes 5 tasks per week, and each takes 2 weeks",
+    "explanation": "Review sets the output, and it never runs out of work, so the team still finishes 5 tasks per week. The time for each task is 10 ÷ 5 = 2 weeks instead of 20 ÷ 5 = 4 weeks. The tasks that were removed had only been waiting. With a much lower limit, the reviewers could run out of work and the output would fall.",
+    "difficulty": "hard"
   }
 ];

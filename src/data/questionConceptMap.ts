@@ -239,6 +239,10 @@ export const questionConceptMap: Record<string, string[]> = {
   game_voting_2: ['majority-cycle'],
   game_voting_3: ['irrelevant-alternatives'],
   game_voting_4: ['arrow-conditions', 'irrelevant-alternatives'],
+  cs_queue_1: ['littles-law'],
+  cs_queue_2: ['server-utilization', 'arrival-variability'],
+  cs_queue_3: ['flow-bottleneck'],
+  cs_queue_4: ['work-in-progress', 'littles-law'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
