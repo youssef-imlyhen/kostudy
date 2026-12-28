@@ -75,7 +75,8 @@ export type LessonVisualId =
   | 'error-correction'
   | 'ab-test'
   | 'supply-chain'
-  | 'color-space';
+  | 'color-space'
+  | 'memory-hierarchy';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

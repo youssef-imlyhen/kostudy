@@ -49,6 +49,7 @@ import { errorCorrectionLessons } from './errorCorrectionLessons';
 import { abTestingLessons } from './abTestingLessons';
 import { supplyChainLessons } from './supplyChainLessons';
 import { colorVisionLessons } from './colorVisionLessons';
+import { memoryHierarchyLessons } from './memoryHierarchyLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -102,4 +103,5 @@ export const crossDomainLessons = [
   ...abTestingLessons,
   ...supplyChainLessons,
   ...colorVisionLessons,
+  ...memoryHierarchyLessons,
 ];

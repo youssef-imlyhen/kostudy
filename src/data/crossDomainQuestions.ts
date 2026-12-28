@@ -3025,5 +3025,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "They reflect different mixes of wavelengths, which caused the same cone signals only under the shop lamps",
     "explanation": "The two dyes reflect light differently. With the shop lamps, both happened to give the same three cone signals, so they looked equal. Daylight contains a different mix of wavelengths, and the signals are no longer the same. This is why it helps to compare colors in the light where you will use them.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_cache_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A cache line holds 8 numbers. A program reads a list of 800 numbers from start to end. The list begins at the start of a line, the cache is empty, and nothing is loaded early. How many reads are misses?",
+    "options": [
+      "1",
+      "8",
+      "100",
+      "800"
+    ],
+    "correctAnswer": "100",
+    "explanation": "The list fills 800 ÷ 8 = 100 cache lines. The first number of each line is a miss, and it brings the next seven along. So 100 reads are misses and 700 are hits.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_cache_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "In a program, 96% of the reads are answered by L1 in 1 ns. The other 4% go to main memory and take 100 ns. You can make one improvement. Which one saves more time?",
+    "options": [
+      "Make L1 twice as fast",
+      "Halve the number of reads that go to main memory",
+      "Both save the same, because both halve something",
+      "Neither, because 96% is already close to perfect"
+    ],
+    "correctAnswer": "Halve the number of reads that go to main memory",
+    "explanation": "Today, 100 reads take 96 + 400 = 496 ns. With an L1 that is twice as fast, they take 48 + 400 = 448 ns. With half as many trips to memory, they take 98 + 200 = 298 ns. Most of the time is spent on the few slow reads.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_cache_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A program changes the brightness and then the contrast of a photo that is much larger than the cache. Version A changes the brightness of the whole photo, then starts again for the contrast. Version B does both steps on one small block, then moves to the next block. The result is the same. Why does B cause fewer misses?",
+    "options": [
+      "B does fewer calculations",
+      "B uses each block again while it is still in the cache",
+      "B makes the photo smaller",
+      "B reads the photo in a random order"
+    ],
+    "correctAnswer": "B uses each block again while it is still in the cache",
+    "explanation": "In version A, the start of the photo has been dropped from the cache long before the second step begins, so everything is loaded twice. In version B, the second step finds its block still in the cache. This is temporal locality, and it works because each block is small enough to fit.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_cache_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A game stores 1 million players. The record of each player has a name, a position, a health value, and more, and it fills one cache line of 64 bytes. Many times per second, the game reads only the health value of every player, which takes 8 bytes. Which change reduces the misses most?",
+    "options": [
+      "Sort the players by health",
+      "Read the health value of each player twice, so that the second read is a hit",
+      "Add empty space to each record, so that it fills two cache lines",
+      "Store all health values next to each other in a separate list"
+    ],
+    "correctAnswer": "Store all health values next to each other in a separate list",
+    "explanation": "Now each miss brings one useful value and 56 bytes that are not needed. In a separate list, one line holds 8 health values, so about 125,000 lines are enough instead of 1 million. Sorting the records does not change how many lines are needed. Reading a value twice adds hits, but it does not remove a single miss.",
+    "difficulty": "hard"
   }
 ];

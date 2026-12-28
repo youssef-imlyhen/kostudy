@@ -279,6 +279,10 @@ export const questionConceptMap: Record<string, string[]> = {
   vision_cones_2: ['hsl-coordinates'],
   vision_cones_3: ['lightness-vs-brightness'],
   vision_cones_4: ['metamers', 'cone-signals'],
+  cs_cache_1: ['spatial-locality'],
+  cs_cache_2: ['average-access-time', 'memory-levels'],
+  cs_cache_3: ['temporal-locality', 'working-set'],
+  cs_cache_4: ['spatial-locality'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)
