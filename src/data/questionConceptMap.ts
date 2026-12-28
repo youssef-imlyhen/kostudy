@@ -223,6 +223,10 @@ export const questionConceptMap: Record<string, string[]> = {
   bio_sir_2: ['effective-reproduction-number'],
   bio_sir_3: ['herd-immunity-threshold'],
   bio_sir_4: ['epidemic-overshoot', 'effective-reproduction-number'],
+  physics_optics_1: ['refractive-index'],
+  physics_optics_2: ['snell-law'],
+  physics_optics_3: ['total-internal-reflection'],
+  physics_optics_4: ['lens-focal-length', 'real-virtual-image'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

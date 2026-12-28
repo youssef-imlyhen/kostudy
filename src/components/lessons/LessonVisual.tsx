@@ -58,6 +58,7 @@ const FloatingPointLab = lazy(() => import('./FloatingPointLab'));
 const OptionPayoffLab = lazy(() => import('./OptionPayoffLab'));
 const AuctionRulesLab = lazy(() => import('./AuctionRulesLab'));
 const EpidemicSirLab = lazy(() => import('./EpidemicSirLab'));
+const RefractionLensLab = lazy(() => import('./RefractionLensLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -115,6 +116,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'option-payoff': OptionPayoffLab,
   'auction-rules': AuctionRulesLab,
   'epidemic-sir': EpidemicSirLab,
+  'refraction-lens': RefractionLensLab,
 };
 
 interface LabNote {

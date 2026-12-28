@@ -35,6 +35,7 @@ import { floatingPointLessons } from './floatingPointLessons';
 import { optionPayoffLessons } from './optionPayoffLessons';
 import { auctionLessons } from './auctionLessons';
 import { epidemicLessons } from './epidemicLessons';
+import { opticsLessons } from './opticsLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -74,4 +75,5 @@ export const crossDomainLessons = [
   ...optionPayoffLessons,
   ...auctionLessons,
   ...epidemicLessons,
+  ...opticsLessons,
 ];

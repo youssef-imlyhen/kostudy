@@ -39,3 +39,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `options-payoffs-hedging-lesson.md` — new lesson, `option-payoff` lab, and four practice questions (`verification`)
 - `mechanism-design-auction-theory-lesson.md` — new lesson, `auction-rules` lab, and four practice questions (`verification`)
 - `epidemic-dynamics-sir-herd-immunity-lesson.md` — new lesson, `epidemic-sir` lab, and four practice questions (`verification`)
+- `optics-refraction-snell-lenses-lesson.md` — new lesson, `refraction-lens` lab, and four practice questions (`verification`)

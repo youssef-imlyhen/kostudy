@@ -2185,5 +2185,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "The total will be about 800, because the many current cases still infect others",
     "explanation": "At the threshold, each case infects about one other person, and about 150 people are infectious at that moment. New infections continue while the wave shrinks, and they add about 300 people. Not everyone is infected, because each case meets fewer and fewer susceptible people.",
     "difficulty": "hard"
+  },
+  {
+    "id": "physics_optics_1",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "A ray of light crosses a flat boundary from clear material X into clear material Y. It bends away from the normal. What can you conclude?",
+    "options": [
+      "Light is slower in Y, so Y has the higher refractive index",
+      "Light is faster in Y, so Y has the lower refractive index",
+      "Light has the same speed in both, and only its direction changed",
+      "Nothing, because the direction of the bend depends only on the angle"
+    ],
+    "correctAnswer": "Light is faster in Y, so Y has the lower refractive index",
+    "explanation": "A ray bends away from the normal when it speeds up. A lower refractive index means faster light, so Y has the lower one. The angle affects how far the ray bends, but the two materials decide which way.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "physics_optics_2",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "A ray in air meets a flat glass window at 40° from the normal. The two faces of the window are parallel. At what angle from the normal does the ray leave into the air on the other side?",
+    "options": [
+      "About 25°, the same as its angle inside the glass",
+      "Less than 25°, because it bends toward the normal twice",
+      "40°, because the second bend undoes the first",
+      "More than 40°, because it speeds up as it leaves"
+    ],
+    "correctAnswer": "40°, because the second bend undoes the first",
+    "explanation": "n × sin(angle) stays the same at each boundary: 1 × sin 40° = 1.5 × sin 25.4° = 1 × sin 40°. The ray leaves in its original direction, shifted slightly to one side. This is why a flat window does not distort the view as a lens does.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_optics_3",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "Light travels inside a bare glass rod (n = 1.5) and hits the wall at 50° from the normal. In air (n = 1), the critical angle is about 42°, so the light stays in. The rod is then placed in water (n = 1.33). What happens at the wall now?",
+    "options": [
+      "Some light escapes, because the critical angle rises to about 62°",
+      "All the light stays in, because 50° is still above 42°",
+      "All the light stays in, because water has a higher n than air",
+      "Some light escapes, because the critical angle falls to about 28°"
+    ],
+    "correctAnswer": "Some light escapes, because the critical angle rises to about 62°",
+    "explanation": "The sine of the critical angle is n outside ÷ n inside. In water it is 1.33 ÷ 1.5 = 0.887, which gives about 62°. The ray hits at only 50°, so part of it now passes into the water. The critical angle belongs to a pair of materials, not to the glass alone.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_optics_4",
+    "type": "multiple-choice",
+    "category": "Physics",
+    "question": "In air, a glass lens has a focal length of 10 cm. A bright slide 15 cm in front of it makes a sharp image on a screen. The slide, lens, and screen are then placed in water without changing the distances. The focal length becomes about 39 cm. Where must the screen go to show a sharp image?",
+    "options": [
+      "Closer to the lens, because water slows the light down",
+      "Farther from the lens, because the focal length is longer",
+      "In the same place, because the shape of the lens is the same",
+      "Nowhere, because the slide is now inside the focal length"
+    ],
+    "correctAnswer": "Nowhere, because the slide is now inside the focal length",
+    "explanation": "The focal length grows because glass and water have similar refractive indexes, so the rays bend less. The slide is now 15 cm from a lens with a 39 cm focal length. The rays still spread apart after the lens, so the image is virtual and no screen can show it. Moving the screen farther away would work only if the slide were beyond the focus.",
+    "difficulty": "hard"
   }
 ];

@@ -61,7 +61,8 @@ export type LessonVisualId =
   | 'floating-point'
   | 'option-payoff'
   | 'auction-rules'
-  | 'epidemic-sir';
+  | 'epidemic-sir'
+  | 'refraction-lens';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
