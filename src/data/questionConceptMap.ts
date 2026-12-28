@@ -243,6 +243,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_queue_2: ['server-utilization', 'arrival-variability'],
   cs_queue_3: ['flow-bottleneck'],
   cs_queue_4: ['work-in-progress', 'littles-law'],
+  cs_attention_1: ['query-key-value'],
+  cs_attention_2: ['attention-weights', 'query-key-value'],
+  cs_attention_3: ['causal-mask'],
+  cs_attention_4: ['position-signal', 'transformer-block'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

@@ -2485,5 +2485,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "The team finishes 5 tasks per week, and each takes 2 weeks",
     "explanation": "Review sets the output, and it never runs out of work, so the team still finishes 5 tasks per week. The time for each task is 10 ÷ 5 = 2 weeks instead of 20 ÷ 5 = 4 weeks. The tasks that were removed had only been waiting. With a much lower limit, the reviewers could run out of work and the output would fall.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_attention_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "In an attention step, a word has the query (2, 1). Four words have these keys: “cup” (1, 0), “hot” (1, 2), “the” (0, 0), “table” (0, 3). From which word does it take the most?",
+    "options": [
+      "“cup”",
+      "“the”",
+      "“hot”",
+      "“table”"
+    ],
+    "correctAnswer": "“hot”",
+    "explanation": "Multiply the query and each key number by number, then add. “cup”: 2 × 1 + 1 × 0 = 2. “hot”: 2 × 1 + 1 × 2 = 4. “the”: 0. “table”: 2 × 0 + 1 × 3 = 3. The highest score gets the largest weight, so most of the mix comes from “hot”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_attention_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A word looks at only two words. Both have a score of 3. Their values are 10 and 2, so the mix is 6. Then both scores rise to 7, and the values stay the same. What is the mix now?",
+    "options": [
+      "6",
+      "14, because the scores rose by 4 each",
+      "10, because high scores choose the larger value",
+      "12, because both words now count fully"
+    ],
+    "correctAnswer": "6",
+    "explanation": "The weights depend only on the difference between the scores, and that is still 0. Each word keeps a weight of 50%, so the mix is 0.5 × 10 + 0.5 × 2 = 6. A score decides how much of a value is used. It is not added to the value.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_attention_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A team trains a model to predict the next word at every place in a text. They forget the mask, so every word can look at all the others. The training results are almost perfect, but the model writes nonsense. What is the best explanation?",
+    "options": [
+      "The model had too few words to look at during training",
+      "Without a mask, all attention weights are equal",
+      "Without a mask, the model cannot use a position signal",
+      "In training, the model could look at the next word instead of predicting it"
+    ],
+    "correctAnswer": "In training, the model could look at the next word instead of predicting it",
+    "explanation": "The word to predict was visible, so the model could learn to copy it. When it writes a new text, the next word does not exist yet, and copying no longer works. A mask hides later words in training, so the model has to learn from the earlier ones.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_attention_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A transformer has six blocks, but no mask and no position signal. It reads “Anna pays Ben” and then “Ben pays Anna”. What can you say about the final numbers for “pays”?",
+    "options": [
+      "They differ, because six blocks are enough to work out the order",
+      "They are the same, because no step in any block uses the order",
+      "They differ, because the small network compares each word with its neighbors",
+      "They are the same after the first block, but differ after the sixth"
+    ],
+    "correctAnswer": "They are the same, because no step in any block uses the order",
+    "explanation": "Attention compares queries with keys and does not know where the words stand. The small network works on each word separately, so it cannot see neighbors. If each word has the same numbers after one block, the same is true after the next one, and so on. More blocks do not help. A position signal does.",
+    "difficulty": "hard"
   }
 ];

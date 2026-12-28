@@ -44,3 +44,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `circuits-ohm-dividers-rc-filters-lesson.md` — new lesson, `divider-filter` lab, and four practice questions (`verification`)
 - `voting-systems-arrow-impossibility-lesson.md` — new lesson, `voting-rules` lab, and four practice questions (`verification`)
 - `queueing-theory-littles-law-bottlenecks-lesson.md` — new lesson, `queue-flow` lab, and four practice questions (`verification`)
+- `attention-transformers-intuition-lesson.md` — new lesson, `attention-heads` lab, and four practice questions (`verification`)

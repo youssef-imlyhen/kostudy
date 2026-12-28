@@ -113,9 +113,9 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'local-rules-large-patterns',
     title: 'How local rules become large patterns',
-    description: 'Connect reusable word parts, formal rules, best responses, repeated interaction, auction rules, voting rules, cohort aging, multiplicative growth, the local slope of a curve, networks that learn from error, and the downhill steps that train them.',
-    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'cooperation-depends-on-the-game-being-repeated', 'mechanism-design-and-auction-theory', 'voting-systems-and-arrow-impossibility-theorem', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'calculus-derivatives-as-local-linearization', 'neural-networks-and-backpropagation-intuition', 'gradient-descent-momentum-and-local-minima'],
-    outcome: 'Recognize how composition, update rules, incentives, rule design, combined preferences, memory, age structure, repeated multiplication, local slopes, error correction, and step-by-step descent generate large-scale outcomes.',
+    description: 'Connect reusable word parts, formal rules, best responses, repeated interaction, auction rules, voting rules, cohort aging, multiplicative growth, the local slope of a curve, networks that learn from error, the downhill steps that train them, and words that take meaning from each other.',
+    lessonIds: ['words-are-built-from-reusable-parts', 'truth-tables-expose-rule-structure', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'cooperation-depends-on-the-game-being-repeated', 'mechanism-design-and-auction-theory', 'voting-systems-and-arrow-impossibility-theorem', 'population-momentum-lives-in-age-structure', 'exponential-growth-is-repeated-multiplication', 'calculus-derivatives-as-local-linearization', 'neural-networks-and-backpropagation-intuition', 'gradient-descent-momentum-and-local-minima', 'attention-mechanism-and-transformers-intuition'],
+    outcome: 'Recognize how composition, update rules, incentives, rule design, combined preferences, memory, age structure, repeated multiplication, local slopes, error correction, step-by-step descent, and weighted mixing generate large-scale outcomes.',
   },
   {
     id: 'sound-societies-and-human-wellness',

@@ -40,6 +40,7 @@ import { orbitalMechanicsLessons } from './orbitalMechanicsLessons';
 import { circuitLessons } from './circuitLessons';
 import { votingLessons } from './votingLessons';
 import { queueingLessons } from './queueingLessons';
+import { attentionLessons } from './attentionLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -84,4 +85,5 @@ export const crossDomainLessons = [
   ...circuitLessons,
   ...votingLessons,
   ...queueingLessons,
+  ...attentionLessons,
 ];

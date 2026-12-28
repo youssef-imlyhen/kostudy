@@ -63,6 +63,7 @@ const KeplerOrbitLab = lazy(() => import('./KeplerOrbitLab'));
 const DividerFilterLab = lazy(() => import('./DividerFilterLab'));
 const VotingRulesLab = lazy(() => import('./VotingRulesLab'));
 const QueueFlowLab = lazy(() => import('./QueueFlowLab'));
+const AttentionLab = lazy(() => import('./AttentionLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -125,6 +126,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'divider-filter': DividerFilterLab,
   'voting-rules': VotingRulesLab,
   'queue-flow': QueueFlowLab,
+  'attention-heads': AttentionLab,
 };
 
 interface LabNote {

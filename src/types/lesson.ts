@@ -66,7 +66,8 @@ export type LessonVisualId =
   | 'kepler-orbit'
   | 'divider-filter'
   | 'voting-rules'
-  | 'queue-flow';
+  | 'queue-flow'
+  | 'attention-heads';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
