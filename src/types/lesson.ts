@@ -76,7 +76,8 @@ export type LessonVisualId =
   | 'ab-test'
   | 'supply-chain'
   | 'color-space'
-  | 'memory-hierarchy';
+  | 'memory-hierarchy'
+  | 'portfolio-mix';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

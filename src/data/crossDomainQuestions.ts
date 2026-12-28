@@ -3085,5 +3085,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Store all health values next to each other in a separate list",
     "explanation": "Now each miss brings one useful value and 56 bytes that are not needed. In a separate list, one line holds 8 health values, so about 125,000 lines are enough instead of 1 million. Sorting the records does not change how many lines are needed. Reading a value twice adds hits, but it does not remove a single miss.",
     "difficulty": "hard"
+  },
+  {
+    "id": "finance_portfolio_1",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "A stock returns either +25% or −5% in a year, and both are equally likely. What is the standard deviation of its return?",
+    "options": [
+      "10%",
+      "15%",
+      "30%",
+      "225%"
+    ],
+    "correctAnswer": "15%",
+    "explanation": "The average is (25 − 5) ÷ 2 = 10%. Both results are 15 points away from it. The variance is 15² = 225, and the standard deviation is its square root, 15%. The value 30 is the distance between the two results.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "finance_portfolio_2",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "Two funds each have a standard deviation of 20%, and their correlation is +0.5. You put half of your money in each. What is the standard deviation of the mix?",
+    "options": [
+      "10%",
+      "About 14%",
+      "About 17%",
+      "20%"
+    ],
+    "correctAnswer": "About 17%",
+    "explanation": "Each half swings by 10%. The variance is 10² + 10² + 2 × 0.5 × 10 × 10 = 300, and √300 is about 17%. The risk falls although the correlation is positive. It would be about 14% at correlation 0, and 20% at correlation +1.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_portfolio_3",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "Fund A has an average return of 4% and a standard deviation of 10%. Fund B has an average of 8% and a standard deviation of 16%. Their correlation is 0. You put 75% in A and 25% in B. How does this mix compare with A alone?",
+    "options": [
+      "Higher average, higher risk",
+      "Higher average, lower risk",
+      "Same average, lower risk",
+      "Lower average, lower risk"
+    ],
+    "correctAnswer": "Higher average, lower risk",
+    "explanation": "The average is 0.75 × 4 + 0.25 × 8 = 5%. The swings of the two parts are 0.75 × 10 = 7.5% and 0.25 × 16 = 4%. At correlation 0, the variance is 7.5² + 4² = 72.25, so the risk is 8.5%, less than the 10% of A alone.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "finance_portfolio_4",
+    "type": "multiple-choice",
+    "category": "Finance",
+    "question": "You can buy as many stocks as you like. Each has a standard deviation of 40%, each pair has a correlation of 0.25, and you put the same amount in each. What is the lowest standard deviation that you can get close to?",
+    "options": [
+      "0%, because all swings cancel in the end",
+      "4%, because the risk of 100 stocks is 40% ÷ √100",
+      "10%, because 40% × 0.25 = 10%",
+      "20%, because 40% × √0.25 = 20%"
+    ],
+    "correctAnswer": "20%, because 40% × √0.25 = 20%",
+    "explanation": "The swings of single companies cancel, but the shared part stays. In the variance, a share of 0.25 remains: 0.25 × 40² = 400, and √400 = 20%. Dividing by √100 would be right only if the stocks had a correlation of 0. Multiplying 40% by 0.25 forgets that the correlation applies to the variance, not to the standard deviation.",
+    "difficulty": "hard"
   }
 ];

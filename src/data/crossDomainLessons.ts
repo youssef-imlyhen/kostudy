@@ -50,6 +50,7 @@ import { abTestingLessons } from './abTestingLessons';
 import { supplyChainLessons } from './supplyChainLessons';
 import { colorVisionLessons } from './colorVisionLessons';
 import { memoryHierarchyLessons } from './memoryHierarchyLessons';
+import { portfolioLessons } from './portfolioLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -104,4 +105,5 @@ export const crossDomainLessons = [
   ...supplyChainLessons,
   ...colorVisionLessons,
   ...memoryHierarchyLessons,
+  ...portfolioLessons,
 ];

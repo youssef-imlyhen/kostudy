@@ -51,7 +51,7 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'scale-time-thresholds',
     title: 'Scale, time, and decision thresholds',
-    description: 'Advance from repeated multiplication to logarithmic scale, time-sensitive compounding, present value, options that limit a loss, Bayesian updating, and consequence-aware decisions.',
+    description: 'Advance from repeated multiplication to logarithmic scale, time-sensitive compounding, present value, options that limit a loss, mixes of investments whose swings cancel, Bayesian updating, and consequence-aware decisions.',
     lessonIds: [
       'exponential-growth-is-repeated-multiplication',
       'logarithms-run-growth-backward',
@@ -59,11 +59,12 @@ export const curriculumPaths: CurriculumPath[] = [
       'time-changes-who-did-the-work',
       'compound-interest-discounting-and-present-value',
       'options-payoffs-and-hedging-intuition',
+      'portfolio-diversification-variance-and-correlation',
       'evidence-changes-belief',
       'probability-and-bayesian-intuition',
       'probability-is-not-a-decision',
     ],
-    outcome: 'Reason backward through multiplicative scale, distinguish a projection path from its endpoint, compare money across dates, find the worst result of a hedged position, and separate probability estimates from action thresholds.',
+    outcome: 'Reason backward through multiplicative scale, distinguish a projection path from its endpoint, compare money across dates, find the worst result of a hedged position, explain which risks a mix removes, and separate probability estimates from action thresholds.',
   },
   {
     id: 'boundaries-counterexamples-stability',

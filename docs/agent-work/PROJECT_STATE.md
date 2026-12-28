@@ -54,3 +54,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `supply-chains-bullwhip-effect-lesson.md` — new lesson, `supply-chain` lab, and four practice questions (`verification`)
 - `color-spaces-rgb-hsl-cone-vision-lesson.md` — new lesson, `color-space` lab, and four practice questions (`verification`)
 - `memory-hierarchy-cpu-caches-locality-lesson.md` — new lesson, `memory-hierarchy` lab, and four practice questions (`verification`)
+- `portfolio-diversification-variance-correlation-lesson.md` — new lesson, `portfolio-mix` lab, and four practice questions (`verification`)

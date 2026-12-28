@@ -45,6 +45,7 @@
 - `supply-chains-bullwhip-effect-lesson.md` — supply chains and bullwhip effect lesson, supply chain lab, and practice questions
 - `color-spaces-rgb-hsl-cone-vision-lesson.md` — color spaces and cone vision lesson, color space lab, and practice questions
 - `memory-hierarchy-cpu-caches-locality-lesson.md` — CPU cache and locality lesson, memory hierarchy lab, and practice questions
+- `portfolio-diversification-variance-correlation-lesson.md` — diversification, variance, and correlation lesson, portfolio lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.

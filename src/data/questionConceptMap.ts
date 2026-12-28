@@ -283,6 +283,10 @@ export const questionConceptMap: Record<string, string[]> = {
   cs_cache_2: ['average-access-time', 'memory-levels'],
   cs_cache_3: ['temporal-locality', 'working-set'],
   cs_cache_4: ['spatial-locality'],
+  finance_portfolio_1: ['return-variance'],
+  finance_portfolio_2: ['portfolio-variance', 'return-correlation'],
+  finance_portfolio_3: ['mix-trade-off', 'portfolio-variance'],
+  finance_portfolio_4: ['shared-risk'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

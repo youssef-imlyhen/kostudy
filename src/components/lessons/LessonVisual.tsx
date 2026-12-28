@@ -73,6 +73,7 @@ const AbTestLab = lazy(() => import('./AbTestLab'));
 const SupplyChainLab = lazy(() => import('./SupplyChainLab'));
 const ColorSpaceLab = lazy(() => import('./ColorSpaceLab'));
 const MemoryHierarchyLab = lazy(() => import('./MemoryHierarchyLab'));
+const PortfolioMixLab = lazy(() => import('./PortfolioMixLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -145,6 +146,7 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'supply-chain': SupplyChainLab,
   'color-space': ColorSpaceLab,
   'memory-hierarchy': MemoryHierarchyLab,
+  'portfolio-mix': PortfolioMixLab,
 };
 
 interface LabNote {
