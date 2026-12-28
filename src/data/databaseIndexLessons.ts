@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const databaseIndexLessons: Lesson[] = [
+  {
+    id: 'database-indexing-and-b-tree-search',
+    title: 'Database Indexing & B-Tree Search Intuition',
+    subtitle: 'Find one row in a billion by reading a handful of pages',
+    description: 'Walk down a small index one page at a time, search for ranges, split a full page, and find out when an index costs more than it saves.',
+    coreQuestion: 'How can a database find one row without reading the whole table?',
+    firstPrinciple: 'A database reads whole pages, not single rows. A B-tree index is a sorted guide in which each page read rules out most of what remains.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🗂️',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['halving-search', 'worst-case-steps'],
+    recommendedLessonIds: ['algorithms-and-big-o-visualized', 'sorting-makes-procedure-visible', 'graph-search-bfs-dfs-and-shortest-paths'],
+    learningObjectives: [
+      'Compare an index search with a full scan by counting page reads.',
+      'Follow a key from the root of a B-tree to the correct leaf.',
+      'Explain why many links per page keep a B-tree shallow.',
+      'Decide when an index is worth its cost for range searches and writes.',
+    ],
+    concepts: [
+      { id: 'page-read-cost', label: 'Page-read cost', description: 'Measuring a search by how many fixed-size pages it reads, because a database loads a whole page even to see one row.' },
+      { id: 'sorted-index', label: 'Sorted index', description: 'A separate structure that keeps one or more columns in order, with a pointer from each entry to its row.' },
+      { id: 'btree-fan-out', label: 'B-tree fan-out', description: 'The number of links on each index page. High fan-out lets a few levels cover a very large table.' },
+      { id: 'index-range-scan', label: 'Index range scan', description: 'Finding the first match in an index, then reading neighboring leaves in order until the range ends.' },
+      { id: 'index-write-cost', label: 'Index write cost', description: 'The extra work of updating an index when rows change, including splitting pages that are full.' },
+    ],
+    tutorBrief: 'Use page reads as the unit throughout. Ask which range holds the key before each step. The lab shows a B+ tree, which is what most databases mean by a B-tree index: rows are listed only in the leaves, and the leaves are linked. A key equal to a signpost goes to the right. Common misconceptions: an index speeds up every query; the index stores the table in sorted order; a B-tree is a binary tree; and indexes are free. The lab uses a separate table in arrival order. In some databases, such as MySQL with InnoDB, the table itself is stored in primary-key order. If an index holds every column a query needs, the table reads can often be skipped. Real databases cache busy pages, so page reads are not always disk reads.',
+    blocks: [
+      {
+        id: 'read-by-page', type: 'explain', eyebrow: 'First principle', title: 'Count pages, not rows',
+        body: 'You look up order 44 in a shop’s database. The rows sit in the order they arrived, so 44 could be anywhere. The database cannot fetch just one row. It loads a page, a fixed-size block that holds many rows. With no guide, it may have to load every page in the table. That is a full scan.',
+        bullets: ['A page is the smallest piece the database reads.', 'Loading a page usually takes far longer than searching inside it.', 'So a good search is one that loads few pages.'],
+      },
+      {
+        id: 'sorted-guide', type: 'explain', eyebrow: 'Build a guide', title: 'Keep a sorted guide on the side',
+        body: 'An index works like the one at the back of a book. It lists the order numbers in sorted order, each with a pointer to its row. The list can fill many pages too, so the database adds a smaller guide above it, and another above that. The result is a B-tree. You start at the top page, the root, and end at a bottom page, a leaf.',
+        bullets: ['Numbers on an upper page are signposts between ranges.', 'Each page you read tells you which page to open next.', 'Leaves are linked to their neighbors in sorted order.'],
+      },
+      {
+        id: 'index-lab', type: 'interactive', eyebrow: 'Predict → step → compare', title: 'Walk down the tree',
+        body: 'Pick a task, then choose the range that holds your number. Watch the page count as you go. Try all three kinds of task, then use the slider to see what happens in a much larger table.',
+        visual: 'index-tree',
+        challenge: 'Before you search for 27 to 73, predict which needs fewer page reads: the index or a full scan. Then add order 70 and explain why one new row changed so many pages.',
+      },
+      {
+        id: 'signpost-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Which way down?',
+        prompt: 'An upper index page shows the signposts 300 and 700. As in the lab, a number equal to a signpost belongs to the range that starts there. You want order 700. Which page do you open next?',
+        options: ['The page for numbers below 300', 'The page for 300 to 699', 'The page for 700 and up', 'All three, to be safe'],
+        correctAnswer: 'The page for 700 and up',
+        explanation: '700 starts the last range, so the search goes right. The signposts have already ruled out the other two pages, and skipping them is where the saving comes from.',
+        conceptIds: ['sorted-index', 'page-read-cost'],
+      },
+      {
+        id: 'wide-or-tall', type: 'compare', eyebrow: 'Look at the shape', title: 'Two links or two hundred?',
+        prompt: 'Both trees below index one million rows. Suppose each step down costs one page read.',
+        left: { label: 'Two links per page', body: 'Each read halves what is left, like binary search. That takes about 20 levels, so about 20 page reads. Most of each page would sit empty.' },
+        right: { label: 'Two hundred links per page', body: 'Each read leaves about one part in 200. Three levels can cover 200 × 200 × 200 = 8 million rows, so 3 index reads are enough. The tree is wide and shallow.' },
+      },
+      {
+        id: 'fan-out-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'How much taller?',
+        prompt: 'Each index page holds 100 links, and a full 3-level tree covers 1 million rows. The table grows to 100 million rows. How many levels does the index need now?',
+        options: ['4', '6', '100', '300'],
+        correctAnswer: '4',
+        explanation: 'Each new level multiplies the reach by 100, and 1 million × 100 = 100 million. The table became 100 times larger, but a search needs only one more index read.',
+        conceptIds: ['btree-fan-out'],
+      },
+      {
+        id: 'index-costs', type: 'explain', eyebrow: 'Count the cost', title: 'An index is not free',
+        body: 'In the lab, finding orders 27 to 73 took 14 page reads with the index and 7 with a full scan. The index located the matches easily, but their rows were scattered over every table page. Adding rows costs more too, because the index must stay sorted. When a leaf is full, it splits in two, and the split can spread upward.',
+        bullets: ['An index helps most when a search matches a small share of the rows.', 'Every index on a table must be updated when a row is added.', 'Splits keep all leaves at the same depth, so no search gets a long path.'],
+      },
+      {
+        id: 'ignored-index-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Why was the index ignored?',
+        prompt: 'A table has an index on order status, and 90% of orders are “shipped”. You ask for every column of all shipped orders. The database skips the index and scans the table. Why might that be the better choice?',
+        options: ['An index can only store numbers', 'Most table pages must be read anyway, so the index adds reads', 'An index can only find one row at a time', 'The index has too few levels to hold that many orders'],
+        correctAnswer: 'Most table pages must be read anyway, so the index adds reads',
+        explanation: 'With 90% of rows matching, almost every table page holds a match. Reading the index first would add work without skipping much. The same index could be very useful for a rare status, such as “lost”.',
+        conceptIds: ['page-read-cost', 'index-range-scan'],
+      },
+      {
+        id: 'index-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Choose an index',
+        prompt: 'Think of an app you use, such as a music player, a shop, or a messaging app. What does it search for most often? Which column would you index, and what would that index slow down?',
+        placeholder: 'The app often searches by… I would index… It would slow down…',
+      },
+      {
+        id: 'index-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'A database reads whole pages, so judge a search by how many pages it loads.',
+          'A B-tree index keeps keys sorted, and each page points the way to the next.',
+          'Many links per page make the tree shallow. A few levels can cover millions of rows.',
+          'For a range, find the first match, then read along the linked leaves.',
+          'An index adds work to every insert, and it can lose to a full scan when many rows match.',
+        ],
+      },
+    ],
+  },
+];

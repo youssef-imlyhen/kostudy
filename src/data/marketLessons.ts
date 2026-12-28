@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const marketLessons: Lesson[] = [
+  {
+    id: 'supply-demand-and-market-equilibria',
+    title: 'Supply, Demand & Market Equilibria',
+    subtitle: 'Individual limits, price pressure, and gains from trade',
+    description: 'Build supply and demand from individual buyers and sellers, watch shortages and surpluses move the price, and see what a price cap changes.',
+    coreQuestion: 'How can a market settle on a price that nobody chose?',
+    firstPrinciple: 'Each buyer has a highest price and each seller has a lowest one. The price stops moving when every willing buyer can find a willing seller.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🍓',
+    field: 'Economics',
+    relatedCategory: 'Economics',
+    prerequisiteConceptIds: ['demand-curve', 'supply-curve', 'market-clearing'],
+    recommendedLessonIds: ['price-is-a-coordination-signal', 'game-theory-and-nash-equilibrium-in-daily-decisions', 'how-societies-lock-in-rules'],
+    learningObjectives: [
+      'Build demand and supply by counting who says yes at each price.',
+      'Use a shortage or surplus to predict which way the price will move.',
+      'Tell a shift of a curve from a movement along it, and predict the new equilibrium.',
+      'Work out who gains and which trades disappear when a price cap takes effect.',
+    ],
+    concepts: [
+      { id: 'reservation-price', label: 'Personal price limit', description: 'The most a buyer will pay or the least a seller will accept. Economists call it a reservation price.' },
+      { id: 'price-adjustment', label: 'Price pressure', description: 'A shortage pushes the price up and a surplus pushes it down, until the two sides match.' },
+      { id: 'shift-versus-movement', label: 'Shift versus movement', description: 'A change in the good’s own price moves people along a curve. A change in anything else that affects their plans shifts the curve.' },
+      { id: 'gains-from-trade', label: 'Gains from trade', description: 'The buyer’s limit minus the seller’s limit, added up over every trade that happens.' },
+      { id: 'price-ceiling', label: 'Price cap', description: 'A highest legal price. It changes the outcome only when it is below the equilibrium price.' },
+    ],
+    tutorBrief: 'Start with people, not lines: ask who says yes at a given price, then let the learner see that the counts form the curves. The most common error is to say that demand fell when a higher price made people buy less; ask whether any buyer’s limit changed. When both curves shift, one of price and quantity is certain and the other depends on the sizes. In the lab each person trades at most one box, and someone whose limit equals the price still trades. When there is a shortage, the lab gives boxes to the buyers with the highest limits, so its total gain is the best case. A limit reflects income as well as desire, so do not say that the highest bidder needs the good most. An equilibrium is not automatically fair, and a cap has both winners and losers. Present those trade-offs without recommending a policy.',
+    blocks: [
+      {
+        id: 'people-to-curves', type: 'explain', eyebrow: 'First principle', title: 'A curve is a count of people',
+        body: 'Eight people each want one box of strawberries. The keenest will pay up to $20, the next up to $18, and so on down to $6. Eight growers each have one box to sell. The first will accept $4 or more, the next $6 or more, and so on up to $18. Now pick a price and count. At $8, seven buyers say yes but only three growers do. At $12, five buyers and five growers say yes.',
+        bullets: ['Demand counts the buyers whose limit is at or above the price.', 'Supply counts the sellers whose limit is at or below the price.', 'At the equilibrium price, the two counts match.'],
+      },
+      {
+        id: 'limits-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Count the deals',
+        prompt: 'Four buyers will pay up to $10, $8, $6, and $3 for a plant. Three sellers will accept at least $2, $5, and $9. Everyone trades one plant at most. If the price is $6, how many plants can be sold?',
+        options: ['3, because three buyers say yes', '2, because only two sellers say yes', '5, because you add both sides', '1, because only one buyer is at exactly $6'],
+        correctAnswer: '2, because only two sellers say yes',
+        explanation: 'Three buyers accept $6, but only the sellers with limits of $2 and $5 do. Each sale needs both people, so the smaller count decides. One willing buyer is left out.',
+        conceptIds: ['reservation-price'],
+      },
+      {
+        id: 'market-lab', type: 'interactive', eyebrow: 'Predict → test → explain', title: 'Run the strawberry market',
+        body: 'Each column pairs one buyer with one grower. Set a price and see who trades and who is left out. Then let the price move until nobody has a reason to change it.',
+        visual: 'market-traders',
+        challenge: 'Let the price settle on a normal day. Choose “Festival in town” and predict the new price and the number of boxes sold before you let it settle. Go back to a normal day and do the same with “Fuel costs jump”. What is the same, and what is different? Finally, return to a normal day and set a price cap of $8.',
+      },
+      {
+        id: 'pressure-explained', type: 'explain', eyebrow: 'Why it works', title: 'The people left out move the price',
+        body: 'On a normal day the price settles at $12. The festival raises every buyer’s limit by $4. At $12, seven buyers now want a box and there are still only five for sale. The two left out would rather pay more than go home with nothing, so the price climbs. At $14, one buyer has dropped out and one more grower has joined, so six boxes sell. Nobody planned that price.',
+        bullets: ['Shortage: buyers left out offer more, so the price rises.', 'Surplus: sellers left out accept less, so the price falls.', 'Equilibrium: nobody willing is left out, so the pressure stops.'],
+      },
+      {
+        id: 'shift-compare', type: 'compare', eyebrow: 'Separate two changes', title: 'Did the curve shift, or did people move along it?',
+        prompt: 'Ask whether people’s limits changed or only the price did.',
+        left: { label: 'Shift', body: 'Fuel costs rise, so every grower needs $4 more. Fewer growers say yes at any given price. The supply curve itself has shifted, and the price settles at $14 with four boxes sold.' },
+        right: { label: 'Movement', body: 'As the price climbs from $12 to $14, one buyer drops out. No buyer’s limit has changed. Demand is the same curve as before, and buyers have moved to a different point on it.' },
+      },
+      {
+        id: 'double-shift-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Two changes at once',
+        prompt: 'Coffee becomes more popular in the same month that a poor harvest makes it more expensive to produce. You do not know which change is bigger. What can you say about the new equilibrium?',
+        options: ['Both the price and the quantity rise', 'The price stays the same because the changes cancel out', 'The quantity falls, but the price could go either way', 'The price rises, but the quantity could go either way'],
+        correctAnswer: 'The price rises, but the quantity could go either way',
+        explanation: 'Both changes push the price up. More demand raises the quantity and higher costs lower it, so the quantity depends on which change is bigger.',
+        conceptIds: ['shift-versus-movement', 'price-adjustment'],
+      },
+      {
+        id: 'cap-explained', type: 'explain', eyebrow: 'Test the limits', title: 'A cap stops the price, not the shortage',
+        body: 'On a normal day, cap the price at $8. Seven buyers want a box, but only three growers will sell. Buyers who get one pay $4 less than before. Growers earn less, and two sales disappear. One of them was worth $14 to the buyer and $10 to the grower, so $4 of gain is lost. The other was worth $12 to both, so nothing is lost there. The total gain falls from $40 to $36, and it falls further if the boxes do not go to the buyers with the highest limits.',
+        bullets: ['A cap above the equilibrium price changes nothing.', 'A cap below it leaves some willing buyers without a box.', 'Total gain does not show who gains. A smaller total can still leave some people better off.'],
+      },
+      {
+        id: 'cap-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Does this cap matter?',
+        prompt: 'Concert tickets settle at $60. A new rule says that no ticket may cost more than $75. Nothing else changes. What happens?',
+        options: ['Nothing, because $60 is already allowed', 'The price rises to $75', 'A shortage appears', 'Sellers offer fewer tickets'],
+        correctAnswer: 'Nothing, because $60 is already allowed',
+        explanation: 'The cap only blocks prices above $75, and the market settles below that. It would start to matter if demand or costs pushed the equilibrium price past $75.',
+        conceptIds: ['price-ceiling'],
+      },
+      {
+        id: 'market-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Explain a price you have seen change',
+        prompt: 'Think of something that became more expensive or cheaper. Did buyers’ limits change, did sellers’ costs change, or both? What would you expect to see in the quantity sold if you are right?',
+        placeholder: 'The price of… changed because… If I am right, the quantity sold should…',
+      },
+      {
+        id: 'market-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Demand and supply count how many people say yes at each price.',
+          'A shortage pushes the price up. A surplus pushes it down.',
+          'If only the good’s own price changed, people moved along the curve. If their limits changed, the curve shifted.',
+          'When both curves shift, you can be sure about the price or the quantity, but not both unless you know the sizes.',
+          'A cap below the equilibrium price means fewer sales and some willing buyers left out. It helps some people and costs others.',
+        ],
+      },
+    ],
+  },
+];

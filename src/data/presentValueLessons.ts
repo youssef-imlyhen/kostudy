@@ -1,0 +1,111 @@
+import { Lesson } from '../types/lesson';
+
+export const presentValueLessons: Lesson[] = [
+  {
+    id: 'compound-interest-discounting-and-present-value',
+    title: 'Compound Interest, Discounting & Present Value',
+    subtitle: 'Moving money through time, forward and back',
+    description: 'Grow money forward, run the same calculation backward, and use it to compare offers that pay different amounts on different dates.',
+    coreQuestion: 'How can you compare money you get today with money you get years from now?',
+    firstPrinciple: 'Money that can earn a return grows by the same factor each year. Multiply by that factor to move an amount one year later, and divide by it to move one year earlier. Compare amounts only after you move them to the same date.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🕰️',
+    field: 'Finance',
+    relatedCategory: 'Finance',
+    prerequisiteConceptIds: ['multiplicative-growth', 'compound-return'],
+    recommendedLessonIds: ['compound-interest-is-time-multiplying', 'logarithms-run-growth-backward', 'cognitive-biases-and-decision-traps'],
+    learningObjectives: [
+      'Calculate what an amount grows to after several years of compound interest.',
+      'Discount a future payment to find its value today.',
+      'Explain why a higher rate lowers present value, most of all for distant payments.',
+      'Use net present value to judge an offer with several payments.',
+    ],
+    concepts: [
+      { id: 'compound-factor', label: 'Compound factor', description: 'The number that money is multiplied by over several years: (1 + rate) raised to the number of years.' },
+      { id: 'discounting', label: 'Discounting', description: 'Moving a future amount to an earlier date by dividing by the compound factor.' },
+      { id: 'present-value', label: 'Present value', description: 'The amount today that would grow into a given future payment at a given rate.' },
+      { id: 'discount-rate', label: 'Discount rate', description: 'The yearly rate used for discounting. It is usually the return you could earn elsewhere at similar risk.' },
+      { id: 'net-present-value', label: 'Net present value', description: 'The present value of everything you receive minus the present value of everything you pay.' },
+    ],
+    tutorBrief: 'Teach how to compare dates, not what to invest in, and do not give personal financial advice. Keep returning to one question: “How much would I need today to end up with that payment?” The most common error is to discount by subtracting the percentage. Taking 10% off $1,210 twice gives $980.10, but the correct value is 1,210 ÷ 1.1² = $1,000. A second error is to read a net present value of zero as “no profit”. It means the offer earns exactly the discount rate. A third is to think discounting is only about inflation; money today could earn a return even if prices never changed. If the rate includes expected inflation, payments should be in ordinary future dollars; if payments are in today’s prices, use a rate with inflation removed. In the lab, all three offers cost $4,000. Steady pays $1,000 a year for five years, Early pays $2,000, $1,500, $1,000, and $500, and Late pays $6,000 in year 5. They break even near 7.9%, 12.2%, and 8.4%. Late is best at low rates, Early takes over at about 6.2%, and Late becomes the worst of the three from about 9.1%. If the learner goes deeper: the break-even rate is called the internal rate of return, and ranking offers by it can disagree with ranking them by net present value.',
+    blocks: [
+      {
+        id: 'two-dates', type: 'explain', eyebrow: 'First principle', title: 'Which offer is bigger?',
+        body: 'Someone owes you money and gives you a choice: $1,000 today, or $1,400 in five years. The second number is larger, but you must wait for it. If you took the $1,000 now, you could put it to work and have more than $1,000 in five years. To compare the offers fairly, you must place both amounts on the same date.',
+        bullets: ['$1,400 is more dollars, but later dollars.', 'Money you have now can start to earn now.', 'The answer will depend on how much it could earn.'],
+      },
+      {
+        id: 'grow-forward', type: 'explain', eyebrow: 'Build the rule', title: 'Forward in time: multiply',
+        body: 'Suppose a savings account pays 5% a year. After one year, $1,000 becomes $1,000 × 1.05 = $1,050. In the second year you earn 5% on the whole $1,050, so you get $1,102.50. Each year multiplies the balance by 1.05 again. After five years you have $1,000 × 1.05⁵, or about $1,276.',
+        bullets: ['Future amount = amount today × (1 + rate) to the power of years.', 'Interest also earns interest. That is why it is called compound interest.', 'At 5%, the $1,000 grows to less than $1,400, so waiting looks better.'],
+      },
+      {
+        id: 'forward-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Three years at 10%',
+        prompt: 'You put $2,000 into an account that pays 10% compound interest a year. How much is there after three years?',
+        options: ['$2,200', '$2,600', '$2,662', '$6,600'],
+        correctAnswer: '$2,662',
+        explanation: '$2,000 × 1.1 × 1.1 × 1.1 = $2,662. Adding $200 three times gives $2,600, but that leaves out the $62 earned on earlier interest.',
+        conceptIds: ['compound-factor'],
+      },
+      {
+        id: 'run-backward', type: 'explain', eyebrow: 'Reverse the rule', title: 'Backward in time: divide',
+        body: 'Now turn the question around. How much would you need today, at 5%, to have $1,400 in five years? Growing multiplies by 1.05 five times, so going back divides by 1.05 five times. $1,400 ÷ 1.05⁵ is about $1,097. This is the present value of the later payment. At 5%, waiting for $1,400 is like receiving $1,097 today, which beats $1,000.',
+        bullets: ['Present value = future amount ÷ (1 + rate) to the power of years.', 'Dividing in this way is called discounting.', 'Taking 5% off is not the same. $1,050 minus 5% is $997.50, not $1,000.'],
+      },
+      {
+        id: 'backward-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'A payment two years away',
+        prompt: 'You will receive $1,210 in two years. You could earn 10% a year elsewhere. What is the payment worth today?',
+        options: ['$968.00', '$980.10', '$1,000.00', '$1,210.00'],
+        correctAnswer: '$1,000.00',
+        explanation: '$1,210 ÷ 1.1 ÷ 1.1 = $1,000. You can check it by going forward: $1,000 becomes $1,100 and then $1,210. Taking 10% off twice gives $980.10, which would grow to only $1,185.92.',
+        conceptIds: ['discounting', 'present-value'],
+      },
+      {
+        id: 'present-value-lab', type: 'interactive', eyebrow: 'Predict → test → compare', title: 'Move money, then price an offer',
+        body: 'In “Move one payment”, look at the same $1,000 from different years. In “Compare three offers”, each offer costs $4,000 today and pays you back over five years. The lab discounts every payment and adds the results.',
+        visual: 'present-value',
+        challenge: 'Predict what $1,000 paid in year 10 is worth today at 7%, then step back one year at a time. Next, open “Compare three offers”. Late pays the most in total. Find a rate at which it is no longer the best offer, and then a rate at which it is the worst.',
+      },
+      {
+        id: 'choosing-the-rate', type: 'explain', eyebrow: 'Read the result', title: 'The rate decides how much waiting costs',
+        body: 'The rate used for discounting stands for what you give up by waiting. If you could earn 8% elsewhere at similar risk, use 8%. A higher rate makes every future payment worth less today, and distant payments lose the most, because they are divided more times. Go back to the first offer. At 5%, the $1,400 is worth about $1,097 today, so you should wait. At 8%, it is worth about $953, so you should take the $1,000.',
+        bullets: ['The two offers are equal at about 7% a year.', '$1,000 due in 30 years is worth about $412 today at 3%, but only about $131 at 7%.', 'A riskier payment is usually discounted at a higher rate.'],
+      },
+      {
+        id: 'inflation-or-waiting', type: 'compare', eyebrow: 'Do not merge these', title: 'Is this just inflation?',
+        prompt: 'Both effects make later money worth less, but they are different.',
+        left: { label: 'Inflation', body: 'Prices rise, so the same number of dollars buys fewer things. This changes what a dollar can buy.' },
+        right: { label: 'The cost of waiting', body: 'Money you have now can earn a return. This would be true even if prices never changed. The rates you see at a bank usually cover both effects, so do not subtract inflation a second time.' },
+      },
+      {
+        id: 'net-value-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Should you buy the machine?',
+        prompt: 'A machine costs $4,000 today and brings in $1,000 at the end of each year for five years. Discounted at 10%, those payments are worth about $3,791 today. What does this tell you?',
+        options: ['Buy it, because $5,000 is more than $4,000', 'It earns less than 10% a year, so earning 10% elsewhere is better', 'It loses $209 in cash over the five years', 'It earns exactly 10% a year'],
+        correctAnswer: 'It earns less than 10% a year, so earning 10% elsewhere is better',
+        explanation: 'The net present value is $3,791 − $4,000 = −$209. You still get $1,000 more cash than you paid, but putting the $4,000 to work at 10% would leave you better off.',
+        conceptIds: ['net-present-value', 'discount-rate'],
+      },
+      {
+        id: 'present-value-limits', type: 'explain', eyebrow: 'Test the limits', title: 'What the formula cannot tell you',
+        body: 'The arithmetic is exact, but the inputs are guesses. Someone must estimate each payment and choose a rate, and a small change can turn a good offer into a bad one. It helps to test several rates and find the one where your decision changes.',
+        bullets: ['A promised payment may never arrive. Ask who is paying.', 'If you need the money now, a high present value later may not help you.', 'Over a century, the rate matters so much that people argue about it. Climate policy is a well-known example.'],
+      },
+      {
+        id: 'present-value-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a choice between now and later',
+        prompt: 'Think of a real choice between paying or receiving money now and doing so later, such as a yearly plan or a purchase in installments. Which amounts and dates would you compare, and what rate would be fair?',
+        placeholder: 'I could pay… now, or… later. My money could otherwise earn…, so…',
+      },
+      {
+        id: 'present-value-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Move all amounts to the same date before you compare them.',
+          'Multiply by (1 + rate) for each year forward, and divide by it for each year back.',
+          'Present value is the amount today that would grow into the future payment.',
+          'A higher rate lowers present value, and distant payments lose the most.',
+          'A net present value of zero means the offer earns exactly your discount rate, not that it earns nothing.',
+        ],
+      },
+    ],
+  },
+];

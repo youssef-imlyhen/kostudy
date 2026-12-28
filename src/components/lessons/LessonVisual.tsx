@@ -30,6 +30,50 @@ const NetworkDiffusionLab = lazy(() => import('./NetworkDiffusionLab'));
 const StickSlipLab = lazy(() => import('./StickSlipLab'));
 const GeometryTransformLab = lazy(() => import('./GeometryTransformLab'));
 const CircuitLab = lazy(() => import('./CircuitLab'));
+const BayesSequenceLab = lazy(() => import('./BayesSequenceLab'));
+const BigOGrowthLab = lazy(() => import('./BigOGrowthLab'));
+const BackpropNetworkLab = lazy(() => import('./BackpropNetworkLab'));
+const PayoffMatrixLab = lazy(() => import('./PayoffMatrixLab'));
+const QuestionPlanLab = lazy(() => import('./QuestionPlanLab'));
+const EigenvectorLab = lazy(() => import('./EigenvectorLab'));
+const MarketTradersLab = lazy(() => import('./MarketTradersLab'));
+const DecisionTrapsLab = lazy(() => import('./DecisionTrapsLab'));
+const PublicKeyLab = lazy(() => import('./PublicKeyLab'));
+const ConsensusLab = lazy(() => import('./ConsensusLab'));
+const PresentValueLab = lazy(() => import('./PresentValueLab'));
+const LocalLinearizationLab = lazy(() => import('./LocalLinearizationLab'));
+const GraphSearchLab = lazy(() => import('./GraphSearchLab'));
+const ConfoundingLab = lazy(() => import('./ConfoundingLab'));
+const HarmonicBuilderLab = lazy(() => import('./HarmonicBuilderLab'));
+const IndexTreeLab = lazy(() => import('./IndexTreeLab'));
+const HeatEngineLab = lazy(() => import('./HeatEngineLab'));
+const AlleleDynamicsLab = lazy(() => import('./AlleleDynamicsLab'));
+const RandomWalkLab = lazy(() => import('./RandomWalkLab'));
+const SamplingDistributionLab = lazy(() => import('./SamplingDistributionLab'));
+const GradientDescentLab = lazy(() => import('./GradientDescentLab'));
+const HuffmanTreeLab = lazy(() => import('./HuffmanTreeLab'));
+const MemoTableLab = lazy(() => import('./MemoTableLab'));
+const CongestionWindowLab = lazy(() => import('./CongestionWindowLab'));
+const FloatingPointLab = lazy(() => import('./FloatingPointLab'));
+const OptionPayoffLab = lazy(() => import('./OptionPayoffLab'));
+const AuctionRulesLab = lazy(() => import('./AuctionRulesLab'));
+const EpidemicSirLab = lazy(() => import('./EpidemicSirLab'));
+const RefractionLensLab = lazy(() => import('./RefractionLensLab'));
+const KeplerOrbitLab = lazy(() => import('./KeplerOrbitLab'));
+const DividerFilterLab = lazy(() => import('./DividerFilterLab'));
+const VotingRulesLab = lazy(() => import('./VotingRulesLab'));
+const QueueFlowLab = lazy(() => import('./QueueFlowLab'));
+const AttentionLab = lazy(() => import('./AttentionLab'));
+const MarkovChainLab = lazy(() => import('./MarkovChainLab'));
+const HashTableLab = lazy(() => import('./HashTableLab'));
+const FluidFlowLab = lazy(() => import('./FluidFlowLab'));
+const InflationLab = lazy(() => import('./InflationLab'));
+const ErrorCorrectionLab = lazy(() => import('./ErrorCorrectionLab'));
+const AbTestLab = lazy(() => import('./AbTestLab'));
+const SupplyChainLab = lazy(() => import('./SupplyChainLab'));
+const ColorSpaceLab = lazy(() => import('./ColorSpaceLab'));
+const MemoryHierarchyLab = lazy(() => import('./MemoryHierarchyLab'));
+const PortfolioMixLab = lazy(() => import('./PortfolioMixLab'));
 
 const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'click-funnel': ClickFunnelLab,
@@ -59,6 +103,50 @@ const visuals: Record<LessonVisualId, LazyExoticComponent<ComponentType>> = {
   'stick-slip': StickSlipLab,
   'geometry-transform': GeometryTransformLab,
   'electric-circuit': CircuitLab,
+  'bayes-sequence': BayesSequenceLab,
+  'big-o-growth': BigOGrowthLab,
+  'backprop-network': BackpropNetworkLab,
+  'payoff-matrix': PayoffMatrixLab,
+  'question-plan': QuestionPlanLab,
+  'eigen-directions': EigenvectorLab,
+  'market-traders': MarketTradersLab,
+  'decision-traps': DecisionTrapsLab,
+  'public-key-ring': PublicKeyLab,
+  'consensus-votes': ConsensusLab,
+  'present-value': PresentValueLab,
+  'local-linearization': LocalLinearizationLab,
+  'graph-search': GraphSearchLab,
+  'confounding-split': ConfoundingLab,
+  'harmonic-builder': HarmonicBuilderLab,
+  'index-tree': IndexTreeLab,
+  'heat-engine': HeatEngineLab,
+  'allele-dynamics': AlleleDynamicsLab,
+  'random-walk': RandomWalkLab,
+  'sampling-distribution': SamplingDistributionLab,
+  'gradient-descent': GradientDescentLab,
+  'huffman-tree': HuffmanTreeLab,
+  'memo-table': MemoTableLab,
+  'congestion-window': CongestionWindowLab,
+  'floating-point': FloatingPointLab,
+  'option-payoff': OptionPayoffLab,
+  'auction-rules': AuctionRulesLab,
+  'epidemic-sir': EpidemicSirLab,
+  'refraction-lens': RefractionLensLab,
+  'kepler-orbit': KeplerOrbitLab,
+  'divider-filter': DividerFilterLab,
+  'voting-rules': VotingRulesLab,
+  'queue-flow': QueueFlowLab,
+  'attention-heads': AttentionLab,
+  'markov-chain': MarkovChainLab,
+  'hash-table': HashTableLab,
+  'fluid-flow': FluidFlowLab,
+  'inflation-basket': InflationLab,
+  'error-correction': ErrorCorrectionLab,
+  'ab-test': AbTestLab,
+  'supply-chain': SupplyChainLab,
+  'color-space': ColorSpaceLab,
+  'memory-hierarchy': MemoryHierarchyLab,
+  'portfolio-mix': PortfolioMixLab,
 };
 
 interface LabNote {

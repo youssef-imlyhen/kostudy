@@ -1,0 +1,95 @@
+import { Lesson } from '../types/lesson';
+
+export const linearAlgebraLessons: Lesson[] = [
+  {
+    id: 'linear-algebra-eigenvalues-and-geometric-transformations',
+    title: 'Linear Algebra: Eigenvalues & Geometric Transformations',
+    subtitle: 'The directions a matrix cannot turn',
+    description: 'Turn an arrow, watch where a matrix sends it, and hunt for the few directions that stay on their own line.',
+    coreQuestion: 'When a matrix moves every point of the plane, which directions stay on their own line?',
+    firstPrinciple: 'A matrix turns most arrows. An eigenvector is a nonzero arrow that stays on its own line, and its eigenvalue is the number that scales it.',
+    durationMinutes: 18,
+    difficulty: 'intermediate',
+    emoji: '🧭',
+    field: 'Mathematics',
+    relatedCategory: 'Linear Algebra',
+    prerequisiteConceptIds: ['point-mapping', 'geometric-invariant'],
+    recommendedLessonIds: ['transformations-reveal-what-stays-the-same', 'neural-networks-and-backpropagation-intuition', 'feedback-strength-changes-stability'],
+    learningObjectives: [
+      'Test whether an arrow is an eigenvector by comparing it with its image.',
+      'Interpret positive, negative, and zero eigenvalues as geometric effects.',
+      'Find the eigenvalues of a 2×2 matrix from its trace and determinant.',
+      'Use eigenvalues to tell stretches, reflections, shears, and rotations apart.',
+    ],
+    concepts: [
+      { id: 'eigenvector-direction', label: 'Eigenvector', description: 'A nonzero vector that stays on its own line through the origin when the matrix is applied.' },
+      { id: 'eigenvalue-scale', label: 'Eigenvalue', description: 'The number that multiplies an eigenvector. A negative value flips it, and zero sends it to the origin.' },
+      { id: 'characteristic-equation', label: 'Characteristic equation', description: 'The equation det(A − λI) = 0. For a 2×2 matrix it is λ² − trace × λ + determinant = 0.' },
+      { id: 'eigenvalue-fingerprint', label: 'Eigenvalue fingerprint', description: 'What the eigenvalues reveal about a transformation, including its area factor, any mirroring, and whether any direction survives.' },
+    ],
+    tutorBrief: 'Start from the picture: compare an arrow with its image and ask whether both lie on one line. Introduce the equation only after the learner has found eigenvectors by hand. The most common error is to think an eigenvector must stay unchanged; it may stretch, shrink, flip, or land on the origin. A second error is to reject a negative eigenvalue because the arrow points the other way, although it is still on the same line. The zero vector is never an eigenvector, but zero can be an eigenvalue. The lab matrices are Stretch with rows (1, 1) and (0.5, 1.5) and eigenvalues 2 and 0.5; Reflection with rows (0, 1) and (1, 0) and eigenvalues 1 and −1; Shear with rows (1, 1) and (0, 1), where 1 is a repeated eigenvalue with only one line; and a quarter turn with no real eigenvalues. In the lab, the long axis of the shaded shape is the direction of largest stretch for the image. It matches an eigenvector for symmetric matrices, but not in general, so do not teach it as a way to find eigenvectors. Rotations by 0° and 180° do have real eigenvectors: every direction. The product of the eigenvalues is the determinant, and their sum is the trace, counting repeated eigenvalues twice.',
+    blocks: [
+      {
+        id: 'survivor-story', type: 'explain', eyebrow: 'First principle', title: 'Most arrows get turned',
+        body: 'Draw arrows from the center of a rubber sheet, then stretch the sheet to twice its width. An arrow pointing straight right doubles in length but still points right. An arrow pointing straight up does not change. A diagonal arrow leans over, because only its sideways part grew. The first two arrows stayed on their own lines. They are eigenvectors of this stretch.',
+        bullets: ['A 2×2 matrix is a rule that sends every arrow (x, y) to a new arrow.', 'If v is an eigenvector, then Av = λv. The number λ (lambda) is its eigenvalue.', 'In the rubber sheet, the arrow pointing right has eigenvalue 2 and the arrow pointing up has eigenvalue 1.'],
+      },
+      {
+        id: 'same-line-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Is it still on its line?',
+        prompt: 'A matrix sends the arrow (2, −1) to (−6, 3). Is (2, −1) an eigenvector?',
+        options: ['No, because it now points the opposite way', 'Yes, with eigenvalue 3', 'Yes, with eigenvalue −3', 'No, because its length changed'],
+        correctAnswer: 'Yes, with eigenvalue −3',
+        explanation: '(−6, 3) is −3 times (2, −1), so the arrow is still on the same line. An eigenvector may change length, and a negative eigenvalue means that it flips.',
+        conceptIds: ['eigenvector-direction', 'eigenvalue-scale'],
+      },
+      {
+        id: 'eigenvector-lab', type: 'interactive', eyebrow: 'Predict → turn → find', title: 'Hunt for the lines that stay put',
+        body: 'The arrow v is yours to turn. The arrow Av shows where the matrix sends it. Turn v until both arrows lie on one line, and the lab records the line and its eigenvalue. Before each new transformation, predict how many lines you will find.',
+        visual: 'eigen-directions',
+        challenge: 'Find both lines for “Stretch”. Then try “Reflection”: which arrow does not move, and which one flips? Next, compare “Shear” with “Quarter turn”. How many lines does each one have?',
+      },
+      {
+        id: 'eigenvalue-equation', type: 'explain', eyebrow: 'Why it works', title: 'Find eigenvalues without searching',
+        body: 'Rewrite Av = λv as (A − λI)v = 0, where I is the matrix that changes nothing. This says that A − λI sends a nonzero arrow to the origin. That only happens when A − λI flattens the plane, so its determinant must be 0. “Stretch” has rows (1, 1) and (0.5, 1.5). Its trace is 1 + 1.5 = 2.5, and its determinant is 1 × 1.5 − 1 × 0.5 = 1. The equation is λ² − 2.5λ + 1 = 0, or (λ − 2)(λ − 0.5) = 0. The eigenvalues are 2 and 0.5, just as in the lab.',
+        bullets: ['For rows (a, b) and (c, d), the trace is a + d and the determinant is ad − bc.', 'The eigenvalues are the solutions of λ² − trace × λ + determinant = 0.', 'Quick check: the two eigenvalues add up to the trace and multiply to the determinant.'],
+      },
+      {
+        id: 'eigenvalue-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Use the trace and determinant',
+        prompt: 'A matrix has rows (2, 2) and (1, 3). What are its eigenvalues?',
+        options: ['2 and 3', '4 and 1', '5 and 4', '−4 and −1'],
+        correctAnswer: '4 and 1',
+        explanation: 'The trace is 2 + 3 = 5, and the determinant is 2 × 3 − 2 × 1 = 4. The equation λ² − 5λ + 4 = 0 gives 4 and 1. They add up to 5 and multiply to 4.',
+        conceptIds: ['characteristic-equation'],
+      },
+      {
+        id: 'shear-versus-rotation', type: 'compare', eyebrow: 'Read the fingerprint', title: 'One line or none?',
+        prompt: 'A shear and a quarter turn both leave area unchanged. Their eigenvalues show how different they are.',
+        left: { label: 'Shear', body: 'The equation is λ² − 2λ + 1 = 0, so 1 is the only eigenvalue. Horizontal arrows do not move, and every other arrow leans. One line survives.' },
+        right: { label: 'Quarter turn', body: 'The equation is λ² + 1 = 0. No real number squares to −1, so there are no real eigenvalues. Every arrow leaves its line.' },
+      },
+      {
+        id: 'fingerprint-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Which effect is it?',
+        prompt: 'A drawing app applies one matrix to a picture. You work out its eigenvalue equation and find that it has no real solutions. Which effect could it be?',
+        options: ['A mirror flip', 'A slant to the right', 'Stretching to twice the width', 'A 30° rotation'],
+        correctAnswer: 'A 30° rotation',
+        explanation: 'With no real eigenvalues, every arrow leaves its line. A 30° rotation does that. A mirror flip keeps the arrows along the mirror, a slant keeps the horizontal ones, and a stretch keeps the horizontal and vertical ones.',
+        conceptIds: ['eigenvalue-fingerprint', 'eigenvector-direction'],
+      },
+      {
+        id: 'eigen-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a direction that survives',
+        prompt: 'Think of something you stretch, squash, slant, or mirror, such as dough, a photo, or your reflection in a window. Which directions stay on their own line? Is each eigenvalue above 1, between 0 and 1, or negative?',
+        placeholder: 'I transform… The direction that stays on its line is… Its eigenvalue is about…',
+      },
+      {
+        id: 'eigen-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'An eigenvector is a nonzero arrow that stays on its own line.',
+          'Its eigenvalue says how it scales. Negative means it flips, and zero means it lands on the origin.',
+          'For a 2×2 matrix, solve λ² − trace × λ + determinant = 0.',
+          'The eigenvalues multiply to the determinant, which gives the area factor. A negative determinant means the shape is mirrored.',
+          'A transformation can have two such lines, one, none, or every line through the origin.',
+        ],
+      },
+    ],
+  },
+];

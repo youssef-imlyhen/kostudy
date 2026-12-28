@@ -1,0 +1,106 @@
+import { Lesson } from '../types/lesson';
+
+export const thermodynamicsLessons: Lesson[] = [
+  {
+    id: 'thermodynamics-heat-work-and-efficiency-limits',
+    title: 'Thermodynamics: Heat, Work & Efficiency Limits',
+    subtitle: 'Why even a perfect engine must waste some heat',
+    description: 'Run an engine between a hot side and a cold side, find the most work it can give, then run it backward as a heat pump and meet the same limit.',
+    coreQuestion: 'If energy is never lost, why can’t an engine turn all its heat into work?',
+    firstPrinciple: 'Energy must balance, and total entropy must not fall. Heat leaving the hot side takes entropy with it, so an engine must pass some heat to a colder place.',
+    durationMinutes: 18,
+    difficulty: 'intermediate',
+    emoji: '🔥',
+    field: 'Physics',
+    relatedCategory: 'Physics',
+    recommendedLessonIds: ['climate-starts-with-an-energy-budget', 'equilibrium-never-stands-still', 'information-theory-and-shannon-entropy'],
+    learningObjectives: [
+      'Tell heat and work apart as two ways to transfer energy.',
+      'Balance the energy of an engine over one full cycle.',
+      'Use heat ÷ temperature to decide whether an engine is possible.',
+      'Calculate the efficiency limit from two temperatures in kelvin.',
+      'Explain how a heat pump can deliver more heat than the work it uses.',
+    ],
+    concepts: [
+      { id: 'heat-versus-work', label: 'Heat versus work', description: 'Two ways to transfer energy. Heat flows because of a temperature difference. Work is done by a force that moves something, or by electricity.' },
+      { id: 'cycle-energy-balance', label: 'Cycle energy balance', description: 'A machine that ends a cycle as it started stores no extra energy, so the energy going in equals the energy coming out.' },
+      { id: 'entropy-accounting', label: 'Entropy accounting', description: 'Heat entering or leaving a large body at a steady temperature changes its entropy by heat ÷ temperature. The total over everything involved cannot fall.' },
+      { id: 'carnot-limit', label: 'Carnot limit', description: 'The highest possible efficiency of an engine between two temperatures: 1 − cold ÷ hot, in kelvin.' },
+      { id: 'heat-pump-leverage', label: 'Heat pump leverage', description: 'Using a little work to move a larger amount of heat from a cold place to a warm one.' },
+    ],
+    tutorBrief: 'Keep two separate ledgers: energy, which must balance exactly, and entropy, which may rise but not fall. Ask which ledger rules out a proposed machine. Heat ÷ temperature gives the entropy change only for a body at a steady temperature, and temperatures must be in kelvin. Common misconceptions: waste heat is only caused by friction or poor design; heat is something stored in an object; efficiency can be worked out in Celsius; a heat pump that delivers more heat than its work input breaks energy conservation; and entropy can never fall anywhere. The entropy of one part can fall if another part gains at least as much. A reversible engine reaches the limit only by running infinitely slowly, so it gives no useful power. Thermodynamic entropy is related to Shannon entropy but has different units and uses, so do not treat them as interchangeable.',
+    blocks: [
+      {
+        id: 'two-transfers', type: 'explain', eyebrow: 'First principle', title: 'Two ways to move energy',
+        body: 'Heat a sealed cylinder of gas over a flame. Energy flows into the gas because the flame is hotter. That is heat. The gas then expands and pushes a piston, which lifts a weight. That is work. Both are measured in joules, and both are ways for energy to move from one thing to another.',
+        bullets: ['Heat flows because of a temperature difference.', 'Work is done when a force moves something.', 'If the gas takes in 300 J of heat and does 100 J of work, it keeps the other 200 J.'],
+      },
+      {
+        id: 'two-ledgers', type: 'explain', eyebrow: 'Set the rules', title: 'An engine must satisfy two ledgers',
+        body: 'An engine repeats a cycle and ends each one as it started, so it cannot store energy. Heat in must equal work out plus heat out. A second ledger tracks entropy, a measure of how spread out energy is. When heat enters or leaves a large body at a steady temperature, its entropy changes by heat ÷ temperature. Counting everything involved, the total can stay level or rise, but it can never fall.',
+        bullets: ['Energy: heat in = work out + heat out.', 'Entropy: the gains must at least match the losses.', 'Temperature must be in kelvin, which counts from absolute zero.'],
+      },
+      {
+        id: 'engine-lab', type: 'interactive', eyebrow: 'Predict → adjust → check', title: 'Find the most work possible',
+        body: 'Each run takes 1,000 J of heat from the hot side. Raise the work until the entropy ledger says stop, then check your answer. Find the limit for several pairs of temperatures and look for a pattern in your table. Then switch to the heat pump, which runs the engine backward.',
+        visual: 'heat-engine',
+        challenge: 'Set the engine to 600 K and 300 K. Which raises the limit more: making the hot side 100 K hotter, or making the cold side 100 K colder? Predict first, then test both.',
+      },
+      {
+        id: 'all-work-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'What rules it out?',
+        prompt: 'An inventor describes an engine that takes in 1,000 J of heat each cycle, does 1,000 J of work, and releases no heat. What is wrong with this claim?',
+        options: ['It creates energy from nothing', 'Total entropy would fall', 'Heat and work cannot both be measured in joules', 'Nothing, if there is no friction'],
+        correctAnswer: 'Total entropy would fall',
+        explanation: 'The energy balances: 1,000 J in and 1,000 J out. But the hot side loses entropy and nothing else gains any, so the total falls. Removing friction would not help.',
+        conceptIds: ['cycle-energy-balance', 'entropy-accounting'],
+      },
+      {
+        id: 'same-heat-two-places', type: 'compare', eyebrow: 'Look closer', title: 'The same heat counts more in a cold place',
+        prompt: 'Take the steam plant from the lab, with sides at 800 K and 300 K. Compare what 1,000 J of heat does to the entropy of each side.',
+        left: { label: 'Leaving the hot side', body: '1,000 J ÷ 800 K = 1.25 J/K lost. The engine must make up for at least this much.' },
+        right: { label: 'Entering the cold side', body: '1,000 J ÷ 300 K = 3.33 J/K gained. That is more than needed. Just 375 J is enough, because 375 ÷ 300 = 1.25. The other 625 J can become work.' },
+      },
+      {
+        id: 'limit-rule', type: 'explain', eyebrow: 'Name the pattern', title: 'The limit depends only on temperature',
+        body: 'At best, the entropy gained exactly matches the entropy lost. The share of heat sent to the cold side is then cold ÷ hot, and the rest can become work. So the highest efficiency is 1 − cold ÷ hot. This is the Carnot limit. It does not depend on the fuel, the gas, or the design.',
+        bullets: ['For 800 K and 300 K, the limit is 1 − 300 ÷ 800 = 62.5%.', 'With no temperature difference, the limit is 0%.', 'Friction and heat leaks add entropy, so real engines stay below the limit.'],
+      },
+      {
+        id: 'better-parts-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Can better parts beat it?',
+        prompt: 'An engine runs between 600 K and 300 K and is 35% efficient. A company says that new low-friction parts will raise it to 55%, with the same temperatures. What should you conclude?',
+        options: ['It is possible, because less friction means less waste', 'It is possible, because 55% is still below 100%', 'It is impossible, because the limit is 50%', 'It is impossible, because no engine can improve on 35%'],
+        correctAnswer: 'It is impossible, because the limit is 50%',
+        explanation: '1 − 300 ÷ 600 = 50%. Better parts could move the engine from 35% toward 50%, but not past it. To go further, the company must change the temperatures.',
+        conceptIds: ['carnot-limit'],
+      },
+      {
+        id: 'run-it-backward', type: 'explain', eyebrow: 'Reverse it', title: 'A little work can move a lot of heat',
+        body: 'Run the engine backward and work goes in while heat moves from cold to hot. A refrigerator does this, and so does a heat pump that warms a house. In the lab, warming a 300 K room from 270 K air took as little as 100 J of work for each 1,000 J of heat. The other 900 J came from the cold air outside.',
+        bullets: ['Heat never flows from cold to hot by itself. Work makes it happen.', 'An engine can take out at most this much work. A pump must put in at least this much.', 'The smaller the temperature gap, the less work a pump needs.'],
+      },
+      {
+        id: 'open-fridge-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Cool the kitchen?',
+        prompt: 'On a hot day, you close the kitchen and leave the refrigerator running with its door open. Its warm coils are in the same room. After a few hours, what has happened to the kitchen?',
+        options: ['It is cooler, because cold air came out of the refrigerator', 'It is warmer, because the electricity used has ended up as heat in the room', 'It is unchanged, because the heat only moved in a circle', 'It is cooler, because the refrigerator destroyed some heat'],
+        correctAnswer: 'It is warmer, because the electricity used has ended up as heat in the room',
+        explanation: 'The coils release the heat taken from the air plus the energy of the work. Both stay in the kitchen, so the room gains energy. An air conditioner avoids this by releasing its heat outdoors.',
+        conceptIds: ['heat-pump-leverage', 'cycle-energy-balance'],
+      },
+      {
+        id: 'thermo-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find the hot side and the cold side',
+        prompt: 'Choose a machine near you, such as a car, a refrigerator, an air conditioner, or a power station. Where is its hot side, and where is its cold side? Which change in temperature would help it most?',
+        placeholder: 'The hot side is… The cold side is… It would work better if…',
+      },
+      {
+        id: 'thermo-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Heat and work are two ways to transfer energy, and energy always balances.',
+          'Total entropy cannot fall, so an engine must release some heat to a colder place.',
+          'The highest efficiency is 1 − cold ÷ hot, with temperatures in kelvin.',
+          'Better design moves an engine closer to the limit. Only different temperatures move the limit.',
+          'A heat pump moves heat instead of making it, so it can deliver more heat than the work it uses.',
+        ],
+      },
+    ],
+  },
+];

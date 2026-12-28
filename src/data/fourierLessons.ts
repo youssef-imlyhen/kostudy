@@ -1,0 +1,100 @@
+import { Lesson } from '../types/lesson';
+
+export const fourierLessons: Lesson[] = [
+  {
+    id: 'fourier-intuition-building-waves-from-sine-harmonics',
+    title: 'Fourier Intuition: Building Waves from Sine Harmonics',
+    subtitle: 'Mix smooth waves until they make a square one',
+    description: 'Mix sine waves by hand to copy a square, sawtooth, or triangle wave, then read the recipe behind each shape.',
+    coreQuestion: 'How can perfectly smooth waves add up to a shape with corners and jumps?',
+    firstPrinciple: 'Waves add height by height. With the right strength and timing for each harmonic, sine waves can build almost any repeating shape.',
+    durationMinutes: 18,
+    difficulty: 'intermediate',
+    emoji: '🌊',
+    field: 'Mathematics',
+    relatedCategory: 'Signal Processing',
+    prerequisiteConceptIds: ['fundamental-frequency', 'harmonic-overtones'],
+    recommendedLessonIds: ['sound-harmonics-to-modern-song', 'rhythm-is-division-through-time', 'linear-algebra-eigenvalues-and-geometric-transformations'],
+    learningObjectives: [
+      'Add waves by adding their heights at each moment.',
+      'Build a repeating shape by choosing a strength for each harmonic.',
+      'Read a spectrum as the list of sine waves inside a signal.',
+      'Explain why jumps need many harmonics and leave a narrow spike.',
+    ],
+    concepts: [
+      { id: 'wave-superposition', label: 'Adding waves', description: 'When waves combine, the total height at each moment is the sum of the separate heights, including their signs.' },
+      { id: 'harmonic-recipe', label: 'Harmonic recipe', description: 'The strength of each harmonic needed to build a repeating shape. Each best strength can be found on its own.' },
+      { id: 'frequency-spectrum', label: 'Frequency spectrum', description: 'A chart of how strongly each frequency is present in a signal.' },
+      { id: 'partial-sum-convergence', label: 'Closing in on a shape', description: 'Adding harmonics reduces the average mismatch. Smooth shapes need few harmonics, while jumps need many and keep a narrow spike.' },
+    ],
+    tutorBrief: 'Start with adding heights at one moment, not with integrals. The learner should then discover that each harmonic has one best strength, and that this strength does not depend on the other sliders. The reason is that two different harmonics, multiplied together, average to zero over a full cycle. In the lab the targets are a square wave (odd harmonics, 4 ÷ (πn): about 1.27, 0.42, 0.25), a falling sawtooth (every harmonic, 2 ÷ (πn): about 0.64, 0.32, 0.21, 0.16, 0.13), and a triangle wave (odd harmonics, 8 ÷ (π²n²) with alternating signs: about 0.81, −0.09, 0.03). All targets run from −1 to 1. Mismatch is the mean squared gap divided by the mean square of the target. For the square wave it is 18.9% with harmonic 1, 9.9% up to 3, 6.7% up to 5, and 0.8% up to 49. For the triangle it is already 1.4% with harmonic 1. Near a jump, the highest point of the sum tends to about 1.18 instead of 1. That overshoot is about 9% of the jump, which has size 2. It is called the Gibbs phenomenon. The spike gets narrower as harmonics are added but does not shrink away, while the average mismatch still goes to 0. Common errors: adding strengths instead of heights; adding frequencies, as if 100 Hz and 300 Hz made 400 Hz; expecting even harmonics in a square wave; thinking the spike is a rounding error or that enough harmonics remove it; and reading the horizontal axis of a spectrum as time. Limits: these three targets are placed so that plain sines are enough. Other repeating shapes may also need sines shifted in time and a constant level. A signal that never repeats needs a continuous range of frequencies, which is the Fourier transform. A sum with finitely many harmonics is always smooth.',
+    blocks: [
+      {
+        id: 'add-heights', type: 'explain', eyebrow: 'First principle', title: 'Two waves, one surface',
+        body: 'Two ripples cross on a pond. Where they meet, the water can only be at one height, and that height is the two ripples added together. Peak on peak makes a taller peak. Peak on dip cancels. Do this at every moment and you have a new wave. The parts can be simple while the total looks complicated.',
+        bullets: ['Heights below the middle line count as negative.', 'Harmonic 1 fits one full wave into each cycle. Harmonic 3 fits three.', 'Strength is how tall a sine wave gets. It sets how much of that harmonic goes into the mix.'],
+      },
+      {
+        id: 'heights-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Add one moment',
+        prompt: 'At one moment, three waves have heights 0.8, −0.3, and 0.1. How high is the combined wave at that moment?',
+        options: ['1.2', '0.8', '0.6', '0.2'],
+        correctAnswer: '0.6',
+        explanation: 'Add the heights and keep the signs: 0.8 − 0.3 + 0.1 = 0.6. You would get 1.2 by ignoring the minus sign, and 0.8 by keeping only the tallest wave.',
+        conceptIds: ['wave-superposition'],
+      },
+      {
+        id: 'harmonic-lab', type: 'interactive', eyebrow: 'Predict → mix → compare', title: 'Build a square from curves',
+        body: 'The dashed line is your target. Each slider sets the strength of one sine wave, and the thick line is their sum. Try to make the mismatch as small as you can. Before you start, predict which of the five harmonics a square wave needs.',
+        visual: 'harmonic-builder',
+        challenge: 'Start with the square wave. Find the best strength for harmonic 1, then for harmonic 3. Now go back to harmonic 1. Has its best strength changed? Next, follow the recipe up to harmonic 49 and watch the highest point. Finally, compare how quickly the triangle wave gets close.',
+      },
+      {
+        id: 'recipe-explained', type: 'explain', eyebrow: 'Why it works', title: 'Every shape has its own recipe',
+        body: 'The square wave uses only odd harmonics, and harmonic n has strength 1.27 ÷ n. That gives about 1.27, 0.42, and 0.25 for harmonics 1, 3, and 5. You could find each strength without touching the others. Over a full cycle, two different harmonics agree exactly as much as they disagree, so one can never do another’s job. This recipe is called a Fourier series.',
+        bullets: ['To find a strength, measure how well the target lines up with that one harmonic over a full cycle.', 'The second half of a square wave is the first half upside down. Even harmonics do not flip that way, so their strength is 0.', 'The sawtooth has no such symmetry. It uses every harmonic, with strength 0.64 ÷ n. Other shapes may also need their sines shifted in time.'],
+      },
+      {
+        id: 'recipe-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Which frequencies are inside?',
+        prompt: 'A square wave repeats 200 times per second. Which are the three lowest frequencies in its recipe?',
+        options: ['200, 400, and 600 Hz', '200, 600, and 1,000 Hz', '200, 203, and 205 Hz', '200 Hz only, because it repeats at that rate'],
+        correctAnswer: '200, 600, and 1,000 Hz',
+        explanation: 'A square wave uses harmonics 1, 3, and 5, so multiply 200 Hz by 1, 3, and 5. All of these fit a whole number of waves into each cycle, so the total still repeats 200 times per second.',
+        conceptIds: ['harmonic-recipe', 'frequency-spectrum'],
+      },
+      {
+        id: 'two-views', type: 'compare', eyebrow: 'Change the view', title: 'One signal, two pictures',
+        prompt: 'The lab showed your mix in two ways. Both describe the same signal, but they answer different questions.',
+        left: { label: 'The wave', body: 'Height against time. It shows what happens at each moment, such as when a jump comes. The separate frequencies are hard to see.' },
+        right: { label: 'The spectrum', body: 'Strength against frequency. It shows which sine waves are inside and how strong they are. A music equalizer works on this view: turn down the high frequencies and the sound gets duller.' },
+      },
+      {
+        id: 'jumps-are-hard', type: 'explain', eyebrow: 'Know the limit', title: 'Jumps are expensive',
+        body: 'Slow sines cannot climb quickly, so a sudden jump needs strong, fast harmonics. That is why the strengths for a square wave fade slowly, as 1 ÷ n. A triangle wave has corners but no jumps, and its strengths fade much faster, as 1 ÷ n². One sine alone leaves a mismatch of only 1.4%, compared with 18.9% for the square wave.',
+        bullets: ['Beside each jump, the sum shoots past the target. In the lab it reaches about 1.18 instead of 1.', 'More harmonics make that spike narrower, not shorter. This is the Gibbs phenomenon.', 'The average mismatch still shrinks toward 0, because the spike takes up less and less of the cycle.'],
+      },
+      {
+        id: 'spike-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Ten times the harmonics',
+        prompt: 'You rebuild a square wave using harmonics up to 49, then up to 499. What happens to the spike beside each jump?',
+        options: ['It becomes about ten times shorter', 'It gets narrower but stays about as tall', 'It disappears, because the match is now exact', 'It grows, because more waves are added'],
+        correctAnswer: 'It gets narrower but stays about as tall',
+        explanation: 'The spike moves closer to the jump and gets thinner, but it still reaches about 1.18. The average mismatch falls because the spike covers less of the cycle. A finite sum of sines is always smooth, so it never matches a jump exactly.',
+        conceptIds: ['partial-sum-convergence'],
+      },
+      {
+        id: 'fourier-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'What repeats around you?',
+        prompt: 'Think of something that repeats, such as traffic over a week, daylight over a year, or an engine’s hum. What is its slowest cycle? What faster patterns sit on top of it, and which one matters most?',
+        placeholder: 'It repeats every… On top of that, there is a faster pattern… The strongest one is…',
+      },
+      {
+        id: 'fourier-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Waves combine by adding their heights at each moment.',
+          'A repeating shape has a recipe: one strength for each harmonic.',
+          'Each harmonic’s best strength does not depend on the others.',
+          'A spectrum shows that recipe as strength against frequency.',
+          'Jumps need many harmonics. Adding more makes the spike beside a jump narrower, not shorter.',
+        ],
+      },
+    ],
+  },
+];

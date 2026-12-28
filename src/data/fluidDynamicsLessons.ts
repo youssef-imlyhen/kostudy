@@ -1,0 +1,106 @@
+import { Lesson } from '../types/lesson';
+
+export const fluidDynamicsLessons: Lesson[] = [
+  {
+    id: 'fluid-dynamics-continuity-and-bernoulli-principle',
+    title: 'Fluid Dynamics: Continuity & Bernoulli Principle',
+    subtitle: 'Why water speeds up in a narrow pipe while its pressure falls',
+    description: 'Squeeze a pipe and watch the water speed up, follow the energy of each liter as pressure turns into motion and height, then find the hole that shoots water farthest from a tank.',
+    coreQuestion: 'When a pipe gets narrower, what happens to the speed and the pressure of the water inside?',
+    firstPrinciple: 'Water is neither lost nor squeezed smaller, so a narrow part must carry it faster. The extra motion energy has to come from somewhere, and in a level pipe it comes from pressure.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '💧',
+    field: 'Physics',
+    relatedCategory: 'Physics',
+    recommendedLessonIds: ['circuits-are-constraints-on-flow', 'thermodynamics-heat-work-and-efficiency-limits', 'a-throw-is-two-motions'],
+    learningObjectives: [
+      'Calculate a flow rate from area and speed.',
+      'Predict how the speed changes when a pipe gets narrower or wider.',
+      'Explain why the pressure falls where the water speeds up.',
+      'Balance pressure, motion, and height between two points in a flow.',
+      'Find the speed of a jet from the depth of the water above it.',
+    ],
+    concepts: [
+      { id: 'volume-flow-rate', label: 'Volume flow rate', description: 'The volume that passes a point each second. It equals the area of the flow times its average speed.' },
+      { id: 'flow-continuity', label: 'Continuity', description: 'In a steady flow of a liquid without leaks, the same volume passes every section each second. A smaller area means a higher speed.' },
+      { id: 'pressure-driven-acceleration', label: 'Pressure pushes the flow', description: 'In a level pipe, a fluid speeds up only when the pressure behind it is higher than the pressure ahead.' },
+      { id: 'bernoulli-energy-balance', label: 'Bernoulli’s principle', description: 'Along a steady flow without friction, pressure plus motion energy plus height energy stays the same for each liter.' },
+      { id: 'torricelli-outflow', label: 'Speed of a jet', description: 'Water leaves a small hole in an open tank as fast as if it had fallen from the surface: speed = √(2 × g × depth).' },
+    ],
+    tutorBrief: 'Keep two rules apart. Continuity counts liters and gives the speed. Bernoulli’s principle counts energy and gives the pressure. Ask for the speed first, then the pressure. In the lab, a 10 cm pipe carries water at 1 m/s (7.85 L/s). A 5 cm middle part gives 4 m/s. The pressure falls from 40 to 32.5 kPa above air pressure, because ½ × 1000 × (16 − 1) = 7,500 Pa. Raising part B by 1 m takes another 9.8 kPa and does not change the speed. In the tank experiment with 1 m of water, holes at 25 and 75 cm both reach 0.87 m, and the hole at 50 cm reaches 1.00 m. Common misconceptions: squeezed water has a higher pressure; half the diameter means twice the speed; water slows down as it climbs in a full pipe of constant width; high speed causes low pressure, when it is the pressure difference that causes the change in speed; and any fast air has a lower pressure than still air nearby. Bernoulli’s principle compares points along the same steady flow, with little friction and no pump between them. It works for air only well below the speed of sound. The claim that air above a wing must catch up with the air below is wrong. A thumb on a garden hose is a mixed case: the total flow drops, but the speed at the opening rises, because less pressure is lost to friction in the hose.',
+    blocks: [
+      {
+        id: 'count-the-liters', type: 'explain', eyebrow: 'First principle', title: 'What goes in must come out',
+        body: 'A pipe is full of water, and 8 liters enter each second. Water barely compresses and the pipe has no leaks, so 8 liters must also leave each second. The same is true for every section in between, wide or narrow. A narrow section has less room, so the water there must move faster. This rule is called continuity.',
+        bullets: ['Flow rate = area × speed.', 'The flow rate is the same in every section of the pipe.', 'Half the area means twice the speed.'],
+      },
+      {
+        id: 'pay-for-speed', type: 'explain', eyebrow: 'Add energy', title: 'Speed has a price',
+        body: 'Faster water has more motion energy. In a level pipe without a pump, the only thing that can supply it is pressure. Each liter is pushed from behind and held back from ahead. If the push from behind is stronger, the liter speeds up. So the pressure must be lower where the water is faster. If the pipe also climbs, the pressure must pay for the height too.',
+        bullets: ['Each liter has three amounts of energy: pressure, motion, and height.', 'Without friction, their total stays the same along the flow. This is Bernoulli’s principle.', 'The pressure difference causes the change in speed, not the other way around.'],
+      },
+      {
+        id: 'fluid-lab', type: 'interactive', eyebrow: 'Predict → adjust → check', title: 'Follow the water',
+        body: 'Each experiment starts with a prediction. First, squeeze a pipe and compare the speeds. Next, see how pressure, motion, and height share the energy of each liter. Last, choose the hole that sends water farthest from a tank.',
+        visual: 'fluid-flow',
+        challenge: 'In “Track the pressure”, set the diameter of B to 10 cm and raise B by 1 m. Before you look, predict the speed and the pressure at B. Which rule gives you each answer?',
+      },
+      {
+        id: 'third-of-width-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'One third of the diameter',
+        prompt: 'Water moves at 0.5 m/s through a pipe with a diameter of 6 cm. The pipe narrows to 2 cm. How fast does the water move in the narrow part?',
+        options: ['0.5 m/s', '1.5 m/s', '4.5 m/s', '13.5 m/s'],
+        correctAnswer: '4.5 m/s',
+        explanation: 'One third of the diameter gives one ninth of the area. The same liters must pass each second, so the water moves 9 times as fast: 9 × 0.5 = 4.5 m/s. The answer 1.5 m/s uses the diameter and forgets that area depends on diameter × diameter.',
+        conceptIds: ['flow-continuity', 'volume-flow-rate'],
+      },
+      {
+        id: 'write-the-balance', type: 'explain', eyebrow: 'Name the pattern', title: 'Write down the balance',
+        body: 'For each cubic meter, the motion energy is ½ × density × speed², and the height energy is density × g × height. Here g is 9.81 m/s². Pressure plus both of these stays the same along the flow. Water has a density of 1,000 kg/m³. When it speeds up from 1 to 4 m/s in a level pipe, the motion energy rises from 500 to 8,000. So the pressure falls by 7,500 Pa, or 7.5 kPa.',
+        bullets: ['Use continuity first to find the speed. Then use the balance to find the pressure.', 'Speed is squared, so going from 4 to 5 m/s costs more than going from 1 to 2 m/s.', 'Climbing 1 m costs about 9.8 kPa, at any speed.'],
+      },
+      {
+        id: 'squeezed-water-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Does squeezed water press harder?',
+        prompt: 'Water flows through a level pipe into a narrower part. A student says: “The water is squeezed there, so its pressure must be higher.” Which reply is best?',
+        options: ['Correct: the same water has less room, so it presses harder', 'Wrong: higher pressure ahead would slow the water down, but it speeds up', 'Wrong: the pressure is the same everywhere in a level pipe', 'Correct: faster water always has a higher pressure'],
+        correctAnswer: 'Wrong: higher pressure ahead would slow the water down, but it speeds up',
+        explanation: 'The water gains speed as it enters the narrow part, so the push from behind must be stronger than the push from ahead. The pressure is therefore lower in the narrow part. The lost pressure has become motion energy.',
+        conceptIds: ['pressure-driven-acceleration', 'bernoulli-energy-balance'],
+      },
+      {
+        id: 'where-it-applies', type: 'compare', eyebrow: 'Know the limits', title: 'Fast does not always mean low pressure',
+        prompt: 'Bernoulli’s principle compares two points in the same steady flow. It does not compare one flow with another.',
+        left: { label: 'It works here', body: 'Water passes from a wide pipe into a narrow one. It is the same water, friction is small, and no pump adds energy between the two points. Meters use the pressure drop to measure the flow.' },
+        right: { label: 'It misleads here', body: 'You blow a stream of air into a quiet room. The stream is fast, but its pressure is about the same as in the room. Your lungs gave it extra energy, so the two do not share one total.' },
+      },
+      {
+        id: 'jet-from-depth', type: 'explain', eyebrow: 'Use it', title: 'A tank turns height into speed',
+        body: 'Make a small hole in the side of an open tank. The water at the surface and the water in the jet are both at air pressure, so pressure cancels out. The surface barely moves. All that is left is height turning into motion, as in a fall. The speed is √(2 × g × depth), where depth is measured from the surface down to the hole.',
+        bullets: ['Four times the depth gives twice the speed.', 'The density cancels out, so oil and water would leave at the same speed if friction is small.', 'The flow rate is still area × speed, so a larger hole lets out more liters at the same speed.'],
+      },
+      {
+        id: 'double-jet-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Twice as fast',
+        prompt: 'A small hole 20 cm below the surface of an open tank gives a jet of about 2 m/s. You want a jet of about 4 m/s from the same tank. How far below the surface should the new hole be?',
+        options: ['28 cm', '40 cm', '80 cm', '160 cm'],
+        correctAnswer: '80 cm',
+        explanation: 'Twice the speed means four times the motion energy, and that needs four times the depth: 4 × 20 = 80 cm. At 40 cm, the jet would reach only about 2.8 m/s.',
+        conceptIds: ['torricelli-outflow', 'bernoulli-energy-balance'],
+      },
+      {
+        id: 'fluid-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a flow near you',
+        prompt: 'Choose a flow you know, such as a river, a shower, a garden hose, or air through a window that is almost closed. Where is it fast, and where is it slow? What supplies the energy when it speeds up, and where might friction matter?',
+        placeholder: 'The flow is fastest where… The energy comes from… Friction matters because…',
+      },
+      {
+        id: 'fluid-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Flow rate is area × speed, and it is the same in every section of a full pipe without leaks.',
+          'Half the diameter means a quarter of the area and four times the speed.',
+          'In a level pipe, the pressure is lower where the water is faster, because pressure paid for the speed.',
+          'Pressure, motion, and height add up to the same total along one steady flow without friction or pumps.',
+          'A jet leaves a tank as fast as if the water had fallen from the surface to the hole.',
+        ],
+      },
+    ],
+  },
+];

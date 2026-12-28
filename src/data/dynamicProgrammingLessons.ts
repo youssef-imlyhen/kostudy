@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const dynamicProgrammingLessons: Lesson[] = [
+  {
+    id: 'dynamic-programming-memoization-vs-tabulation',
+    title: 'Dynamic Programming: Memoization vs Tabulation',
+    subtitle: 'Solve each small problem once, from the top or from the bottom',
+    description: 'Pay an amount with the fewest coins, watch plain recursion repeat itself, then remove the repeated work in two different ways.',
+    coreQuestion: 'If a problem keeps asking the same smaller questions, how can you answer each one only once?',
+    firstPrinciple: 'When a big answer is built from smaller answers that keep coming back, save each one. The work then depends on how many different questions there are, not on how often they are asked.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🪙',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['algorithm-state', 'work-growth', 'worst-case-steps'],
+    recommendedLessonIds: ['algorithms-and-big-o-visualized', 'efficiency-is-how-work-scales', 'graph-search-bfs-dfs-and-shortest-paths'],
+    learningObjectives: [
+      'Spot when a recursive solution answers the same question more than once.',
+      'Build the answer to a problem from the best answers to smaller ones.',
+      'Trace memoization and tabulation on the same problem.',
+      'Estimate the work each method does and choose between them.',
+    ],
+    concepts: [
+      { id: 'overlapping-subproblems', label: 'Overlapping subproblems', description: 'Smaller questions that come up again and again while solving a bigger one. Saving answers helps only when this happens.' },
+      { id: 'optimal-substructure', label: 'Optimal substructure', description: 'The best answer to a problem can be built from the best answers to its smaller parts.' },
+      { id: 'memoization-on-demand', label: 'Memoization', description: 'Start from the full problem and ask for smaller answers as needed. Save each answer the first time and look it up afterward.' },
+      { id: 'tabulation-fill-order', label: 'Tabulation', description: 'Fill a table from the smallest problem up, in an order where every answer you need is already there.' },
+      { id: 'subproblem-work-count', label: 'Counting the work', description: 'Total work is about the number of different subproblems solved, times the choices compared for each one.' },
+    ],
+    tutorBrief: 'Use one running example: the fewest coins that pay an amount, with coins 1, 3, and 4 and target 6. Ask for the next value before revealing it. Common misconceptions: memoization and tabulation give different answers; any recursion gets faster with a memo; taking the largest coin first is always best (here 4 + 1 + 1 uses 3 coins, but 3 + 3 uses 2); and tabulation is always faster. Both methods share one recurrence. Memoization solves only the amounts it reaches but uses the call stack, so deep recursion can fail. Tabulation avoids recursion but needs a valid fill order, and a simple table may fill cells nobody needs. For target 6, plain recursion works out 24 answers and the other two work out 7 each. For coins 2 and 4 with target 8, the counts are 12, 5, and 9. The lab counts amount 0 and leaves out look-ups.',
+    blocks: [
+      {
+        id: 'smaller-questions', type: 'explain', eyebrow: 'First principle', title: 'Turn one question into smaller ones',
+        body: 'You have plenty of coins worth 1, 3, and 4. What is the fewest you need to pay exactly 6? Think about one coin in the payment. If it is a 1, you still owe 5. If it is a 3, you owe 3. If it is a 4, you owe 2. Find the fewest coins for each remaining amount, choose the smallest, and add 1.',
+        bullets: ['The same rule works for every amount: try each coin that fits.', 'Paying 0 takes 0 coins, so the questions eventually stop.', 'Taking the biggest coin first can fail: 4 + 1 + 1 uses three coins, but 3 + 3 uses two.'],
+      },
+      {
+        id: 'build-up-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Use the smaller answers',
+        prompt: 'The coins are 1, 3, and 4. You already know the fewest coins for these amounts: 1 takes 1, 2 takes 2, and 4 takes 1. What is the fewest for 5?',
+        options: ['1', '2', '3', '5'],
+        correctAnswer: '2',
+        explanation: 'Coin 1 leaves 4, for a total of 1 + 1 = 2. Coin 3 leaves 2, for 1 + 2 = 3. Coin 4 leaves 1, for 1 + 1 = 2. The smallest total is 2. You never had to list every way to pay 5.',
+        conceptIds: ['optimal-substructure'],
+      },
+      {
+        id: 'same-question-again', type: 'explain', eyebrow: 'The problem', title: 'The same questions keep coming back',
+        body: 'To pay 6 you ask about 5, 3, and 2. But 5 also leads to 2, and later to 3. A program that saves nothing works out each of these again every time. There are only seven different amounts from 0 to 6, yet it works out 24 answers.',
+        bullets: ['For 20 with the same coins, it works out 20,736 answers. Only 21 amounts are different.', 'Memoization keeps the recursion and saves each answer the first time.', 'Tabulation drops the recursion and fills in the answers from 0 upward.'],
+      },
+      {
+        id: 'memo-lab', type: 'interactive', eyebrow: 'Predict → step → compare', title: 'Pay with the fewest coins',
+        body: 'Run plain recursion first and watch for repeated amounts. Then switch to memoization and tabulation, and predict each step before you take it. Finish all three to fill in the comparison.',
+        visual: 'memo-table',
+        challenge: 'Now pay 8 with coins 2 and 4. Which method works out the fewest answers, and which amounts does it skip?',
+      },
+      {
+        id: 'saved-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'What does the memo save?',
+        prompt: 'A memoized program has saved the answer for 4. Later, another branch asks about 4 again. What happens?',
+        options: ['It asks about 3, 1, and 0 again', 'It returns the saved answer and asks nothing further', 'It skips that branch, so the final answer may be wrong', 'It clears the table and starts over'],
+        correctAnswer: 'It returns the saved answer and asks nothing further',
+        explanation: 'The answer for 4 is the same whichever branch asks. Looking it up replaces the whole set of questions below it, and the result stays exact.',
+        conceptIds: ['memoization-on-demand', 'overlapping-subproblems'],
+      },
+      {
+        id: 'top-or-bottom', type: 'compare', eyebrow: 'Two directions', title: 'Start at the top or the bottom?',
+        prompt: 'Both methods use the same rule and get the same answer.',
+        left: { label: 'Memoization: top down', body: 'It starts at the target and solves only the amounts it reaches. It is often a small change to a recursive program. Each open question waits on the call stack, so a very deep chain of questions can crash the program.' },
+        right: { label: 'Tabulation: bottom up', body: 'It starts at the smallest amount and fills the table in order. There is no recursion, so depth is not a problem. You must choose an order that has every needed answer ready, and a simple table fills cells you may never use.' },
+      },
+      {
+        id: 'count-the-work', type: 'explain', eyebrow: 'Estimate it', title: 'Count questions, then choices',
+        body: 'To estimate the work, count the different questions and multiply by the choices compared for each. With 3 coins and a target of 6, that is at most 7 × 3 = 21 comparisons. In the lab, paying 8 with coins 2 and 4 shows the difference between the methods: memoization worked out 5 answers and tabulation worked out 9.',
+        bullets: ['If most small problems are needed, a table is simple and fast.', 'If many are never needed, memoization can skip them.', 'If no question ever repeats, saving answers gains nothing.'],
+      },
+      {
+        id: 'towns-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Plan a cheap trip',
+        prompt: 'A road passes 200 towns in order. A bus can reach each town directly from any of the three towns before it, and each ride has its own price. You fill a table with the cheapest cost to reach each town, first to last. About how many options do you compare?',
+        options: ['About 200', 'About 600', 'About 8 million', 'About 3 multiplied by itself 200 times'],
+        correctAnswer: 'About 600',
+        explanation: 'There are 200 different questions, one for each town, and up to 3 choices for each: 200 × 3 = 600. Going first to last works because each town needs only earlier towns. The number of complete routes is enormous, but you never list them.',
+        conceptIds: ['subproblem-work-count', 'tabulation-fill-order'],
+      },
+      {
+        id: 'dp-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a repeated question',
+        prompt: 'Think of a task where you work out the same thing more than once, such as planning a route, splitting costs, or preparing several meals. Which answer would you save? Would you save answers as they come up, or prepare them all in advance?',
+        placeholder: 'The question that repeats is… I would save…',
+      },
+      {
+        id: 'dp-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Dynamic programming fits when small questions repeat and their best answers build the big one.',
+          'Memoization starts at the target and saves answers as they are needed.',
+          'Tabulation starts at the smallest case and fills the answers in a safe order.',
+          'The work is about the number of different questions times the choices for each.',
+          'Choose memoization to skip unneeded questions, and tabulation to avoid deep recursion.',
+        ],
+      },
+    ],
+  },
+];

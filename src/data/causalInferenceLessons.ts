@@ -1,0 +1,107 @@
+import { Lesson } from '../types/lesson';
+
+export const causalInferenceLessons: Lesson[] = [
+  {
+    id: 'causal-inference-and-confounding-variables',
+    title: 'Causal Inference & Confounding Variables',
+    subtitle: 'Fair comparisons, hidden causes, and coin flips',
+    description: 'See how a helpful program can look harmful, find the hidden cause behind the numbers, and learn when a comparison can support a causal claim.',
+    coreQuestion: 'When two things move together, how can you tell whether one causes the other?',
+    firstPrinciple: 'A cause makes a difference compared with what would have happened without it. A comparison shows that difference only when the groups are alike in everything else that affects the result.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🧭',
+    field: 'Statistics',
+    relatedCategory: 'Statistics',
+    prerequisiteConceptIds: ['conditional-probability'],
+    recommendedLessonIds: ['probability-and-bayesian-intuition', 'cognitive-biases-and-decision-traps', 'evidence-changes-belief'],
+    learningObjectives: [
+      'State a causal question as a comparison with what would have happened otherwise.',
+      'Spot a confounder by checking whether it affects both the suspected cause and the result.',
+      'Compare like with like by splitting the data on a confounder.',
+      'Explain why random assignment makes groups comparable, even for causes nobody measured.',
+      'Avoid adjusting for a step that lies between the cause and the result.',
+    ],
+    concepts: [
+      { id: 'counterfactual-comparison', label: 'What would have happened', description: 'The effect of a cause is the gap between what happened and what would have happened to the same people without it.' },
+      { id: 'confounding-variable', label: 'Confounding variable', description: 'Something that affects both the suspected cause and the result, so it can create, hide, or reverse a link between them.' },
+      { id: 'stratified-comparison', label: 'Comparing like with like', description: 'Splitting the data into groups that share a confounder’s value, then comparing inside each group.' },
+      { id: 'random-assignment', label: 'Random assignment', description: 'Letting chance decide who gets the treatment, so that no trait of the people can steer the choice.' },
+      { id: 'mediating-variable', label: 'Step in between', description: 'Something the cause changes that then changes the result. Holding it fixed hides part of the effect.' },
+    ],
+    tutorBrief: 'Start from counts and ask who ended up in each group before naming confounding. Common mistakes: thinking any third variable is a confounder, thinking more data removes confounding, and thinking you should adjust for everything. A confounder must affect both the cause and the result. Splitting the data handles only the confounders that were measured. Random assignment balances groups on average, so small trials can still be uneven by luck. The tutoring numbers are invented. Do not present them as research findings, and do not give medical advice from observational data.',
+    blocks: [
+      {
+        id: 'causal-puzzle', type: 'explain', eyebrow: 'Start with a puzzle', title: 'Did tutoring make things worse?',
+        body: 'A school offers free tutoring to 200 students, and 100 of them join. At the end of the term, 58 of the 100 tutored students pass the exam. Of the 100 students who did not join, 72 pass. It looks as if tutoring lowered the pass rate by 14 points. But the real question is different: how would the tutored students have done without tutoring? Nobody can see that directly, so we need other students to stand in for them.',
+        bullets: ['What we see: tutored students compared with other students.', 'What we want: tutored students compared with the same students, untutored.', 'The two match only if the groups were alike to begin with.'],
+      },
+      {
+        id: 'confounding-lab', type: 'interactive', eyebrow: 'Predict → manipulate', title: 'Look inside the totals',
+        body: 'The lab opens with the numbers from the puzzle. Make a guess first. The lab will then split each column by where students stood at the start of the term, and let you change who joins and what tutoring really does.',
+        visual: 'confounding-split',
+        challenge: 'After your guess, set the real effect of tutoring to 0. Can you make it look harmful, and then helpful, just by changing who joins? Then let a coin decide and explain why the two answers agree.',
+      },
+      {
+        id: 'confounder-named', type: 'explain', eyebrow: 'Name the pattern', title: 'One hidden cause, two arrows',
+        body: 'In the puzzle, 80 of the 100 tutored students started the term behind. Only 20 of the 100 untutored students did. Starting behind made students more likely to join, and it also made them less likely to pass. A variable that affects both the suspected cause and the result is called a confounder. Inside each group, tutoring helped: 50% against 40% for students who started behind, and 90% against 80% for students who started ahead.',
+        bullets: ['Arrow one: starting point → joining tutoring.', 'Arrow two: starting point → passing the exam.', 'Remove either arrow, and starting point no longer distorts the comparison.'],
+      },
+      {
+        id: 'confounder-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Find the confounder',
+        prompt: 'People who own a bike helmet have fewer heart problems than people who do not. Which of these could be a confounder?',
+        options: ['The color of the helmet', 'How much a person cycles', 'How many people were surveyed', 'Whether the helmet was bought online'],
+        correctAnswer: 'How much a person cycles',
+        explanation: 'People who cycle a lot are more likely to own a helmet, and the exercise can also protect the heart. That gives both arrows. Helmet color and where it was bought have no clear path to heart health. Survey size is not a trait of the people at all.',
+        conceptIds: ['confounding-variable'],
+      },
+      {
+        id: 'two-fixes', type: 'compare', eyebrow: 'Two ways to a fair comparison', title: 'Split the data, or flip a coin',
+        prompt: 'Both methods try to make the groups alike. They differ in which hidden causes they can handle.',
+        left: { label: 'Compare like with like', body: 'Split people by the confounder and compare inside each group. This works with data you already have. It handles only the confounders you thought of and measured.' },
+        right: { label: 'Assign by chance', body: 'Let a coin decide who gets the treatment. No trait can steer the choice, so even unmeasured traits balance out on average. Small groups can still be uneven by luck, and some experiments are unfair or impossible.' },
+      },
+      {
+        id: 'coin-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'What does the coin do?',
+        prompt: 'A school flips a coin for each of 2,000 students to decide who gets tutoring. Nobody records how motivated the students are. Why is the comparison still fair?',
+        options: [
+          'Motivation no longer affects exam results',
+          'Motivation cannot affect who gets tutoring, so both groups should have a similar mix',
+          'The coin makes every student equally motivated',
+          'With 2,000 students, any way of choosing would be fair',
+        ],
+        correctAnswer: 'Motivation cannot affect who gets tutoring, so both groups should have a similar mix',
+        explanation: 'The coin removes the arrow from motivation to tutoring. Motivated students may still do better, but they are spread across both groups. Size alone is not enough: if 2,000 students choose for themselves, the groups can still differ.',
+        conceptIds: ['random-assignment', 'counterfactual-comparison'],
+      },
+      {
+        id: 'step-between', type: 'explain', eyebrow: 'A common trap', title: 'Do not remove the effect itself',
+        body: 'It is tempting to adjust for everything you can measure. Suppose tutoring works by getting students to solve more practice problems. If you compare only students who solved the same number of problems, you remove the very thing tutoring changed. Its effect seems to vanish. Practice is not a confounder here. It is a step in between.',
+        bullets: ['Confounder: comes before the cause and affects both sides. Compare like with like.', 'Step in between: is changed by the cause. Leave it alone when you want the full effect.', 'A useful question: could the treatment have changed this?'],
+      },
+      {
+        id: 'mediator-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'What should you hold equal?',
+        prompt: 'You want the full effect of a new bus line on how many people find jobs. The bus line shortens travel time. Neighborhoods with more jobs nearby were also more likely to get the line. What should you hold equal when you compare neighborhoods?',
+        options: ['Travel time after the line opened', 'Jobs nearby before the line opened', 'Both of them', 'Neither of them'],
+        correctAnswer: 'Jobs nearby before the line opened',
+        explanation: 'Jobs nearby affected both who got the line and who found work, so it is a confounder. Shorter travel time is how the bus line helps. Holding it equal would hide part of the effect you want to measure.',
+        conceptIds: ['mediating-variable', 'confounding-variable', 'stratified-comparison'],
+      },
+      {
+        id: 'causal-reflection', type: 'reflection', eyebrow: 'Apply carefully', title: 'Question a claim you have heard',
+        prompt: 'Think of a claim such as “people who do X are more successful.” Who tends to do X in the first place? Name one trait that could affect both X and success, and describe a fairer comparison.',
+        placeholder: 'The claim is… People who do it also tend to… A fairer comparison would be…',
+      },
+      {
+        id: 'causal-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'A causal question asks what would have happened otherwise.',
+          'Before you trust a gap between two groups, ask how people ended up in each group.',
+          'A confounder affects both the suspected cause and the result. It can even reverse the apparent effect.',
+          'Splitting the data fixes the confounders you measured. Random assignment also balances the ones you did not, on average.',
+          'Do not hold equal something that the cause itself changed.',
+        ],
+      },
+    ],
+  },
+];

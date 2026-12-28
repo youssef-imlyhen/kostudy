@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const graphSearchLessons: Lesson[] = [
+  {
+    id: 'graph-search-bfs-dfs-and-shortest-paths',
+    title: 'Graph Search: BFS, DFS & Shortest Paths',
+    subtitle: 'One waiting list, three ways to choose what comes next',
+    description: 'Search a small road map by hand, change one rule, and see why breadth-first, depth-first, and Dijkstra’s search return different routes.',
+    coreQuestion: 'When many places are waiting to be explored, which one should you take next?',
+    firstPrinciple: 'A graph search keeps a list of places it has found but not explored. The rule for choosing the next one decides which route it finds.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🧭',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['network-topology', 'algorithm-state', 'worst-case-steps'],
+    recommendedLessonIds: ['structure-shapes-how-things-spread', 'sorting-makes-procedure-visible', 'algorithms-and-big-o-visualized'],
+    learningObjectives: [
+      'Describe a map, maze, or network as nodes and edges.',
+      'Predict which node breadth-first and depth-first search will take next.',
+      'Explain why breadth-first search finds a route with the fewest edges.',
+      'Choose a suitable shortest-path method when edges have different costs.',
+    ],
+    concepts: [
+      { id: 'graph-model', label: 'Graph model', description: 'A description of a situation as nodes, such as places, joined by edges, such as roads.' },
+      { id: 'search-frontier', label: 'Search frontier', description: 'The nodes a search has found but not explored. Together with a record of explored nodes, it stops the search from repeating work.' },
+      { id: 'breadth-first-layers', label: 'Breadth-first layers', description: 'Exploring all nodes one edge away, then two, and so on. The first route to a node uses the fewest edges possible.' },
+      { id: 'depth-first-backtracking', label: 'Depth-first backtracking', description: 'Following the newest option until it leads nowhere new, then returning to the most recent untried option.' },
+      { id: 'weighted-shortest-path', label: 'Weighted shortest path', description: 'The route with the smallest total edge cost. Dijkstra’s method finds it when no cost is negative.' },
+    ],
+    tutorBrief: 'Present the three searches as one loop with three selection rules: oldest, newest, and cheapest total. Ask for the next node before each step. Common misconceptions: BFS finds the fastest route even when edges have different costs; DFS finds a short route; Dijkstra takes the cheapest single edge instead of the cheapest total from the start; and a node’s cost is final when it is first found. Dijkstra’s cost is final only when the node is taken, and this needs non-negative costs. With adjacency lists, BFS and DFS take O(V + E) time. The lab stops when the goal is taken and explores neighbors alphabetically.',
+    blocks: [
+      {
+        id: 'map-as-graph', type: 'explain', eyebrow: 'First principle', title: 'Turn the map into dots and lines',
+        body: 'To plan a route, you do not need the shape of each road. You need to know which places are joined. Call each place a node and each road an edge. The result is a graph. Friend networks, web links, and mazes can be described the same way.',
+        bullets: ['Nodes are the things: places, people, or pages.', 'Edges are the connections between them.', 'An edge can carry a cost, such as minutes or dollars.'],
+      },
+      {
+        id: 'waiting-list', type: 'explain', eyebrow: 'One loop', title: 'Keep a list of what to explore',
+        body: 'Start with one place on a waiting list. Take a place from the list, then add any new neighbors you find. Repeat until you take the goal. Keep a record of the places you have taken, because a loop of roads could otherwise send you around forever.',
+        bullets: ['Breadth-first search (BFS) takes the oldest place on the list.', 'Depth-first search (DFS) takes the newest.', 'Dijkstra’s search takes the one with the smallest total cost from the start.'],
+      },
+      {
+        id: 'search-lab', type: 'interactive', eyebrow: 'Predict → step → compare', title: 'Choose the next place',
+        body: 'Pick a method and travel from A to H. At each step, tap the place you think comes next. Finish all three searches to fill in the comparison table.',
+        visual: 'graph-search',
+        challenge: 'Before you run Dijkstra, look at the road times. Can you find a route to H that is faster than the breadth-first route, even though it uses more roads?',
+      },
+      {
+        id: 'next-node-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Who is next?',
+        prompt: 'The waiting list, from oldest to newest, is B, C, D. Breadth-first search takes B and finds one new place, E. Which place does it take next?',
+        options: ['C', 'D', 'E', 'B again'],
+        correctAnswer: 'C',
+        explanation: 'E joins the newest end, so the list is C, D, E. Breadth-first search takes the oldest, C. Depth-first search would take the newest, E.',
+        conceptIds: ['search-frontier', 'breadth-first-layers'],
+      },
+      {
+        id: 'wide-or-deep', type: 'compare', eyebrow: 'Change one rule', title: 'Spread out or go deep?',
+        prompt: 'Both methods can reach every connected place. They differ in the order.',
+        left: { label: 'Breadth-first: oldest first', body: 'It takes every place one road away, then every place two roads away, and so on. When it reaches a place, no route with fewer roads exists. The list can get long when places have many neighbors.' },
+        right: { label: 'Depth-first: newest first', body: 'It follows one trail until nothing new is ahead, then backs up to the latest untried option. This suits exploring a maze or checking for loops. The first route it finds may be much longer than needed.' },
+      },
+      {
+        id: 'layer-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'What do the layers prove?',
+        prompt: 'You run breadth-first search on a friend network, starting from yourself. It has taken everyone one or two links away, and Omar was not among them. What must be true?',
+        options: ['Omar is exactly three links away', 'Omar cannot be reached', 'Omar is at least three links away, or cannot be reached', 'Omar may be two links away by another route'],
+        correctAnswer: 'Omar is at least three links away, or cannot be reached',
+        explanation: 'Breadth-first search finishes each layer before the next one. If any route of one or two links led to Omar, he would have been taken already. The search has not yet shown whether a longer route exists.',
+        conceptIds: ['breadth-first-layers'],
+      },
+      {
+        id: 'when-roads-differ', type: 'explain', eyebrow: 'Add costs', title: 'Fewest roads is not always fastest',
+        body: 'In the lab, breadth-first search reaches H in 3 roads and 16 minutes. Dijkstra’s route uses 4 roads but takes only 8 minutes. Breadth-first search counts roads and ignores their times. Dijkstra’s search adds up the time from A and always takes the smallest total.',
+        bullets: ['A waiting place’s total can still fall if a cheaper route turns up.', 'Once a place is taken, its total is final, provided no cost is negative.', 'If every road costs the same, breadth-first search already finds a cheapest route.'],
+      },
+      {
+        id: 'flight-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Plan the trip',
+        prompt: 'A direct flight takes 9 hours. Flying through Lisbon takes 3 hours and then 4 hours. Ignore time between flights. Which route does each method return?',
+        options: ['Both return the direct flight', 'Both return the Lisbon route', 'Breadth-first: Lisbon. Dijkstra: direct', 'Breadth-first: direct. Dijkstra: Lisbon'],
+        correctAnswer: 'Breadth-first: direct. Dijkstra: Lisbon',
+        explanation: 'Breadth-first search minimizes the number of flights, so it returns the single direct flight. Dijkstra’s search minimizes total hours, and 3 + 4 = 7 is less than 9.',
+        conceptIds: ['weighted-shortest-path', 'breadth-first-layers'],
+      },
+      {
+        id: 'graph-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Find a graph around you',
+        prompt: 'Choose something you could draw as a graph, such as a bus map, a group of friends, or the rooms in a building. What are its nodes and edges? Would you search for the fewest steps, the lowest cost, or any route at all?',
+        placeholder: 'The nodes are… The edges are… I would look for…',
+      },
+      {
+        id: 'graph-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'A graph keeps what matters for a route: the nodes, the edges, and sometimes the costs.',
+          'The three searches share one loop. Only the rule for choosing the next node changes.',
+          'Breadth-first search takes the oldest node and finds a route with the fewest edges.',
+          'Depth-first search takes the newest node and backs up at dead ends. Its route may be long.',
+          'Dijkstra’s search takes the smallest total cost and finds the cheapest route when no cost is negative.',
+        ],
+      },
+    ],
+  },
+];

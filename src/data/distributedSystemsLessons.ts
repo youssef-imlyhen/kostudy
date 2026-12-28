@@ -1,0 +1,111 @@
+import { Lesson } from '../types/lesson';
+
+export const distributedSystemsLessons: Lesson[] = [
+  {
+    id: 'distributed-systems-and-consensus-intuition',
+    title: 'Distributed Systems & Consensus Intuition',
+    subtitle: 'Silent servers, majority votes, and promises that survive a crash',
+    description: 'Cut a group of servers in two, find the number of votes that keeps them in agreement, and see why a confirmed booking survives when its leader crashes.',
+    coreQuestion: 'How can several computers act like one reliable computer when any of them may crash or go silent?',
+    firstPrinciple: 'Any two majorities of the same group share at least one member. If every decision needs a majority, two conflicting decisions would need the same server to vote twice, and it refuses.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🗳️',
+    field: 'Computer Science',
+    relatedCategory: 'Distributed Systems',
+    prerequisiteConceptIds: ['network-topology'],
+    recommendedLessonIds: ['structure-shapes-how-things-spread', 'cryptography-and-public-key-math', 'game-theory-and-nash-equilibrium-in-daily-decisions'],
+    learningObjectives: [
+      'Explain why a silent server may be crashed, slow, or cut off.',
+      'Work out how many votes a cluster needs and how many servers it can lose.',
+      'Use the shared server in two majorities to explain why decisions do not conflict.',
+      'Predict whether an entry survives when the leader crashes.',
+    ],
+    concepts: [
+      { id: 'silence-ambiguity', label: 'Ambiguous silence', description: 'A missing reply does not tell you whether the other server crashed, is slow, or cannot be reached.' },
+      { id: 'majority-quorum', label: 'Majority quorum', description: 'A quorum is the number of votes a decision needs. A majority quorum is more than half of all servers, including the ones that are down.' },
+      { id: 'quorum-overlap', label: 'Overlapping majorities', description: 'Any two majorities of the same group share at least one server, which carries knowledge from one decision to the next.' },
+      { id: 'replicated-log', label: 'Replicated log', description: 'A numbered list of entries copied to every server, so that all of them apply the same changes in the same order.' },
+      { id: 'safety-before-progress', label: 'Safety before progress', description: 'When there are not enough votes, the cluster waits instead of risking two different answers.' },
+    ],
+    tutorBrief: 'This lesson teaches crash-tolerant consensus in the style of Raft. Keep one story: servers that sell seat 12. The most common error is to count a majority of the servers that are still running. It is always a majority of the full cluster, because the missing servers may be running and voting elsewhere. A second error is to expect a cluster to keep working on both sides of a split. In the lab, 3 of 5 is the smallest safe count; 4 or 5 of 5 is also safe but survives fewer failures. Six servers need 4 votes and can lose 2, the same as five. An unconfirmed booking can survive or be dropped, and both are correct. If the learner goes deeper: real Raft numbers its elections with terms, servers compare the term of the last entry before the length of the log, and a new leader does not count copies of an older leader’s entry as confirmed until it has also confirmed an entry of its own. The lab avoids this case by using one new entry. No deterministic algorithm can guarantee a decision in every run if messages may be delayed without limit and even one server may crash (the FLP result); real systems stay safe and use timeouts to make progress in practice. Lying servers need a different kind of protocol.',
+    blocks: [
+      {
+        id: 'silent-server', type: 'explain', eyebrow: 'First principle', title: 'Silence does not explain itself',
+        body: 'A theater sells tickets from two servers, so that one can take over if the other fails. Ana asks server A for seat 12. Server A sends a message to server B, “Is seat 12 still open?”, and no answer comes. Perhaps B has crashed. Perhaps B is slow. Perhaps the cable between them is broken and B is selling seat 12 to Ben right now.',
+        bullets: ['From A’s side, all three cases look the same.', 'Waiting longer makes a crash more likely, but it never proves it.', 'If each server decides alone, both can sell the same seat. This is often called split brain.'],
+      },
+      {
+        id: 'silence-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'A rule that sounds reasonable',
+        prompt: 'The theater adds a rule: “If the other server is silent for 30 seconds, sell alone.” What can still go wrong?',
+        options: ['The connection breaks, both servers wait 30 seconds, and both sell seat 12', 'Nothing, because 30 seconds is long enough to be sure', 'Only slower sales, because the two servers cannot disagree', 'The servers can disagree, but only if one of them has crashed'],
+        correctAnswer: 'The connection breaks, both servers wait 30 seconds, and both sell seat 12',
+        explanation: 'Both servers follow the rule correctly and still sell the seat twice. A longer wait does not help, because a broken connection can last longer than any limit you choose.',
+        conceptIds: ['silence-ambiguity'],
+      },
+      {
+        id: 'one-vote-each', type: 'explain', eyebrow: 'Build the rule', title: 'Give every server one vote',
+        body: 'The theater now uses five servers. To sell a seat, a server must collect votes from the group. Each server votes only once for each seat and writes its vote down, so that it remembers after a restart. The open question is how many votes a sale should need. If the number is too low, two groups can sell the same seat. If it is too high, one broken server stops all sales.',
+        bullets: ['The group of servers is called a cluster.', 'The number of votes needed is called a quorum.', 'You will look for the best number in the lab.'],
+      },
+      {
+        id: 'write-then-promise', type: 'explain', eyebrow: 'Build the rule', title: 'Write it down before you promise',
+        body: 'Voting on every seat separately would be slow, so the servers elect a leader. The leader puts each booking into a numbered list called a log and sends copies to the others. It tells the customer “confirmed” only when enough servers have stored the entry. Each server applies the list in order, so all of them reach the same result.',
+        bullets: ['Order matters. “Ana books, Ben books” and “Ben books, Ana books” give the seat to different people.', 'If the leader goes silent, another server asks for votes to replace it.', 'A server refuses to vote for a candidate whose log is behind its own.'],
+      },
+      {
+        id: 'consensus-lab', type: 'interactive', eyebrow: 'Predict → test → break', title: 'Split the servers, then lose the leader',
+        body: 'In “Split the network”, move servers between the two sides and change the number of votes needed. In “Lose the leader”, decide who stored Ana’s booking, crash some servers, and hold an election.',
+        visual: 'consensus-votes',
+        challenge: 'Find the smallest number of votes that is safe in every split of five servers. Predict how many failures a sixth server would let you survive, then check. Next, open “Lose the leader” and try to make a confirmed booking disappear.',
+      },
+      {
+        id: 'why-majorities', type: 'explain', eyebrow: 'Why it works', title: 'Two majorities always meet',
+        body: 'With five servers, a sale needs three votes. Suppose Ana has three votes and Ben has three votes for the same seat. That makes six votes from five servers, so at least one server voted twice. No server does that, so the second sale cannot happen. The same idea protects a confirmed booking. Three servers stored it, and a new leader needs three votes. At least one voter has the booking, and it refuses any candidate without it.',
+        bullets: ['A majority is more than half of all servers, not of the ones that still answer.', 'Five servers need 3 votes and can lose 2. Six need 4 votes and can also lose only 2.', 'This is why clusters often have an odd number of servers.'],
+      },
+      {
+        id: 'four-server-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'A cluster of four',
+        prompt: 'A cluster has four servers. What is the smallest number of votes that can never allow two conflicting decisions?',
+        options: ['1', '2', '3', '4'],
+        correctAnswer: '3',
+        explanation: 'With 2 votes, the cluster can split into two pairs and both can decide. With 3, a second group would need three more servers, but only one is left. Needing all 4 is also safe, but then one crash stops everything.',
+        conceptIds: ['majority-quorum', 'quorum-overlap'],
+      },
+      {
+        id: 'wait-or-answer', type: 'compare', eyebrow: 'See the price', title: 'What should the smaller side do?',
+        prompt: 'Five servers split into a group of three and a group of two. A customer reaches the group of two.',
+        left: { label: 'Wait', body: 'The two servers refuse to sell until the network is repaired. The customer is annoyed, but no seat is sold twice. Consensus systems make this choice, and it fits seats, money, and locks.' },
+        right: { label: 'Answer anyway', body: 'The two servers accept the request and compare notes later. The customer is happy now, but the two sides may disagree and someone must resolve it. This can fit a shopping cart or a “like” counter.' },
+      },
+      {
+        id: 'unconfirmed-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'The screen that never loaded',
+        prompt: 'In a five-server cluster, the leader and one other server store Ana’s booking. Then the leader crashes before Ana sees any confirmation. What should Ana assume?',
+        options: ['The booking is lost, because fewer than three servers stored it', 'The booking is safe, because the leader stored it', 'The booking may survive or be dropped, so she should check', 'The booking is safe, because a second server stored it'],
+        correctAnswer: 'The booking may survive or be dropped, so she should check',
+        explanation: 'If the server with the booking becomes leader, the booking survives. If another server collects three votes first, the booking is dropped. The cluster only promises to keep what it has confirmed.',
+        conceptIds: ['replicated-log', 'quorum-overlap'],
+      },
+      {
+        id: 'consensus-limits', type: 'explain', eyebrow: 'Test the limits', title: 'What the vote does not solve',
+        body: 'Paxos and Raft are two well-known algorithms built on this idea. One example is etcd, the store where Kubernetes keeps its cluster data, which uses Raft. These algorithms protect you from servers that stop and messages that get lost or delayed. They do not protect you from everything.',
+        bullets: ['Elections can tie. Raft makes each server wait a random time before it asks for votes, so ties are rare.', 'Every decision needs messages to a majority. Servers that are far apart make each decision slower.', 'A server that lies can break these rules. Handling up to f liars usually takes at least 3f + 1 servers, while handling f crashes takes 2f + 1.'],
+      },
+      {
+        id: 'consensus-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Wait or answer?',
+        prompt: 'Think of an app or a group of people that shares information you rely on. What happens when part of it cannot be reached? Should that part wait, or answer and fix disagreements later?',
+        placeholder: 'I rely on… If part of it is cut off, it should… because a wrong answer would…',
+      },
+      {
+        id: 'consensus-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'Silence does not tell you whether a server crashed, is slow, or is cut off.',
+          'Count a majority of the whole cluster, not of the servers that answer.',
+          'Two majorities always share a server, so two conflicting decisions cannot both pass.',
+          'Store an entry on a majority first, then promise it.',
+          'Without a majority, waiting is the price of never giving two different answers.',
+        ],
+      },
+    ],
+  },
+];
