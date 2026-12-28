@@ -46,6 +46,7 @@ import { hashTableLessons } from './hashTableLessons';
 import { fluidDynamicsLessons } from './fluidDynamicsLessons';
 import { inflationLessons } from './inflationLessons';
 import { errorCorrectionLessons } from './errorCorrectionLessons';
+import { abTestingLessons } from './abTestingLessons';
 
 export const crossDomainLessons = [
   ...scienceLessons,
@@ -96,4 +97,5 @@ export const crossDomainLessons = [
   ...fluidDynamicsLessons,
   ...inflationLessons,
   ...errorCorrectionLessons,
+  ...abTestingLessons,
 ];

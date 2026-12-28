@@ -72,7 +72,8 @@ export type LessonVisualId =
   | 'hash-table'
   | 'fluid-flow'
   | 'inflation-basket'
-  | 'error-correction';
+  | 'error-correction'
+  | 'ab-test';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 

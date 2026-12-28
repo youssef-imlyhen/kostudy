@@ -2845,5 +2845,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "0101",
     "explanation": "Check 1 has two 1s and passes. Checks 2 and 4 have three 1s each and fail. 2 + 4 = 6, so bit 6 is wrong. The repaired word is 0100101, and its bits 3, 5, 6, 7 are 0101. Reading the data without the repair would give 0111.",
     "difficulty": "hard"
+  },
+  {
+    "id": "stats_abtest_1",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "An online shop tests a new checkout page against the old one. The test was planned well and ends with p = 0.02. What does this number mean?",
+    "options": [
+      "If both pages worked equally well, a gap at least this large would appear in about 2% of tests",
+      "There is a 2% chance that both pages work equally well",
+      "There is a 98% chance that the result will repeat in a new test",
+      "The new page increases sales by 2%"
+    ],
+    "correctAnswer": "If both pages worked equally well, a gap at least this large would appear in about 2% of tests",
+    "explanation": "A p-value describes how unusual the result would be if there were no real difference. It is not the chance that there is no difference, and it does not predict how often a new test will succeed. The size of the improvement is a separate number.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "stats_abtest_2",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "To find an increase in sign-ups from 10% to 12% with 80% power, a test needs about 3,840 visitors per page. A team has time for only 1,000 per page, which gives about 30% power. The test ends with p = 0.25. What is the best conclusion?",
+    "options": [
+      "The new page does not increase sign-ups",
+      "The new page increases sign-ups, but only a little",
+      "The test cannot rule out this increase, because it would miss it about 70% of the time",
+      "There is a 25% chance that the new page is better"
+    ],
+    "correctAnswer": "The test cannot rule out this increase, because it would miss it about 70% of the time",
+    "explanation": "Power of 30% means that 7 out of 10 such tests would miss a real increase from 10% to 12%. A result without a winner is therefore expected in either case. The team needs more visitors, or must look for a larger effect.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_abtest_3",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A test is planned for four weeks. On day 6, the dashboard shows p = 0.03 for the first time. A colleague wants to stop and announce the winner. No early stopping was planned. What should the team do?",
+    "options": [
+      "Stop, because p is below 0.05",
+      "Continue to the planned end and judge the result then",
+      "Continue only until p is below 0.01, and then stop",
+      "Stop, and report the p-value from day 5 as well"
+    ],
+    "correctAnswer": "Continue to the planned end and judge the result then",
+    "explanation": "The gap moves up and down by luck, so frequent checks often find a moment with a low p-value, even if the pages are identical. The 5% false alarm rate holds for one planned look. Waiting for 0.01 instead still lets luck choose the moment, and that line was not planned either.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "stats_abtest_4",
+    "type": "multiple-choice",
+    "category": "Statistics",
+    "question": "A team compares two pages on five measures. They want at most a 5% chance of any false winner, so they divide 0.05 by the number of comparisons. The p-values are 0.030, 0.008, 0.200, 0.045, and 0.012. How many measures show a clear difference?",
+    "options": [
+      "None",
+      "One",
+      "Two",
+      "Four"
+    ],
+    "correctAnswer": "One",
+    "explanation": "The stricter line is 0.05 ÷ 5 = 0.01. Only 0.008 is below it. The value 0.012 is close, but it does not pass. With the usual line of 0.05, four measures would seem to be winners, but five comparisons give luck five chances.",
+    "difficulty": "hard"
   }
 ];

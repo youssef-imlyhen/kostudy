@@ -267,6 +267,10 @@ export const questionConceptMap: Record<string, string[]> = {
   info_ecc_2: ['code-minimum-distance'],
   info_ecc_3: ['nearest-codeword-decoding', 'hamming-distance'],
   info_ecc_4: ['overlapping-parity-checks', 'parity-bit'],
+  stats_abtest_1: ['p-value'],
+  stats_abtest_2: ['statistical-power', 'planned-sample-size'],
+  stats_abtest_3: ['optional-stopping'],
+  stats_abtest_4: ['multiple-comparisons', 'p-value'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

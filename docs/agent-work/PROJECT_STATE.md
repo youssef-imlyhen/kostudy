@@ -50,3 +50,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `fluid-dynamics-continuity-bernoulli-lesson.md` — new lesson, `fluid-flow` lab, and four practice questions (`verification`)
 - `inflation-real-nominal-purchasing-power-lesson.md` — new lesson, `inflation-basket` lab, and four practice questions (`verification`)
 - `error-correcting-codes-parity-hamming-lesson.md` — new lesson, `error-correction` lab, and four practice questions (`verification`)
+- `ab-testing-power-p-hacking-lesson.md` — new lesson, `ab-test` lab, and four practice questions (`verification`)
