@@ -251,6 +251,10 @@ export const questionConceptMap: Record<string, string[]> = {
   stats_markov_2: ['flow-balance', 'steady-state-distribution'],
   stats_markov_3: ['markov-property'],
   stats_markov_4: ['chain-convergence', 'steady-state-distribution'],
+  cs_hash_1: ['hash-function', 'hash-collision'],
+  cs_hash_2: ['collision-resolution', 'hash-collision'],
+  cs_hash_3: ['load-factor', 'collision-resolution'],
+  cs_hash_4: ['table-resizing'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

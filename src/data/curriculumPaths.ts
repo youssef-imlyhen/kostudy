@@ -68,7 +68,7 @@ export const curriculumPaths: CurriculumPath[] = [
   {
     id: 'boundaries-counterexamples-stability',
     title: 'Boundaries, counterexamples, and stability',
-    description: 'Study what changes at a boundary: bound versus escape and the energy that decides it, damped versus amplified feedback, valid versus invalid inference, manageable versus rapidly growing work, when saving answers removes repeated work, when an index helps or hurts, and when rounding stops being harmless.',
+    description: 'Study what changes at a boundary: bound versus escape and the energy that decides it, damped versus amplified feedback, valid versus invalid inference, manageable versus rapidly growing work, when saving answers removes repeated work, when a hash table gets too crowded, when an index helps or hurts, and when rounding stops being harmless.',
     lessonIds: [
       'orbits-are-falling-sideways',
       'orbital-mechanics-kepler-laws-and-gravity-wells',
@@ -81,11 +81,12 @@ export const curriculumPaths: CurriculumPath[] = [
       'efficiency-is-how-work-scales',
       'algorithms-and-big-o-visualized',
       'dynamic-programming-memoization-vs-tabulation',
+      'hash-tables-collisions-and-load-factor',
       'database-indexing-and-b-tree-search',
       'floating-point-numbers-and-precision-pitfalls',
       'cryptography-and-public-key-math',
     ],
-    outcome: 'Identify qualitative boundaries, construct decisive counterexamples, recognize repeated work that can be saved, predict where limited precision fails, and compare how systems change as parameters or input size grow.',
+    outcome: 'Identify qualitative boundaries, construct decisive counterexamples, recognize repeated work that can be saved, judge when a table must grow, predict where limited precision fails, and compare how systems change as parameters or input size grow.',
   },
 
   {

@@ -46,3 +46,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `queueing-theory-littles-law-bottlenecks-lesson.md` — new lesson, `queue-flow` lab, and four practice questions (`verification`)
 - `attention-transformers-intuition-lesson.md` — new lesson, `attention-heads` lab, and four practice questions (`verification`)
 - `markov-chains-steady-state-lesson.md` — new lesson, `markov-chain` lab, and four practice questions (`verification`)
+- `hash-tables-collisions-load-factor-lesson.md` — new lesson, `hash-table` lab, and four practice questions (`verification`)

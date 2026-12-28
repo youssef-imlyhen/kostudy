@@ -1,0 +1,101 @@
+import { Lesson } from '../types/lesson';
+
+export const hashTableLessons: Lesson[] = [
+  {
+    id: 'hash-tables-collisions-and-load-factor',
+    title: 'Hash Tables, Collisions & Load Factor',
+    subtitle: 'Find a key by calculating where it should be',
+    description: 'Place words in a small hash table, handle collisions in two ways, watch searches slow down as the table fills, and see why growing by doubling is cheap.',
+    coreQuestion: 'How can a program find one key among millions without searching through them?',
+    firstPrinciple: 'A hash table turns a key into a slot number, so a search starts in the right place. It stays fast only while few keys compete for the same slots.',
+    durationMinutes: 17,
+    difficulty: 'intermediate',
+    emoji: '🗄️',
+    field: 'Computer Science',
+    relatedCategory: 'Computer Science',
+    prerequisiteConceptIds: ['worst-case-steps', 'work-growth'],
+    recommendedLessonIds: ['algorithms-and-big-o-visualized', 'database-indexing-and-b-tree-search', 'dynamic-programming-memoization-vs-tabulation'],
+    learningObjectives: [
+      'Use a hash function and a remainder to find the slot for a key.',
+      'Resolve a collision with a chain and with linear probing.',
+      'Predict how the load factor changes the cost of a search.',
+      'Explain why doubling the table keeps the average cost of adding a key low.',
+    ],
+    concepts: [
+      { id: 'hash-function', label: 'Hash function', description: 'A fixed rule that turns a key into a number. The remainder after dividing by the number of slots gives the slot.' },
+      { id: 'hash-collision', label: 'Collision', description: 'Two different keys that belong to the same slot. With more possible keys than slots, collisions cannot be ruled out.' },
+      { id: 'collision-resolution', label: 'Collision resolution', description: 'A rule for storing and finding keys that share a slot, such as a chain in the slot or a move to the next empty slot.' },
+      { id: 'load-factor', label: 'Load factor', description: 'The number of keys divided by the number of slots. It sets how crowded the table is and how long searches take.' },
+      { id: 'table-resizing', label: 'Table resizing', description: 'Moving all keys to a table with more slots when the load factor gets too high. Every slot number is calculated again.' },
+    ],
+    tutorBrief: 'Ask for the slot before showing it. The lab uses the letter sum (a = 1 to z = 26) and 8 slots: cat 24 → 0, dog 26 → 2, owl 50 → 2, bee 12 → 4, hen 27 → 3. With linear probing, owl moves to slot 3, which pushes hen to slot 5. A search for the missing word ant (35 → 3) compares 1 key with chains and 3 with probing. In the 64-slot experiment, a search for a missing key compares on average 1.3 keys at 50% load, 5.1 at 75%, and 20.3 at 94% with probing. With chains it equals the load factor. In the growth experiment with a 75% limit, 200 keys cause 378 copies with doubling and 3,366 when adding 8 slots at a time. Common misconceptions: a good hash function prevents all collisions; a collision overwrites or loses a key; the slot alone proves that the key was found; the total number of keys sets the search time, not the load factor; and keys keep their slot when the table grows. Constant time is an average that needs a hash function that spreads keys well. In the worst case, all keys share one slot and a search checks them all. Languages differ in methods and limits: Java’s HashMap uses chains and a default limit of 75%, and Python’s dict uses a form of probing that is not linear.',
+    blocks: [
+      {
+        id: 'calculate-the-place', type: 'explain', eyebrow: 'First principle', title: 'Calculate the place',
+        body: 'You look for “owl” in an unsorted list of a million words. You may have to check every one. A hash table avoids this with a rule that turns each word into a number. Here is a simple rule: count a as 1, b as 2, and so on, then add the letters. “owl” gives 15 + 23 + 12 = 50. The table has 8 slots, numbered 0 to 7. Divide 50 by 8, and the remainder is 2. So “owl” belongs in slot 2.',
+        bullets: ['The rule is called a hash function. The word is the key.', 'The same key always gives the same slot, so you can find it again.', 'The work does not depend on how many other keys are stored.'],
+      },
+      {
+        id: 'two-keys-one-slot', type: 'explain', eyebrow: 'The problem', title: 'Two keys, one slot',
+        body: '“dog” gives 4 + 15 + 7 = 26, and 26 divided by 8 also leaves 2. Now “dog” and “owl” belong to the same slot. This is a collision. It is not an error: there are far more possible words than slots, so some must share. The table needs a rule for this case. Here are two common ones.',
+        bullets: ['Chains: each slot holds a list, and the new key joins that list.', 'Linear probing: each slot holds one key, and the new key moves on to the next empty slot.', 'Both store the key itself, so a search can check that it found the right one.'],
+      },
+      {
+        id: 'hash-lab', type: 'interactive', eyebrow: 'Predict → place → compare', title: 'Fill a hash table',
+        body: 'First, place five words and then search for one. Switch between chains and linear probing to compare the same words. Next, fill a table with 64 slots and watch the cost of a search. Last, find out what it costs to grow.',
+        visual: 'hash-table',
+        challenge: 'In the first experiment, “hen” belongs to slot 3. With linear probing, it ends up in slot 5. Explain how “owl” caused this, although “owl” belongs to slot 2.',
+      },
+      {
+        id: 'same-letters-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Same letters, new word',
+        prompt: 'A table uses the letter sum from the lab. It holds only “cat”, in slot 0. You search for “act”. What happens?',
+        options: ['It finds “cat” and reports a match', 'It goes to slot 0, compares the keys, and reports that “act” is missing', 'It goes to another slot, because the letters are in a different order', 'It checks all 8 slots to be sure'],
+        correctAnswer: 'It goes to slot 0, compares the keys, and reports that “act” is missing',
+        explanation: 'The letter sum ignores order, so “act” and “cat” both give 24 and share slot 0. The slot only says where to look. Comparing the keys shows that they are different.',
+        conceptIds: ['hash-function', 'hash-collision'],
+      },
+      {
+        id: 'chain-or-probe', type: 'compare', eyebrow: 'Weigh the methods', title: 'Make a list or move on?',
+        prompt: 'Both methods work well in a table with enough empty slots. They differ when it gets crowded.',
+        left: { label: 'Chains', body: 'Only keys that belong to the same slot get in each other’s way. The table can even hold more keys than slots. The cost is extra memory for the lists, and following them can be slower than reading neighboring slots.' },
+        right: { label: 'Linear probing', body: 'All keys sit in the table itself, and neighboring slots are fast to read. But full slots join into runs, and keys from different slots block each other. The table must always keep some slots empty.' },
+      },
+      {
+        id: 'size-or-load-check', type: 'checkpoint', eyebrow: 'Retrieval check', title: 'Small table, big table',
+        prompt: 'Table A has 750 keys in 1,000 slots. Table B has 750,000 keys in 1,000,000 slots. Both use chains and spread their keys well. You search for a key that is missing. Which table compares more keys on average?',
+        options: ['Table B, about 1,000 times as many', 'Table B, about twice as many', 'Table A, because it has fewer slots', 'Neither: both compare about 0.75 keys'],
+        correctAnswer: 'Neither: both compare about 0.75 keys',
+        explanation: 'The average chain length is keys divided by slots, and that is 0.75 in both tables. The load factor sets the cost, not the number of keys. This is why a hash table can stay fast at any size.',
+        conceptIds: ['load-factor', 'collision-resolution'],
+      },
+      {
+        id: 'grow-in-time', type: 'explain', eyebrow: 'Keep it fast', title: 'Grow before it gets crowded',
+        body: 'The load factor is keys divided by slots. When it passes a chosen limit, the table moves to a bigger one. This takes time, because every key must be placed again. With 8 slots, “dog” and “owl” share slot 2. With 16 slots, 26 leaves 10 and 50 leaves 2, so they separate. In the lab, doubling needed 378 copies for 200 keys. Adding 8 slots at a time needed 3,366.',
+        bullets: ['One move is slow, but doubling makes moves rare. The average stays low.', 'More empty slots mean faster searches and more memory.', 'A bigger table does not help if the hash function sends most keys to the same number.'],
+      },
+      {
+        id: 'new-slots-check', type: 'checkpoint', eyebrow: 'Transfer check', title: 'Can the keys stay put?',
+        prompt: 'A table grows from 8 slots to 16. A programmer wants to save time and copies each key to the same slot number as before. The key “hen” has the hash number 27. What goes wrong?',
+        options: ['Searches for “hen” now start at slot 11, but it was copied to slot 3', 'Nothing: 27 leaves the same remainder in both tables', 'The hash number of “hen” changes from 27 to 54', 'The new table is full right away'],
+        correctAnswer: 'Searches for “hen” now start at slot 11, but it was copied to slot 3',
+        explanation: '27 divided by 8 leaves 3, but 27 divided by 16 leaves 11. The hash number stays the same and the remainder changes. So each key must be placed again with the new number of slots.',
+        conceptIds: ['table-resizing', 'hash-function'],
+      },
+      {
+        id: 'hash-reflection', type: 'reflection', eyebrow: 'Apply it', title: 'Hash table or sorted list?',
+        prompt: 'A hash table finds one exact key quickly, but it scatters keys in no useful order. Think of an app you use. Name one search that suits a hash table, and one that needs sorted data, such as “all messages from last week”.',
+        placeholder: 'A hash table suits… because… Sorted data is better for…',
+      },
+      {
+        id: 'hash-carry', type: 'takeaways', eyebrow: 'Carry forward', title: 'What should survive the lesson',
+        items: [
+          'A hash function turns a key into a number, and the remainder gives the slot.',
+          'Collisions are normal. The table stores the keys themselves, so it can tell them apart.',
+          'Chains put colliding keys in a list. Linear probing moves them to the next empty slot.',
+          'The load factor, not the number of keys, sets the average cost. Probing gets slow quickly when the table is almost full.',
+          'Doubling makes moves rare, so adding a key stays cheap on average, even though a single move is slow.',
+        ],
+      },
+    ],
+  },
+];

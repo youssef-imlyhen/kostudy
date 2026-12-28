@@ -2605,5 +2605,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "It depends on whether the number of turns is even or odd",
     "explanation": "Each move goes from an odd square to an even one, or back. After an even number of turns, the token is on 1 or 3, with 50% each. After an odd number, it is on 2 or 4. Shares of 25% each would stay the same, but this start never settles there. A small chance to stay in place would break the rhythm.",
     "difficulty": "hard"
+  },
+  {
+    "id": "cs_hash_1",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "An archive has 10 shelves, numbered 0 to 9. Each folder goes on the shelf that matches the last digit of its number. Which two folders collide?",
+    "options": [
+      "370 and 37",
+      "4837 and 4838",
+      "4837 and 127",
+      "12 and 21"
+    ],
+    "correctAnswer": "4837 and 127",
+    "explanation": "The last digit is the remainder after dividing by 10. Both 4837 and 127 end in 7, so both belong on shelf 7. Numbers that look alike, such as 4837 and 4838, can still go to different shelves.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "cs_hash_2",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A table has 10 slots, numbered 0 to 9, and uses linear probing. The slot for a number is its last digit. You add 23, 44, 33, and 54, in this order. Where does 54 end up?",
+    "options": [
+      "Slot 4",
+      "Slot 5",
+      "Slot 6",
+      "Slot 7"
+    ],
+    "correctAnswer": "Slot 6",
+    "explanation": "23 takes slot 3 and 44 takes slot 4. 33 finds slots 3 and 4 full, so it takes slot 5. 54 starts at slot 4, finds 4 and 5 full, and takes slot 6. Slot 5 was blocked by 33, a number that does not even belong to slot 4.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_hash_3",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "An app keeps 900 contacts in a hash table with 100 slots and chains. The contacts are spread evenly, but searches are slower than they should be. Which change helps most?",
+    "options": [
+      "Move the contacts to a table with 1,200 slots",
+      "Add the contacts again in alphabetical order",
+      "Use a hash function with larger numbers, but keep the 100 slots",
+      "Remove the 10 longest names"
+    ],
+    "correctAnswer": "Move the contacts to a table with 1,200 slots",
+    "explanation": "With 900 keys in 100 slots, the load factor is 9, so an average chain holds 9 contacts. With 1,200 slots, it falls to 0.75. A new hash function cannot help here: the keys are already spread evenly, and 900 keys in 100 slots always average 9 per slot.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cs_hash_4",
+    "type": "multiple-choice",
+    "category": "Computer Science",
+    "question": "A game keeps its players in a hash table that doubles its slots whenever it is full. Adding a player is almost always instant. But when the table was full with 1 million players, one add took 80 ms. Players keep joining. What should you expect next?",
+    "options": [
+      "Every add takes about 80 ms from now on",
+      "No more slow adds, because the table is now large enough",
+      "About 1 million fast adds, then one that takes about 80 ms",
+      "About 1 million fast adds, then one that takes about 160 ms"
+    ],
+    "correctAnswer": "About 1 million fast adds, then one that takes about 160 ms",
+    "explanation": "The slow add moved all 1 million players to a table with 2 million slots. That leaves room for 1 million more. The next move must place 2 million players, so it takes about twice as long. Slow adds get longer but also rarer, so the average cost per add stays low.",
+    "difficulty": "hard"
   }
 ];

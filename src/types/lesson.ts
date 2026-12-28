@@ -68,7 +68,8 @@ export type LessonVisualId =
   | 'voting-rules'
   | 'queue-flow'
   | 'attention-heads'
-  | 'markov-chain';
+  | 'markov-chain'
+  | 'hash-table';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
