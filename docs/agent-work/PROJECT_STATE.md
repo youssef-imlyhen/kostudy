@@ -42,3 +42,4 @@ Maintain and extend the interactive learning engine and connect useful labs to t
 - `optics-refraction-snell-lenses-lesson.md` — new lesson, `refraction-lens` lab, and four practice questions (`verification`)
 - `orbital-mechanics-kepler-gravity-wells-lesson.md` — new lesson, `kepler-orbit` lab, and four practice questions (`verification`)
 - `circuits-ohm-dividers-rc-filters-lesson.md` — new lesson, `divider-filter` lab, and four practice questions (`verification`)
+- `voting-systems-arrow-impossibility-lesson.md` — new lesson, `voting-rules` lab, and four practice questions (`verification`)

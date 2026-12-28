@@ -235,6 +235,10 @@ export const questionConceptMap: Record<string, string[]> = {
   physics_circuits_2: ['voltage-divider', 'divider-loading'],
   physics_circuits_3: ['rc-time-constant'],
   physics_circuits_4: ['rc-cutoff', 'voltage-divider'],
+  game_voting_1: ['voting-rule-choice', 'condorcet-winner'],
+  game_voting_2: ['majority-cycle'],
+  game_voting_3: ['irrelevant-alternatives'],
+  game_voting_4: ['arrow-conditions', 'irrelevant-alternatives'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

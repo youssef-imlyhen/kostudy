@@ -2365,5 +2365,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "Almost a constant 2 V, with a ripple of about 0.01 V",
     "explanation": "Treat the two parts of the input separately. A constant voltage has a frequency of zero, so the capacitor charges to the full 2 V. At 100 times the cutoff, only about 1/100 of the wave gets through. Taking the output across the resistor would do the opposite and remove the constant part.",
     "difficulty": "hard"
+  },
+  {
+    "id": "game_voting_1",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "A team of 21 people orders food. Nine rank pizza, tacos, curry. Seven rank curry, tacos, pizza. Five rank tacos, curry, pizza. Which statement is true?",
+    "options": [
+      "Pizza has the most first choices, and it also beats tacos one against one",
+      "Tacos have the fewest first choices, but they beat each other option one against one",
+      "Curry has the most first choices, but it loses to pizza one against one",
+      "No option beats both of the others one against one"
+    ],
+    "correctAnswer": "Tacos have the fewest first choices, but they beat each other option one against one",
+    "explanation": "Tacos beat pizza 12 to 9, because the last two groups rank them higher. They beat curry 14 to 7, because the first and last groups do. Pizza has the most first choices, 9, but it loses both of its pairs. The choice of rule decides which of these facts counts.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "game_voting_2",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "In a committee, a majority prefers plan A to plan B, a majority prefers B to C, and a majority prefers C to A. The chair holds two votes: first between two plans, then between the winner and the third plan. Everyone votes honestly. Which plans can the chair make win by choosing the first pair?",
+    "options": [
+      "Only A, because it wins the first comparison",
+      "Only the plan with the most first choices",
+      "Any of the three plans",
+      "None, because a cycle always ends in a tie"
+    ],
+    "correctAnswer": "Any of the three plans",
+    "explanation": "The plan that joins last wins if it beats the winner of the first vote. Start with B against C: B wins and then loses to A. Start with A against C: C wins and then loses to B. Start with A against B: A wins and then loses to C. In a cycle, the agenda decides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_voting_3",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "Voters give 2 points to their first choice and 1 point to their second. Three voters rank A, B, C, and two rank B, C, A. B wins with 7 points, and A has 6. Then the two voters move C to last place, so they rank B, A, C. Now A has 8 points and B has 7. What does this show?",
+    "options": [
+      "The two voters changed their minds about A and B",
+      "The points were added incorrectly, because A cannot gain support",
+      "A majority preferred B to A before the change",
+      "The order of A and B changed only because C moved"
+    ],
+    "correctAnswer": "The order of A and B changed only because C moved",
+    "explanation": "The two voters prefer B to A in both cases, and the three voters prefer A to B in both cases. Only the place of C is different, but that gives A two more points. So the points rule does not meet the independence condition. A majority of 3 to 2 preferred A to B all the time.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "game_voting_4",
+    "type": "multiple-choice",
+    "category": "Game Theory",
+    "question": "A company sells a voting rule for ranked ballots with four options. It says that the rule always gives a full group ranking, always follows a unanimous preference, and never lets one voter decide everything. Suppose all of this is true. What does Arrow’s theorem tell you?",
+    "options": [
+      "For some ballots, the group’s order of two options depends on where voters place another option",
+      "The rule must produce a majority cycle for some ballots",
+      "The company must be wrong, because no rule can have these three properties",
+      "The rule gives an unfair result in every election"
+    ],
+    "correctAnswer": "For some ballots, the group’s order of two options depends on where voters place another option",
+    "explanation": "The three properties are possible together. A points rule has all of them. The theorem says that they cannot be combined with independence, so independence must fail for some ballots. It does not say how often this happens, and it does not say that every result is unfair.",
+    "difficulty": "hard"
   }
 ];

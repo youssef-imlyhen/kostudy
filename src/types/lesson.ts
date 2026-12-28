@@ -64,7 +64,8 @@ export type LessonVisualId =
   | 'epidemic-sir'
   | 'refraction-lens'
   | 'kepler-orbit'
-  | 'divider-filter';
+  | 'divider-filter'
+  | 'voting-rules';
 export type LessonSourceType = 'article' | 'youtube' | 'video' | 'audio' | 'pdf' | 'image' | 'book' | 'other';
 export type LessonMediaType = 'image' | 'audio' | 'video' | 'pdf';
 
