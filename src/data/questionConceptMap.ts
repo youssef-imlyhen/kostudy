@@ -231,6 +231,10 @@ export const questionConceptMap: Record<string, string[]> = {
   astronomy_kepler_2: ['kepler-ellipse', 'period-distance-law'],
   astronomy_kepler_3: ['gravity-well'],
   astronomy_kepler_4: ['orbital-energy'],
+  physics_circuits_1: ['ohms-law'],
+  physics_circuits_2: ['voltage-divider', 'divider-loading'],
+  physics_circuits_3: ['rc-time-constant'],
+  physics_circuits_4: ['rc-cutoff', 'voltage-divider'],
 };
 
 export const getQuestionIdsForConcept = (conceptId: string): string[] => Object.entries(questionConceptMap)

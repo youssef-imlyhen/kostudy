@@ -2305,5 +2305,65 @@ export const crossDomainQuestions: Question[] = [
     "correctAnswer": "It is farther from the Sun and moving slower than before the burn",
     "explanation": "The burn raises the total energy, so the semi-major axis grows. The burn point becomes the nearest point, and half an orbit later the spacecraft is at its farthest point. During the climb it trades motion energy for height, and it arrives there slower than its original circular speed.",
     "difficulty": "hard"
+  },
+  {
+    "id": "physics_circuits_1",
+    "type": "multiple-choice",
+    "category": "Electricity",
+    "question": "An LED needs 2 V across it and a current of 10 mA. You connect it in series with a resistor to a 5 V supply. Which resistance gives the right current?",
+    "options": [
+      "200 ohms",
+      "300 ohms",
+      "500 ohms",
+      "700 ohms"
+    ],
+    "correctAnswer": "300 ohms",
+    "explanation": "The LED takes 2 V, so 3 V is left across the resistor. Then 3 V ÷ 0.010 A = 300 ohms. Using the full 5 V gives 500 ohms, but Ohm’s law needs the voltage across the resistor itself.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "physics_circuits_2",
+    "type": "multiple-choice",
+    "category": "Electricity",
+    "question": "Two 10 kΩ resistors in series divide 10 V, and the output is taken across the lower one. You then connect a device with a resistance of 10 kΩ to the output. What is the output voltage?",
+    "options": [
+      "5 V",
+      "2.5 V",
+      "About 6.7 V",
+      "About 3.3 V"
+    ],
+    "correctAnswer": "About 3.3 V",
+    "explanation": "The device is in parallel with the lower resistor, and two equal 10 kΩ paths act like 5 kΩ. The lower part now has 5 of the 15 kΩ in the path, so it gets one third of 10 V. Without the device, the output would be 5 V.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_circuits_3",
+    "type": "multiple-choice",
+    "category": "Electricity",
+    "question": "A capacitor charges through a resistor and completes 63% of the change in 20 ms. You replace the resistor with one that has twice the resistance, and the capacitor with one that has half the capacitance. How long does 63% of the change take now?",
+    "options": [
+      "5 ms",
+      "20 ms",
+      "40 ms",
+      "80 ms"
+    ],
+    "correctAnswer": "20 ms",
+    "explanation": "The time constant is R × C. Twice the resistance and half the capacitance give the same product, so the time does not change. The current is smaller, but the capacitor also needs less charge.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "physics_circuits_4",
+    "type": "multiple-choice",
+    "category": "Electricity",
+    "question": "A resistor and a capacitor are in series, and the output is taken across the capacitor. The input is a constant 2 V plus a 1 V sine wave at 100 times the cutoff frequency. What is the output, after it settles?",
+    "options": [
+      "Almost 0 V, because the filter blocks the input",
+      "A constant 2 V plus a sine wave of about 0.7 V",
+      "Almost a constant 2 V, with a ripple of about 0.01 V",
+      "A sine wave of about 1 V, with the constant part removed"
+    ],
+    "correctAnswer": "Almost a constant 2 V, with a ripple of about 0.01 V",
+    "explanation": "Treat the two parts of the input separately. A constant voltage has a frequency of zero, so the capacitor charges to the full 2 V. At 100 times the cutoff, only about 1/100 of the wave gets through. Taking the output across the resistor would do the opposite and remove the constant part.",
+    "difficulty": "hard"
   }
 ];

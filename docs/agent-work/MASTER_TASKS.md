@@ -32,6 +32,7 @@
 - `epidemic-dynamics-sir-herd-immunity-lesson.md` — SIR and herd immunity lesson, epidemic lab, and practice questions
 - `optics-refraction-snell-lenses-lesson.md` — refraction and lenses lesson, optics lab, and practice questions
 - `orbital-mechanics-kepler-gravity-wells-lesson.md` — Kepler laws and gravity wells lesson, orbit lab, and practice questions
+- `circuits-ohm-dividers-rc-filters-lesson.md` — Ohm’s law, voltage dividers, and RC filters lesson, circuit lab, and practice questions
 - Global registry — `youssef-imlyhen/ai-workspace/projects-registry/`
 
 Create named feature/workstream files under this directory as substantial work resumes.
